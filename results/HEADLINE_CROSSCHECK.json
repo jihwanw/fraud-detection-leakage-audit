@@ -1,0 +1,34 @@
+[
+ {
+  "claim": "final exact-P at-risk NET4 increment",
+  "route_a": 0.0018329787771932393,
+  "route_b": 0.0018329787771933503,
+  "abs_diff": 1.1102230246251565e-16,
+  "tolerance": 1e-09,
+  "status": "PASS"
+ },
+ {
+  "claim": "final FIN ROC-AUC",
+  "route_a": 0.6668366491823049,
+  "route_b": 0.6668366491823049,
+  "abs_diff": 0.0,
+  "tolerance": 1e-09,
+  "status": "PASS"
+ },
+ {
+  "claim": "final test positives",
+  "route_a": 104,
+  "route_b": 104,
+  "abs_diff": 0,
+  "tolerance": 0,
+  "status": "PASS"
+ },
+ {
+  "claim": "permutation observed equals final increment",
+  "route_a": 0.0018329787771932393,
+  "route_b": 0.0018329787771932393,
+  "abs_diff": 0.0,
+  "tolerance": 1e-12,
+  "status": "PASS"
+ }
+]

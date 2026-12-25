@@ -1,0 +1,6251 @@
+{
+ "schema_version": "1.0",
+ "paper_id": "SREP f9255e7e",
+ "round": "R5 (major revision, 2026-12-23)",
+ "empirical": true,
+ "manuscript_title": "Rolling board-event linkage features yield small and specification-sensitive changes in date-aligned corporate fraud prediction",
+ "paper_root": ".",
+ "canonical_panel": {
+  "path": "data/r5_canonical_panel.parquet",
+  "sha256": "6c315b9df441536ef23870d0418fc314be990b8d548491f47b80b439563ba675",
+  "rows": 95311,
+  "columns": [
+   "gvkey",
+   "cik",
+   "year",
+   "datadate",
+   "act",
+   "ap",
+   "ceq",
+   "che",
+   "cogs",
+   "csho",
+   "dlc",
+   "dltis",
+   "dltt",
+   "dp",
+   "ib",
+   "invt",
+   "ivao",
+   "ivst",
+   "lct",
+   "lt",
+   "ni",
+   "ppegt",
+   "pstk",
+   "re",
+   "rect",
+   "sale",
+   "sstk",
+   "txp",
+   "txt",
+   "xint",
+   "prcc_f",
+   "log_at",
+   "degree",
+   "pagerank",
+   "fraud_neighbor_cnt",
+   "fraud_neighbor_ratio",
+   "fraud_2hop_ratio",
+   "fraud_dir_cnt",
+   "fraud_dir_share",
+   "P",
+   "rev",
+   "degree_exact",
+   "pagerank_exact",
+   "fraud_neighbor_cnt_exact",
+   "fraud_neighbor_ratio_exact",
+   "fraud_2hop_ratio_exact",
+   "fraud_dir_cnt_exact",
+   "fraud_dir_share_exact",
+   "known_overlap_at_P",
+   "eligible_at_P"
+  ],
+  "unit_key": [
+   "gvkey",
+   "year"
+  ],
+  "date_min": "2004",
+  "date_max": "2024"
+ },
+ "inputs": [
+  {
+   "name": "restatements",
+   "role": "outcome and exposure source",
+   "path": "data/restatements.parquet",
+   "sha256": "a2b75b8124b3bb5404f8885876b0f20a3b58c98bc30e570cecf2b9d2b332dc0b",
+   "bytes": 324157,
+   "rows": 28060,
+   "columns": [
+    "company_fkey",
+    "file_date",
+    "res_begin_date",
+    "res_end_date",
+    "res_accounting",
+    "res_fraud",
+    "res_adverse",
+    "res_sec_investigation",
+    "res_clerical_errors",
+    "res_improves"
+   ],
+   "source_query_or_record": "audit.feed39_financial_restatements via WRDS, file_date 2000-01-01..2024-12-31 (code/01_collect.py l.47-53)",
+   "extraction_date": "2026-09-02 (collection log: already collected before this run)",
+   "filters": [
+    "file_date between 2000-01-01 and 2024-12-31"
+   ],
+   "missing_semantics": {
+    "res_begin_date/res_end_date NaN": "period unknown; row excluded from labels",
+    "company_fkey non-numeric": "no CIK; excluded"
+   },
+   "consumers": [
+    "code/r5_common.py",
+    "code/24_r5_censoring_spell_diagnostics.py",
+    "code/25_r5_prospective_design.py",
+    "code/26_r5_leakage_mechanisms.py",
+    "code/31_r5_vintage_comparison.py",
+    "code/33_r5_first_reported_comparison.py",
+    "code/40_r5_alternative_labels.py",
+    "code/42_r5_exact_date_network.py",
+    "code/45_r5_final_independent_recomputation.py",
+    "code/50_r5_primary_screening_metrics.py",
+    "code/51_r5_actual_filing_financial.py",
+    "code/52_r5_mature_training_sensitivity.py",
+    "code/62_r5_firm_embargo_sensitivity.py",
+    "code/65_r5_name_filter_independent_check.py",
+    "code/66_r5_case_structure_timeline.py",
+    "code/68_r5_neighbour_information_flow.py"
+   ]
+  },
+  {
+   "name": "compustat_bao_items",
+   "role": "financial predictors",
+   "path": "data/funda_bao.parquet",
+   "sha256": "1ee796f034173a4f956c8bef223ce6311116dc810481f767dd7018078ebdad46",
+   "bytes": 24721856,
+   "rows": 202096,
+   "columns": [
+    "gvkey",
+    "datadate",
+    "fyear",
+    "cik",
+    "tic",
+    "act",
+    "ap",
+    "at",
+    "ceq",
+    "che",
+    "cogs",
+    "csho",
+    "dlc",
+    "dltis",
+    "dltt",
+    "dp",
+    "ib",
+    "invt",
+    "ivao",
+    "ivst",
+    "lct",
+    "lt",
+    "ni",
+    "ppegt",
+    "pstk",
+    "re",
+    "rect",
+    "sale",
+    "sstk",
+    "txp",
+    "txt",
+    "xint",
+    "prcc_f"
+   ],
+   "source_query_or_record": "comp.funda INDL/STD/D/C, 28 Bao et al. items (code/05_collect_bao_items.py)",
+   "extraction_date": "2026-09-02",
+   "filters": [
+    "indfmt=INDL",
+    "datafmt=STD",
+    "popsrc=D",
+    "consol=C"
+   ],
+   "missing_semantics": {
+    "item NaN": "not reported; zero in the primary specification, alternatives reported"
+   },
+   "consumers": [
+    "code/r5_common.py",
+    "code/25_r5_prospective_design.py",
+    "code/26_r5_leakage_mechanisms.py",
+    "code/33_r5_first_reported_comparison.py",
+    "code/40_r5_alternative_labels.py",
+    "code/43_r5_exact_date_evaluation.py",
+    "code/44_r5_exact_spec_curve.py",
+    "code/45_r5_final_independent_recomputation.py",
+    "code/46_r5_exact_permutation.py",
+    "code/47_r5_final_figures.py",
+    "code/50_r5_primary_screening_metrics.py",
+    "code/51_r5_actual_filing_financial.py",
+    "code/52_r5_mature_training_sensitivity.py",
+    "code/62_r5_firm_embargo_sensitivity.py",
+    "code/66_r5_case_structure_timeline.py",
+    "code/69_r5_bootstrap_reproduction.py"
+   ]
+  },
+  {
+   "name": "network_panel",
+   "role": "annual graph comparison and submitted-design waterfall",
+   "path": "data/network_panel_ext.parquet",
+   "sha256": "ff6371102251bfa79f549f839dde2fb3ad1822d2d0423e323205ba9737939f97",
+   "bytes": 1670935,
+   "rows": 175696,
+   "columns": [
+    "company_fkey",
+    "year",
+    "degree",
+    "pagerank",
+    "fraud_neighbor_cnt",
+    "fraud_neighbor_ratio",
+    "fraud_2hop_ratio",
+    "fraud_dir_cnt",
+    "fraud_dir_share"
+   ],
+   "source_query_or_record": "built by code/02_build_panel.py and code/08_extend_network.py from audit.feed17 board-member events",
+   "extraction_date": "2026-09-02",
+   "filters": [
+    "is_bdmem_pers = 1",
+    "first and last name present",
+    "events in calendar years [t-4, t]"
+   ],
+   "missing_semantics": {
+    "firm not a node": "not in submitted-design panel"
+   },
+   "consumers": [
+    "code/r5_common.py",
+    "code/25_r5_prospective_design.py",
+    "code/43_r5_exact_date_evaluation.py",
+    "code/44_r5_exact_spec_curve.py"
+   ]
+  },
+  {
+   "name": "network_panel_exact",
+   "role": "primary exact-P board-event linkage features and at-risk flag",
+   "path": "data/network_panel_exact_p.parquet",
+   "sha256": "585c852fdb4475eff838399143ce44ba92279aa1bee722515a7a8583a036fdea",
+   "bytes": 1256234,
+   "rows": 95311,
+   "columns": [
+    "gvkey",
+    "cik",
+    "year",
+    "P",
+    "degree_exact",
+    "pagerank_exact",
+    "fraud_neighbor_cnt_exact",
+    "fraud_neighbor_ratio_exact",
+    "fraud_2hop_ratio_exact",
+    "fraud_dir_cnt_exact",
+    "fraud_dir_share_exact",
+    "node_exact",
+    "known_overlap_at_P"
+   ],
+   "source_query_or_record": "built by code/42_r5_exact_date_network.py from feed-17 events and feed-39 exact filing dates",
+   "extraction_date": "2026-12-24",
+   "filters": [
+    "is_bdmem_pers = 1",
+    "first and last name present",
+    "event year in [t-4,t]",
+    "eff_date <= P",
+    "feed-17 file_date <= P",
+    "fraud file_date < P"
+   ],
+   "missing_semantics": {
+    "firm not a node": "isolated; network features zero"
+   },
+   "consumers": [
+    "code/26_r5_leakage_mechanisms.py",
+    "code/40_r5_alternative_labels.py",
+    "code/43_r5_exact_date_evaluation.py",
+    "code/44_r5_exact_spec_curve.py",
+    "code/45_r5_final_independent_recomputation.py",
+    "code/46_r5_exact_permutation.py",
+    "code/47_r5_final_figures.py",
+    "code/50_r5_primary_screening_metrics.py",
+    "code/51_r5_actual_filing_financial.py",
+    "code/52_r5_mature_training_sensitivity.py",
+    "code/62_r5_firm_embargo_sensitivity.py",
+    "code/66_r5_case_structure_timeline.py",
+    "code/68_r5_neighbour_information_flow.py",
+    "code/69_r5_bootstrap_reproduction.py"
+   ]
+  },
+  {
+   "name": "name_filter_variant",
+   "role": "derived point-in-time drop-five-or-more-name graph used by the independent check",
+   "path": "results/_r5_exact_spec_checkpoint_filedate/V1_drop5plus_w4_uw.parquet",
+   "sha256": "c2561da3dc1b42faf1576cf3741fe42722fd9060d076ccbf2e696adcd2be9200",
+   "bytes": 1093991,
+   "rows": 95311,
+   "columns": [
+    "gvkey",
+    "cik",
+    "year",
+    "P",
+    "degree",
+    "pagerank",
+    "fraud_neighbor_cnt",
+    "fraud_neighbor_ratio",
+    "node"
+   ],
+   "source_query_or_record": "built by code/44_r5_exact_spec_curve.py from feed-17 events available at each exact snapshot",
+   "extraction_date": "2026-12-25",
+   "filters": [
+    "event year in [t-4,t]",
+    "eff_date <= P",
+    "feed-17 file_date <= P",
+    "linked-firm count recomputed within snapshot",
+    "drop name when snapshot count >= 5"
+   ],
+   "missing_semantics": {
+    "firm not a node": "network features zero"
+   },
+   "consumers": [
+    "code/65_r5_name_filter_independent_check.py"
+   ]
+  },
+  {
+   "name": "directors",
+   "role": "network variants",
+   "path": "data/directors.parquet",
+   "sha256": "30fb81b8cc754af6f8ef621c620f515752767ecfd78c341af6baa3ca24d8be02",
+   "bytes": 11859348,
+   "rows": 571754,
+   "columns": [
+    "company_fkey",
+    "do_off_pers_key",
+    "first_name",
+    "middle_name",
+    "last_name",
+    "is_bdmem_pers",
+    "is_ceo",
+    "is_cfo",
+    "is_chair",
+    "eff_date",
+    "file_date",
+    "do_off_remains",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "audit.feed17_director_and_officer_changes via WRDS (code/01_collect.py l.63-68)",
+   "extraction_date": "2026-09-02",
+   "filters": [
+    "none at extraction"
+   ],
+   "missing_semantics": {
+    "eff_date NaN": "event dropped"
+   },
+   "consumers": [
+    "code/26_r5_leakage_mechanisms.py",
+    "code/42_r5_exact_date_network.py",
+    "code/44_r5_exact_spec_curve.py",
+    "code/65_r5_name_filter_independent_check.py",
+    "code/66_r5_case_structure_timeline.py",
+    "code/68_r5_neighbour_information_flow.py"
+   ]
+  },
+  {
+   "name": "sic",
+   "role": "industry controls",
+   "path": "data/sic.parquet",
+   "sha256": "58aedda1684d1b3516cea7fccf060a49477fe14baeae6eec4ad0ad0c839b69f7",
+   "bytes": 438985,
+   "rows": 58374,
+   "columns": [
+    "gvkey",
+    "sic"
+   ],
+   "source_query_or_record": "SIC by gvkey (code/12_referee_experiments.py source)",
+   "extraction_date": "2026-09-03",
+   "filters": [
+    "none"
+   ],
+   "missing_semantics": {
+    "sic NaN": "industry -1 category"
+   },
+   "consumers": [
+    "code/43_r5_exact_date_evaluation.py",
+    "code/44_r5_exact_spec_curve.py"
+   ]
+  },
+  {
+   "name": "snapshot_sample",
+   "role": "vintage comparison",
+   "path": "data/snapsamp_csa.parquet",
+   "sha256": "287805cdf2fb8676ec74bca60807b46b35115780d9be590e2d0bd49a6c79022e",
+   "bytes": 1529645,
+   "rows": 18442,
+   "columns": [
+    "gvkey",
+    "indfmt",
+    "datafmt",
+    "consol",
+    "popsrc",
+    "curcd",
+    "fyear",
+    "datadate",
+    "fdate",
+    "pdate",
+    "act",
+    "ap",
+    "at",
+    "ceq",
+    "che",
+    "cogs",
+    "csho",
+    "dlc",
+    "dltis",
+    "dltt",
+    "dp",
+    "ib",
+    "invt",
+    "ivao",
+    "ivst",
+    "lct",
+    "lt",
+    "ni",
+    "ppegt",
+    "pstk",
+    "re",
+    "rect",
+    "sale",
+    "sstk",
+    "txp",
+    "txt",
+    "xint",
+    "source_table"
+   ],
+   "source_query_or_record": "WRDS snapsamp.wrds_csa_unrestated / wrds_csa_restated, INDL/STD/D/C, fyear 2003-2024 (code/30_r5_pull_snapshot_sample.py)",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "indfmt=INDL",
+    "datafmt=STD",
+    "popsrc=D",
+    "consol=C"
+   ],
+   "missing_semantics": {
+    "item NaN": "not reported"
+   },
+   "consumers": [
+    "code/31_r5_vintage_comparison.py"
+   ]
+  },
+  {
+   "name": "first_reported_items",
+   "role": "hybrid and strict original-filing financial checks",
+   "path": "data/fin_first_reported.parquet",
+   "sha256": "6fbe9f6ec413d55c603cac4262f0c8ae7762086cd002969f3b34950548d5b4b0",
+   "bytes": 5076347,
+   "rows": 95311,
+   "columns": [
+    "gvkey",
+    "fyear",
+    "sec_filed_date",
+    "sec_period",
+    "act_fr",
+    "ap_fr",
+    "at_fr",
+    "ceq_fr",
+    "csho_fr",
+    "dltis_fr",
+    "ib_fr",
+    "invt_fr",
+    "lct_fr",
+    "lt_fr",
+    "ni_fr",
+    "pstk_fr",
+    "sale_fr",
+    "txp_fr",
+    "txt_fr",
+    "sec_matched"
+   ],
+   "source_query_or_record": "derived from SEC Financial Statement Data Sets 2009q1-2026q3 by code/33_r5_first_reported_comparison.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "original 10-K/10-KT",
+    "ddate = period",
+    "us-gaap standard tags"
+   ],
+   "missing_semantics": {
+    "NaN in hybrid check": "no first-reported value; current-vintage Compustat value kept",
+    "NaN in strict check": "benchmark zero convention; no current-vintage value substituted",
+    "missing/nonpositive first-reported assets or filing after P": "row excluded from strict check"
+   },
+   "consumers": [
+    "code/43_r5_exact_date_evaluation.py",
+    "code/44_r5_exact_spec_curve.py",
+    "code/51_r5_actual_filing_financial.py"
+   ]
+  },
+  {
+   "name": "sec_company_tickers",
+   "role": "AAER respondent-to-CIK match",
+   "path": "data/sec_company_tickers_2026-12-24.json",
+   "sha256": "8c18221870bf9b55a6c2492f01be1dd6213a0f4cd42c94e602ac38daea103879",
+   "bytes": 789602,
+   "rows": 10317,
+   "columns": [
+    "cik_str",
+    "ticker",
+    "title"
+   ],
+   "source_query_or_record": "SEC company_tickers.json frozen by code/40_r5_alternative_labels.py",
+   "extraction_date": "2026-12-24",
+   "filters": [
+    "normalised company name length at least five",
+    "respondent name contains normalised company name"
+   ],
+   "missing_semantics": {
+    "missing match": "AAER respondent not linked to a public-company CIK"
+   },
+   "consumers": [
+    "code/40_r5_alternative_labels.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2009q1_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2009q1_num.parquet",
+   "sha256": "a4cff075efb09f612b69adba51b8047eed79a1016038fa4fa56bec64296aa802",
+   "bytes": 3745,
+   "rows": 0,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2009q1_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2009q1_sub.parquet",
+   "sha256": "f9e2d7249304c82ff2eb195def48cefc155c2fe1bf67186aeaa70ab5834b81b8",
+   "bytes": 4882,
+   "rows": 0,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2009q2_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2009q2_num.parquet",
+   "sha256": "2c763ff0007c1fb2dce9406fbcfb68f52a1cbf57abc68e894dd067e0c012ccb5",
+   "bytes": 5514,
+   "rows": 39,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2009q2_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2009q2_sub.parquet",
+   "sha256": "ef2075e06209ce10cb969b58f23d7b68c8b4b67a478552e914c2e7bf66911b47",
+   "bytes": 6574,
+   "rows": 1,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2009q3_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2009q3_num.parquet",
+   "sha256": "eaab77e2aaf808bb8953bdacacfa12653c495184c64a3db84fdaf904f03b3669",
+   "bytes": 5486,
+   "rows": 41,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2009q3_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2009q3_sub.parquet",
+   "sha256": "60f5d7038009080933e3325c1ee4db5cb0635382e2c9fb5ec4268089d24ec3ad",
+   "bytes": 6585,
+   "rows": 1,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2009q4_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2009q4_num.parquet",
+   "sha256": "5f90c0a103629844a2f60c55a8fc4a028bf6b0c33d84228e80694464ffd0f012",
+   "bytes": 23141,
+   "rows": 1578,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2009q4_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2009q4_sub.parquet",
+   "sha256": "8e4d815cfb6e6fc052bde9ce46db0d70e80d16f96dbcce5e3ecc5e3fb03a9ec1",
+   "bytes": 7794,
+   "rows": 31,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2010q1_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2010q1_num.parquet",
+   "sha256": "962288ca388f3927241c90928a33518056ba1a3ebda5f2131d71192d33c23433",
+   "bytes": 210974,
+   "rows": 17979,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2010q1_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2010q1_sub.parquet",
+   "sha256": "a23ac8e228fcae0eba1922e071f3806e70fdb66b9433c0973f35f60e398603bc",
+   "bytes": 19658,
+   "rows": 398,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2010q2_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2010q2_num.parquet",
+   "sha256": "553787146a804b8e8150192a913c89bc07b598376bc08fcc71bf3681241833df",
+   "bytes": 15199,
+   "rows": 806,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2010q2_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2010q2_sub.parquet",
+   "sha256": "4da177765c5f3375eaf6b809ed335454c2fae4eedcfc1851b19cf55372f1d16b",
+   "bytes": 7406,
+   "rows": 18,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2010q3_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2010q3_num.parquet",
+   "sha256": "c3719e2151ef1384249e42224501a3908899bf67fd6fdbe6052c5ed43225276b",
+   "bytes": 22801,
+   "rows": 1460,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2010q3_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2010q3_sub.parquet",
+   "sha256": "89616679c9b6ae3373e62864cc355b9f4c8a216535be4c1e234be0fb36fa3d10",
+   "bytes": 7884,
+   "rows": 30,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2010q4_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2010q4_num.parquet",
+   "sha256": "82ffe14d52bb4f0e316628c9961562218f1e8983c3600a918c32529ec8403f32",
+   "bytes": 68669,
+   "rows": 5196,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2010q4_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2010q4_sub.parquet",
+   "sha256": "0717f77d357c6778eea1a984c4d845a4ce0f05daf12061b0cb648ead999a57b2",
+   "bytes": 10532,
+   "rows": 108,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2011q1_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2011q1_num.parquet",
+   "sha256": "fe4d5e4f448864cb7fd94959d14a7ec27ddcc0e4e3d5b7952135883951d0852f",
+   "bytes": 609733,
+   "rows": 50208,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2011q1_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2011q1_sub.parquet",
+   "sha256": "5bb988509e8a270d205c6c85fc9b6462e230bbe3daf3ab6a334f9950df09474e",
+   "bytes": 42882,
+   "rows": 1153,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2011q2_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2011q2_num.parquet",
+   "sha256": "740f2d287ee03c161e9f8dcc27161437e08b53b3c5224ef2f92cc632349cd6b3",
+   "bytes": 51223,
+   "rows": 3712,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2011q2_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2011q2_sub.parquet",
+   "sha256": "9e569bf4ac1edf581c75d6e89780291863028f48a9156e394f275551a55860f4",
+   "bytes": 9887,
+   "rows": 80,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2011q3_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2011q3_num.parquet",
+   "sha256": "1d664d5d7b558861ddae972a0cf3171b9254641a305baede750504ed59036cc6",
+   "bytes": 70823,
+   "rows": 5382,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2011q3_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2011q3_sub.parquet",
+   "sha256": "130165bb81ad3404b2f88e28d259d0a7028b7ab85f1d6ccde857cdce7524a0ab",
+   "bytes": 11405,
+   "rows": 125,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2011q4_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2011q4_num.parquet",
+   "sha256": "56aa1f6fb36cb1b621460ff2619be6f3af99253a4e15669315ec533d2ee51642",
+   "bytes": 198605,
+   "rows": 15492,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2011q4_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2011q4_sub.parquet",
+   "sha256": "93683aa4dbd3d9796877a41758e84a602170f56effde14aa81912eaf7f93de12",
+   "bytes": 20414,
+   "rows": 389,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2012q1_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2012q1_num.parquet",
+   "sha256": "002378a43bb4210c9472845d5dfd2b07476ed7e3b85fbd73dc7caf77232394ee",
+   "bytes": 2169389,
+   "rows": 181938,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2012q1_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2012q1_sub.parquet",
+   "sha256": "b0b6f3e0f3258ac1072631d13cebe9324d9cc0d5ed1de38bc8bb304bd8bb2a81",
+   "bytes": 159311,
+   "rows": 4936,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2012q2_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2012q2_num.parquet",
+   "sha256": "a58456145ab55f756f8f5c7d5e9831e4c2776e17b9a3fc3c910e5c2a2d70d60a",
+   "bytes": 567459,
+   "rows": 46049,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2012q2_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2012q2_sub.parquet",
+   "sha256": "8ca1f032a550e56e8afccf95e8ef4f04284df9ba96a4fbb2a24e34a3f047f576",
+   "bytes": 51234,
+   "rows": 1375,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2012q3_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2012q3_num.parquet",
+   "sha256": "f5df23c690760bbb30d3e71f7ff6b34f9a77d85dbd426fdf9c62dec94b3bcbb0",
+   "bytes": 327662,
+   "rows": 26170,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2012q3_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2012q3_sub.parquet",
+   "sha256": "adb294d69633783af9363045515e0db3ea5fac757f24beedadba2e1c6b5b5322",
+   "bytes": 30981,
+   "rows": 706,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2012q4_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2012q4_num.parquet",
+   "sha256": "fda1ea0afee5acd55a956e758d11cd741b7e2bdfe598707bffe9c417316b9cfb",
+   "bytes": 377308,
+   "rows": 29971,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2012q4_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2012q4_sub.parquet",
+   "sha256": "9a4dc74a5daa92776e582732559f34454f1cc72b7f5090c5a2448061fef52ff2",
+   "bytes": 33840,
+   "rows": 792,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2013q1_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2013q1_num.parquet",
+   "sha256": "ed936469cb45551cc63a37b2f0cbcbd2bded457010dc3196f84c42cad928c5ef",
+   "bytes": 1995773,
+   "rows": 165877,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2013q1_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2013q1_sub.parquet",
+   "sha256": "31f29d81804efc27546688a0adf7bc5c549c645953e337956e6230176d4ca148",
+   "bytes": 145188,
+   "rows": 4361,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2013q2_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2013q2_num.parquet",
+   "sha256": "92475bd8e9f6b3ecd63893a1ebb96e4d62bb9d7c0c08ec237be16946575b8c75",
+   "bytes": 717809,
+   "rows": 58736,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2013q2_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2013q2_sub.parquet",
+   "sha256": "f856d5c0e3f6727fb8a125ffa99acf01f23d09f822738d73f79708963e610cdc",
+   "bytes": 61366,
+   "rows": 1714,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2013q3_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2013q3_num.parquet",
+   "sha256": "af0112973b6dec69ce383cacea1be76536936c66f30236d394bb8217afc790e7",
+   "bytes": 370278,
+   "rows": 29769,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2013q3_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2013q3_sub.parquet",
+   "sha256": "431d2ff91211e93af9bde76d779ebb4a9143bf63fe236297e7426d4569b2db58",
+   "bytes": 33884,
+   "rows": 791,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2013q4_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2013q4_num.parquet",
+   "sha256": "838b3695a4cd2fa12d74135fff7663e229a9e5c55e46d297459f19b2f0667e88",
+   "bytes": 352046,
+   "rows": 28133,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2013q4_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2013q4_sub.parquet",
+   "sha256": "cfb578d05e6f88733e44396782a8cf01050730d048af07eb5caf1e50f66594a8",
+   "bytes": 32134,
+   "rows": 732,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2014q1_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2014q1_num.parquet",
+   "sha256": "db64d7124a8c59158ca1b24984cb089f3003ee25011e405263102bc3f93b682c",
+   "bytes": 2193955,
+   "rows": 181564,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2014q1_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2014q1_sub.parquet",
+   "sha256": "be2f36c135ecbe60fdc8a4945ffa00f1e9bdae58c209e3be2424887365441af7",
+   "bytes": 158124,
+   "rows": 4797,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2014q2_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2014q2_num.parquet",
+   "sha256": "c3b0444d258179af0d2f30165e47e8326196a863e65b8a926c992775711c2a87",
+   "bytes": 542003,
+   "rows": 44003,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2014q2_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2014q2_sub.parquet",
+   "sha256": "e1fd50b3668a5aa042222f1e67bb6644894c4f7e79a9234468b9339c9a6536f8",
+   "bytes": 47437,
+   "rows": 1238,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2014q3_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2014q3_num.parquet",
+   "sha256": "8fd94429245c9dd2d7bf8c300da9e46a9ed097597a1e5637e606d34ab62ae087",
+   "bytes": 331904,
+   "rows": 26429,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2014q3_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2014q3_sub.parquet",
+   "sha256": "56f24535c3dd9827f6cb9e672faae2a45579eb894c6e212de0bb199eff80468a",
+   "bytes": 31620,
+   "rows": 715,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2014q4_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2014q4_num.parquet",
+   "sha256": "1ac801ec46866f82194c5c366ec9157ee28221ac00a0df7ae17974943abe8387",
+   "bytes": 326075,
+   "rows": 25860,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2014q4_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2014q4_sub.parquet",
+   "sha256": "1421ca1435f249672aa3793f46930f1714221b432f69a02b90596bc6205a1f02",
+   "bytes": 30651,
+   "rows": 682,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2015q1_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2015q1_num.parquet",
+   "sha256": "187012f54c8b160c0467a3a37dff4a9d3cf4e33fafbecbd1262c0861ad18a7c1",
+   "bytes": 2212660,
+   "rows": 181800,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2015q1_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2015q1_sub.parquet",
+   "sha256": "0fef4724584f32d570b81557332c09b190dde2697851b0d8ebc370d5b8a864d7",
+   "bytes": 159573,
+   "rows": 4842,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2015q2_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2015q2_num.parquet",
+   "sha256": "bee43c0a68443e169c70272601f2482c73451b7bf03c36988d25a63516d34250",
+   "bytes": 482760,
+   "rows": 38352,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2015q2_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2015q2_sub.parquet",
+   "sha256": "e10900d862d216975ea975e21f70906cbec610149f1d4e1c332ec376ede59c8e",
+   "bytes": 43676,
+   "rows": 1116,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2015q3_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2015q3_num.parquet",
+   "sha256": "3f67cebc78f43fe9b645bcf70b61584924b67d274946e36591a5adb162a91bd0",
+   "bytes": 303849,
+   "rows": 24158,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2015q3_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2015q3_sub.parquet",
+   "sha256": "a6a9cc7a201d61807ca7eb1d361f26f0ab64d52c78e5f1eb093992af8d62418d",
+   "bytes": 29428,
+   "rows": 650,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2015q4_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2015q4_num.parquet",
+   "sha256": "be1e4aa0fc882e6b03545c62e743bfb94066b4482938626d416f2a86613f0fe1",
+   "bytes": 288558,
+   "rows": 22653,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2015q4_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2015q4_sub.parquet",
+   "sha256": "1f3425f57ff707691aa15ef86e977b20a6db4d7a581b2c236b78840fbc13aeb3",
+   "bytes": 27548,
+   "rows": 590,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2016q1_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2016q1_num.parquet",
+   "sha256": "c77ba9822c10108246ff2fc0d297d5d3db69fd682ffdae06666cbce28a494b60",
+   "bytes": 2119846,
+   "rows": 174977,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2016q1_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2016q1_sub.parquet",
+   "sha256": "d37cd31db5c924c42c4426839975dc8d8322a6c1294f7ca7124427949b2473c6",
+   "bytes": 154639,
+   "rows": 4611,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2016q2_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2016q2_num.parquet",
+   "sha256": "b93f5b6eb04c6e253fb35c62f5a4e6291cc7b7b7a28f79a02dbbe39efdd5a2b7",
+   "bytes": 427034,
+   "rows": 34248,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2016q2_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2016q2_sub.parquet",
+   "sha256": "8d62e1c654e078402c608a09b11179bfb3a5015ba51723ee651411f05bf560f3",
+   "bytes": 39412,
+   "rows": 985,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2016q3_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2016q3_num.parquet",
+   "sha256": "2486bb0f4ddc5c8c7865e4b0c00c209bdd114d56efb585dd47218ae550cbace5",
+   "bytes": 181158,
+   "rows": 14216,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2016q3_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2016q3_sub.parquet",
+   "sha256": "065fb35daa4ed34345e9c5399aae8aab58603ddd745af2d9f6b971fcfe09bd03",
+   "bytes": 20161,
+   "rows": 377,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2016q4_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2016q4_num.parquet",
+   "sha256": "599a1c7c41a970e353502c9df14f5e1551aa55952075944a62cba6ce21b15358",
+   "bytes": 266174,
+   "rows": 20877,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2016q4_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2016q4_sub.parquet",
+   "sha256": "32de700374f2cbfbf7bfaacfbfdd2f8b9e8d8df5f9003d06193b9a58e9c60889",
+   "bytes": 26187,
+   "rows": 544,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2017q1_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2017q1_num.parquet",
+   "sha256": "0e3b0d4f2b321d36362896f9e7a0f7b88777f2e73caae329315174f0c5cee1a8",
+   "bytes": 2040796,
+   "rows": 168867,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2017q1_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2017q1_sub.parquet",
+   "sha256": "4b08d4810a9547b008bed897f57271472b7f6c3339a7ad6fd1ded585330a345b",
+   "bytes": 147740,
+   "rows": 4424,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2017q2_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2017q2_num.parquet",
+   "sha256": "607b22f1ec5442446bf9f68f4353c8d263b44fe9e0418925b3a7620577e0dd3d",
+   "bytes": 397099,
+   "rows": 31727,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2017q2_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2017q2_sub.parquet",
+   "sha256": "910ffe59878076a67d322ab0d6dbc9ca016b1cb4c67d113fb2629581efda4c44",
+   "bytes": 36848,
+   "rows": 909,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2017q3_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2017q3_num.parquet",
+   "sha256": "3b11b6ec6ed4d58b714ad476599af0132d08788e845618538c88faa9d55485bb",
+   "bytes": 248594,
+   "rows": 19534,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2017q3_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2017q3_sub.parquet",
+   "sha256": "d98b0ad37eaa94d8ff3ad7b4bc1b5398347879caeee5c1afc21ab07f9beec4d5",
+   "bytes": 25594,
+   "rows": 530,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2017q4_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2017q4_num.parquet",
+   "sha256": "552838dc2c2edcb94188f0f8fb920da323a3734590716dfb798ad806634278fc",
+   "bytes": 257507,
+   "rows": 20227,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2017q4_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2017q4_sub.parquet",
+   "sha256": "7460d36ce528910c1025aedd95a3d58efa34b3586d3c143a0a1515ba6375a21c",
+   "bytes": 25678,
+   "rows": 530,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2018q1_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2018q1_num.parquet",
+   "sha256": "aac5e91cbf783f737522fe0625cdbb8cae13d62b804d71e3efce250f10e6f6e0",
+   "bytes": 1877531,
+   "rows": 157049,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2018q1_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2018q1_sub.parquet",
+   "sha256": "d31f961f6351fa5c8cf6a214ddeb3fc2fcbcdbc38b70f05cc41c3483602db0e1",
+   "bytes": 134668,
+   "rows": 4050,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2018q2_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2018q2_num.parquet",
+   "sha256": "2f0752fe721347cfdcba3f344688221780838613934baefe5d30051ccb95b517",
+   "bytes": 516722,
+   "rows": 41279,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2018q2_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2018q2_sub.parquet",
+   "sha256": "d1ff26c99016594a6c20e94f3f6a5c219d5848b076eabb433e8b8aaeb74f873b",
+   "bytes": 43165,
+   "rows": 1168,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2018q3_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2018q3_num.parquet",
+   "sha256": "0dd144bb9f4e3e60509fbf915b734b359d393b1041fd4d1c98ff38e6b2a8dd35",
+   "bytes": 228635,
+   "rows": 18422,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2018q3_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2018q3_sub.parquet",
+   "sha256": "612ed6fe5b658fb83220f96c79cc1785bc3c6fd1767e4dcc80a2d124f16e52a5",
+   "bytes": 23725,
+   "rows": 495,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2018q4_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2018q4_num.parquet",
+   "sha256": "90901c0624a43f187c14bbfe7d58dcb078f67a1d9d4042e1bfbf03544ff0b735",
+   "bytes": 226972,
+   "rows": 18975,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2018q4_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2018q4_sub.parquet",
+   "sha256": "8514bcb8730fecc43c8e69ba82455753c102790945ed71c8f60d33ce639bf0b2",
+   "bytes": 23875,
+   "rows": 498,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2019q1_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2019q1_num.parquet",
+   "sha256": "567302998c0c3b9d3b556122608285a17dea01efa57732a96c373a7d00095d77",
+   "bytes": 1843056,
+   "rows": 153980,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2019q1_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2019q1_sub.parquet",
+   "sha256": "5279fa4f41a4ab5739a166f5c363a4c9cd166a501ed341534a3d9d4b21476a5c",
+   "bytes": 123639,
+   "rows": 3952,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2019q2_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2019q2_num.parquet",
+   "sha256": "d2ff31dad60b1ef3559be0570bed537cad3fc8f2ea27f2825a74c285d8fce937",
+   "bytes": 483986,
+   "rows": 38928,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2019q2_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2019q2_sub.parquet",
+   "sha256": "5ba0fc0c07cd898498c7855de8874420035697ac578733d80dada47b41a357e7",
+   "bytes": 41138,
+   "rows": 1105,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2019q3_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2019q3_num.parquet",
+   "sha256": "011d0487470418c23eea252b66cb89cb5585700c34e022ce00e29e7f34499f96",
+   "bytes": 220651,
+   "rows": 17888,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2019q3_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2019q3_sub.parquet",
+   "sha256": "cf503ee391cf48c7fb5af15f083136fbb5ad316487f3dad01f42c51f7cf7ef65",
+   "bytes": 23361,
+   "rows": 485,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2019q4_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2019q4_num.parquet",
+   "sha256": "d3330c2e7688e2e4b419a4758a58a04546d3b13510e90bdc7f765743ee9dd09c",
+   "bytes": 227294,
+   "rows": 18352,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2019q4_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2019q4_sub.parquet",
+   "sha256": "1c25baac6c0eb905768174357bc015b7440fd7c7cdb3309b696d5ef9188d0520",
+   "bytes": 22700,
+   "rows": 458,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2020q1_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2020q1_num.parquet",
+   "sha256": "79aa33cfc1e47b2b4f070491bff1848e8946a883d013f4cd90b46b6dcc1a7883",
+   "bytes": 1899995,
+   "rows": 158747,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2020q1_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2020q1_sub.parquet",
+   "sha256": "8bb21b8a164a55c1e8f30afa122a925350b7cff3dbce074a1d80a1ba7e55bb4c",
+   "bytes": 127425,
+   "rows": 4094,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2020q2_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2020q2_num.parquet",
+   "sha256": "c8863e3cbfdf9262f8ea6058b0c5d9e57e8965cac6a42fe20cb50e98d8091f8d",
+   "bytes": 354764,
+   "rows": 28536,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2020q2_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2020q2_sub.parquet",
+   "sha256": "3d3fa5f06556e2c5f6d2fc9f2f6605d822ac9980d5274a05f181a23067793836",
+   "bytes": 32146,
+   "rows": 772,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2020q3_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2020q3_num.parquet",
+   "sha256": "8ccc5046aae2f4e5848133c9be4ff1c02ec65e412fff4cff92c743ba8d73c3b4",
+   "bytes": 218500,
+   "rows": 17652,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2020q3_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2020q3_sub.parquet",
+   "sha256": "f66b495680bcfb55b58649569b43284aac144b09841f0ae8f9ffe1fd8ca3fa14",
+   "bytes": 22663,
+   "rows": 464,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2020q4_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2020q4_num.parquet",
+   "sha256": "046072df462b49bd57cadd38878a0745fa9fbc48d52e73e8b6b0eb0c26a7f14b",
+   "bytes": 221065,
+   "rows": 17407,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2020q4_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2020q4_sub.parquet",
+   "sha256": "3ce921ec53b640d8466c4d9e7170a9a18fe369005cbde1a0a3eee4c7673c59fc",
+   "bytes": 22222,
+   "rows": 442,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2021q1_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2021q1_num.parquet",
+   "sha256": "324d671ed02992aeee8123336b6fa2d3bb7d234f68170392e3b0bd70de48b00a",
+   "bytes": 2001730,
+   "rows": 165448,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2021q1_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2021q1_sub.parquet",
+   "sha256": "d2529b3997ad52b81222eee829fffd72d3c622b645828b86ef22f0d30c92cbc0",
+   "bytes": 136843,
+   "rows": 4395,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2021q2_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2021q2_num.parquet",
+   "sha256": "504c697206658305e05694b8be0a1decf97cc0765650e7a1d0060283fa6d780a",
+   "bytes": 387592,
+   "rows": 31255,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2021q2_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2021q2_sub.parquet",
+   "sha256": "5cf21762b889d5fd85e014a25248152539739e08f2c87c390c3bd4d4d07a3f5c",
+   "bytes": 38016,
+   "rows": 974,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2021q3_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2021q3_num.parquet",
+   "sha256": "5fe0c767aa256807738cd50bcd8b057d36e017fc7d27c04971051b22c581b850",
+   "bytes": 219227,
+   "rows": 17932,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2021q3_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2021q3_sub.parquet",
+   "sha256": "83acd7642378ff2302bb826a11e87eb5dc4d13bdf1eb61a6da14f0945aa90f72",
+   "bytes": 24167,
+   "rows": 511,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2021q4_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2021q4_num.parquet",
+   "sha256": "55e27e318d632c1d3361aaec1ea79970e80b55a67fb01f47eb717c700628b3c9",
+   "bytes": 238865,
+   "rows": 18987,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2021q4_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2021q4_sub.parquet",
+   "sha256": "796ef3fe364e91336c1820fd6bba74e880f5f36840f5c6ff961aa2a02d6e73f2",
+   "bytes": 25150,
+   "rows": 536,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2022q1_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2022q1_num.parquet",
+   "sha256": "4f8b2ec0bf4399d65da919f8d465dfe547d5251a5ae6ed3f7deefef09b73958f",
+   "bytes": 2196014,
+   "rows": 183601,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2022q1_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2022q1_sub.parquet",
+   "sha256": "cec66aee04e93f1b01d1cf089b3ff89cef477e059b816264a005df810adee4cc",
+   "bytes": 152029,
+   "rows": 4982,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2022q2_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2022q2_num.parquet",
+   "sha256": "de785fb8624ed3a3b55aa2fab3087d02f677b871a540354d5b22fd779eb75074",
+   "bytes": 388642,
+   "rows": 31905,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2022q2_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2022q2_sub.parquet",
+   "sha256": "5be80748578c4881c09ab883c3f9c2cbe746dfe3f9dee6d1811a53d8d6d72822",
+   "bytes": 36979,
+   "rows": 961,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2022q3_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2022q3_num.parquet",
+   "sha256": "5cdda2a3ded675f4331d56cc22d3c521a9df1f81772a4b9d1e896d3fab78f0ae",
+   "bytes": 210559,
+   "rows": 16805,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2022q3_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2022q3_sub.parquet",
+   "sha256": "23909d7a1d89b22a496827e7cd5b94818475fd4fa81706e7757f2845be6276c3",
+   "bytes": 22449,
+   "rows": 455,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2022q4_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2022q4_num.parquet",
+   "sha256": "1502c86fd2f34cfc5fc83b15b7433e3da8b5aa582248f06650809ce7102583a5",
+   "bytes": 227513,
+   "rows": 18347,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2022q4_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2022q4_sub.parquet",
+   "sha256": "5b33c9f2aa72d8949c0e0b5100840e3067641ed5aa01e6b7b6908f6fcea3d32f",
+   "bytes": 23087,
+   "rows": 476,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2023q1_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2023q1_num.parquet",
+   "sha256": "18dd6290b6c0a33bcfe8f9dce020ceefbce85b790b033493e7c45b8e0db4512b",
+   "bytes": 2183015,
+   "rows": 180875,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2023q1_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2023q1_sub.parquet",
+   "sha256": "78b6d0cd4021aba059a491be0a3a34ce3e48040afbe73202579ca030ae03bc09",
+   "bytes": 144919,
+   "rows": 4731,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2023q2_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2023q2_num.parquet",
+   "sha256": "0b7735e16c6ac2bb4c8b36787363d6176f8194a6605facb8b746eeee060881c7",
+   "bytes": 415008,
+   "rows": 33519,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2023q2_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2023q2_sub.parquet",
+   "sha256": "f9f9b069cb9d76c5fd817a20602123f02a7bfb391fcbcceac3c452400c21bed9",
+   "bytes": 36451,
+   "rows": 937,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2023q3_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2023q3_num.parquet",
+   "sha256": "b0d27688bd1ab1e146b54d701afdf1d9b223c6ed421993f11d689c376390dc2f",
+   "bytes": 208534,
+   "rows": 16745,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2023q3_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2023q3_sub.parquet",
+   "sha256": "6452b3fd201154f8e09f55b857028f215c195ef8e2a808da6c5f18cf0c9201d8",
+   "bytes": 22036,
+   "rows": 443,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2023q4_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2023q4_num.parquet",
+   "sha256": "e2bdd12b06338ef71fdc50f75a42807e761b4074039a118b6edd67734bdc7f37",
+   "bytes": 218560,
+   "rows": 17500,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2023q4_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2023q4_sub.parquet",
+   "sha256": "7605be9d090fcd5de5940a12992fe030f987db8bf7cd1a296ae7203048648dd7",
+   "bytes": 22246,
+   "rows": 442,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2024q1_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2024q1_num.parquet",
+   "sha256": "f8f3e282709a181a4d35092f166f2a7d55a6eebd0a10232946e4705c53d2203c",
+   "bytes": 1868703,
+   "rows": 156789,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2024q1_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2024q1_sub.parquet",
+   "sha256": "6835be5f371ea481a70d9f1bbab95fa6cefa8ae334a9857bdfabae74af36fe05",
+   "bytes": 134117,
+   "rows": 4042,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2024q2_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2024q2_num.parquet",
+   "sha256": "f3f78a7384164208cda16e908e60113cfe46b9e607e35281cc7009fb728edbf6",
+   "bytes": 501098,
+   "rows": 40518,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2024q2_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2024q2_sub.parquet",
+   "sha256": "760ea17b139ac47c471e263899ef8f49d1ee85f011e397b12466bd447088bf99",
+   "bytes": 41709,
+   "rows": 1139,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2024q3_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2024q3_num.parquet",
+   "sha256": "3e22f4d1b3cc3839f56b677a4c4da1b45aafab80c7e477e2b12660f16701ebb5",
+   "bytes": 227402,
+   "rows": 18283,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2024q3_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2024q3_sub.parquet",
+   "sha256": "908fec016dd9a9b61481c6ff63a0573d4b4733899fd043bad82c85a7cc1a9414",
+   "bytes": 23591,
+   "rows": 494,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2024q4_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2024q4_num.parquet",
+   "sha256": "290c6237eb37a2505681544082f04823cf0580b6f109716c5b7aee274e8ae293",
+   "bytes": 217393,
+   "rows": 17164,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2024q4_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2024q4_sub.parquet",
+   "sha256": "3a3c07913c71bebea729cff418bf9c5b6611919aec7dc1d962d28c86c2879f94",
+   "bytes": 22397,
+   "rows": 437,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2025q1_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2025q1_num.parquet",
+   "sha256": "a9cae8017f22232360525796036824d290d8676283e67a8f50b8b5e4f2c4623c",
+   "bytes": 1902228,
+   "rows": 156765,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2025q1_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2025q1_sub.parquet",
+   "sha256": "7b1eda14a2aa6883ce71f648c03569677212bbc5c87264a6e84a0eda6ee23bce",
+   "bytes": 133433,
+   "rows": 4241,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2025q2_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2025q2_num.parquet",
+   "sha256": "221cf64c928613d724ce06ba2c41b5ce3b483158f8c05f596898bd1cd0da341e",
+   "bytes": 299923,
+   "rows": 25815,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2025q2_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2025q2_sub.parquet",
+   "sha256": "13306def0e7e23695827c5e3c84f00a2bbc7bd0bb439f730aca6dd13256b29aa",
+   "bytes": 30185,
+   "rows": 707,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2025q3_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2025q3_num.parquet",
+   "sha256": "35122e0b79ee5afccc5937ef119e283e902f6e42d9d9dc06c7e7c133eb9f8f97",
+   "bytes": 202515,
+   "rows": 16175,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2025q3_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2025q3_sub.parquet",
+   "sha256": "80e79febaa097eeaacf3a966998a446d8a5c493fae504026b60317fcd9b02fc8",
+   "bytes": 22110,
+   "rows": 441,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2025q4_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2025q4_num.parquet",
+   "sha256": "66a07a46e7a158c5ade594ea7c26b1c677068cd1ed239db80d79d1f80d03b30a",
+   "bytes": 154556,
+   "rows": 14860,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2025q4_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2025q4_sub.parquet",
+   "sha256": "5d8a9748fa3e8cf85fbc592d81eba4c5641221db02c0750c6c7177aa7cd18099",
+   "bytes": 20068,
+   "rows": 378,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2026q1_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2026q1_num.parquet",
+   "sha256": "520ca9a2f5c8ae57cac393212a28beb691337c695781931721f5324161e8e6cb",
+   "bytes": 1778887,
+   "rows": 155026,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2026q1_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2026q1_sub.parquet",
+   "sha256": "eb8f10b17cd600a2de09aaee28ed0cac62c9564d74975d8a40ee743389064e16",
+   "bytes": 133220,
+   "rows": 4317,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2026q2_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2026q2_num.parquet",
+   "sha256": "c68309afff8942ee01e043fb1c51518054519878c1b7b5a3cf0a88bb1edd5051",
+   "bytes": 229351,
+   "rows": 23052,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2026q2_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2026q2_sub.parquet",
+   "sha256": "d8ae7bce1ea4c6293500a2ae55f2a2845438de4acdb0fe7b34eb0dc541d0a743",
+   "bytes": 27860,
+   "rows": 644,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2026q3_num",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2026q3_num.parquet",
+   "sha256": "6606cf4a56b1c87ecc5f95c2439a1cc32fe689221060863066acfd457822d2e6",
+   "bytes": 145357,
+   "rows": 14068,
+   "columns": [
+    "adsh",
+    "tag",
+    "version",
+    "ddate",
+    "qtrs",
+    "uom",
+    "value"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  },
+  {
+   "name": "sec_fsds_2026q3_sub",
+   "role": "as-first-reported source",
+   "path": "data/sec_fsds/2026q3_sub.parquet",
+   "sha256": "26709eb6ea40eb1bd6d898d7240393bac837b81d259cb5360d05df9d3ed4ac0f",
+   "bytes": 20153,
+   "rows": 385,
+   "columns": [
+    "adsh",
+    "cik",
+    "form",
+    "period",
+    "fy",
+    "fp",
+    "filed",
+    "accepted",
+    "prevrpt",
+    "fye",
+    "__index_level_0__"
+   ],
+   "source_query_or_record": "SEC DERA Financial Statement Data Sets, extracted on ec2-jei by code/32_r5_sec_fsds_extract_ec2.py",
+   "extraction_date": "2026-12-23",
+   "filters": [
+    "10-K family forms",
+    "candidate us-gaap tags",
+    "coreg NULL",
+    "segments NULL",
+    "qtrs 0/4",
+    "uom USD/shares"
+   ],
+   "missing_semantics": {
+    "value NaN": "not tagged"
+   },
+   "consumers": [
+    "code/33_r5_first_reported_comparison.py"
+   ]
+  }
+ ],
+ "pipeline": {
+  "run_id": "R5-final-2026-12-24",
+  "canonical_command": "run frozen R5 analysis steps through code/52, then code/47, code/38, code/41 and code/39; WRDS acquisition steps are not part of this offline rebuild",
+  "config_path": "results/r5_config.json",
+  "config_sha256": "25b7f06a1b36f964e69a26a8f60f49b1041825889086fdc4ba393467e73fe0a1",
+  "universe_hash": "6c315b9df441536ef23870d0418fc314be990b8d548491f47b80b439563ba675",
+  "sample_id": "R5-exactP-at-risk-95204",
+  "panel_builders": [
+   "code/r5_common.py"
+  ],
+  "result_generators": [
+   "code/24_r5_censoring_spell_diagnostics.py",
+   "code/25_r5_prospective_design.py",
+   "code/26_r5_leakage_mechanisms.py",
+   "code/27_r5_ensemble_power_permutation.py",
+   "code/28_r5_wrds_vintage_probe.py",
+   "code/29_r5_wrds_vintage_probe2.py",
+   "code/30_r5_pull_snapshot_sample.py",
+   "code/31_r5_vintage_comparison.py",
+   "code/32_r5_sec_fsds_extract_ec2.py",
+   "code/33_r5_first_reported_comparison.py",
+   "code/34_r5_first_reported_prediction.py",
+   "code/35_r5_specification_curve.py",
+   "code/36_r5_independent_recomputation.py",
+   "code/37_r5_figures.py",
+   "code/38_r5_make_numbers_tables.py",
+   "code/39_r5_pipeline_manifest.py",
+   "code/40_r5_alternative_labels.py",
+   "code/41_r5_make_definitions.py",
+   "code/42_r5_exact_date_network.py",
+   "code/43_r5_exact_date_evaluation.py",
+   "code/44_r5_exact_spec_curve.py",
+   "code/45_r5_final_independent_recomputation.py",
+   "code/46_r5_exact_permutation.py",
+   "code/47_r5_final_figures.py",
+   "code/50_r5_primary_screening_metrics.py",
+   "code/51_r5_actual_filing_financial.py",
+   "code/52_r5_mature_training_sensitivity.py",
+   "code/62_r5_firm_embargo_sensitivity.py",
+   "code/65_r5_name_filter_independent_check.py",
+   "code/66_r5_case_structure_timeline.py",
+   "code/68_r5_neighbour_information_flow.py",
+   "code/69_r5_bootstrap_reproduction.py",
+   "code/72_r5_bootstrap_independent_check.py"
+  ],
+  "formation_time": "P = datadate + 90 days",
+  "outcome_time": "first fraud-flagged filing after P for a restated period overlapping the fiscal year, within P + L years",
+  "factor_time": "not applicable (no factors)",
+  "missing_return_rule": "not applicable (no returns); Compustat missing items: see SAMPLE_TIME_MISSINGNESS_CARD.md",
+  "delisting_rule": "not applicable (no returns)",
+  "revision_change_waterfall": "reviews/REVISION_CHANGE_WATERFALL.json",
+  "shared_loader_dependencies": [
+   "Director Interlocks paper (separate code base, same Audit Analytics/Compustat sources): CONTAGION_AUDIT_from_SREP_R5_2026-12-23.md"
+  ]
+ },
+ "results": [
+  {
+   "path": "results/r5_diagnostics.json",
+   "sha256": "c85f3607600589e124df3a131e62855a3048bfd599cd2a68e17ce562a4ad0c43",
+   "producer": "code/24_r5_censoring_spell_diagnostics.py",
+   "panel_sha256": "6c315b9df441536ef23870d0418fc314be990b8d548491f47b80b439563ba675",
+   "sample_id": "R5-exactP-at-risk-95204",
+   "config_sha256": "25b7f06a1b36f964e69a26a8f60f49b1041825889086fdc4ba393467e73fe0a1"
+  },
+  {
+   "path": "results/r5_prospective.json",
+   "sha256": "12323f9e08038157d0bdb348ee452519f2c8655eec702ff056edf59f17faa575",
+   "producer": "code/25_r5_prospective_design.py",
+   "panel_sha256": "6c315b9df441536ef23870d0418fc314be990b8d548491f47b80b439563ba675",
+   "sample_id": "R5-exactP-at-risk-95204",
+   "config_sha256": "25b7f06a1b36f964e69a26a8f60f49b1041825889086fdc4ba393467e73fe0a1"
+  },
+  {
+   "path": "results/r5_leakage_mechanisms.json",
+   "sha256": "26ec089910c6d8d155905a04af7c791a607c22a1e4ec0021ae11adbe897e236a",
+   "producer": "code/26_r5_leakage_mechanisms.py",
+   "panel_sha256": "6c315b9df441536ef23870d0418fc314be990b8d548491f47b80b439563ba675",
+   "sample_id": "R5-exactP-at-risk-95204",
+   "config_sha256": "25b7f06a1b36f964e69a26a8f60f49b1041825889086fdc4ba393467e73fe0a1"
+  },
+  {
+   "path": "results/r5_wrds_vintage_probe.json",
+   "sha256": "82a26ab6071c5546b52e6445fd0b7304f53484ca4afc326a141f26813dfb57e5",
+   "producer": "code/28_r5_wrds_vintage_probe.py",
+   "panel_sha256": "6c315b9df441536ef23870d0418fc314be990b8d548491f47b80b439563ba675",
+   "sample_id": "R5-exactP-at-risk-95204",
+   "config_sha256": "25b7f06a1b36f964e69a26a8f60f49b1041825889086fdc4ba393467e73fe0a1"
+  },
+  {
+   "path": "results/r5_wrds_vintage_probe2.json",
+   "sha256": "7d51a65799969ec66bc175507f10b4c1908d2aba35d0584ebff0869c425bddd6",
+   "producer": "code/29_r5_wrds_vintage_probe2.py",
+   "panel_sha256": "6c315b9df441536ef23870d0418fc314be990b8d548491f47b80b439563ba675",
+   "sample_id": "R5-exactP-at-risk-95204",
+   "config_sha256": "25b7f06a1b36f964e69a26a8f60f49b1041825889086fdc4ba393467e73fe0a1"
+  },
+  {
+   "path": "results/r5_snapsamp_metadata.json",
+   "sha256": "2a33ef33dacfe1de7bff25a48ec24d58d5464375c6ec4341bc262bf4cd77fdee",
+   "producer": "code/30_r5_pull_snapshot_sample.py",
+   "panel_sha256": "6c315b9df441536ef23870d0418fc314be990b8d548491f47b80b439563ba675",
+   "sample_id": "R5-exactP-at-risk-95204",
+   "config_sha256": "25b7f06a1b36f964e69a26a8f60f49b1041825889086fdc4ba393467e73fe0a1"
+  },
+  {
+   "path": "results/r5_vintage_comparison.json",
+   "sha256": "7fab873418caf3eeeb6b8ad6108ea0ef228bb5cc7b2cf51ce967b85d7fd6a49b",
+   "producer": "code/31_r5_vintage_comparison.py",
+   "panel_sha256": "6c315b9df441536ef23870d0418fc314be990b8d548491f47b80b439563ba675",
+   "sample_id": "R5-exactP-at-risk-95204",
+   "config_sha256": "25b7f06a1b36f964e69a26a8f60f49b1041825889086fdc4ba393467e73fe0a1"
+  },
+  {
+   "path": "results/r5_first_reported.json",
+   "sha256": "2d9cfb9fe33bbc0319cdc15b850fe52cdb718fc31f91b27be833498b994dd8ed",
+   "producer": "code/33_r5_first_reported_comparison.py",
+   "panel_sha256": "6c315b9df441536ef23870d0418fc314be990b8d548491f47b80b439563ba675",
+   "sample_id": "R5-exactP-at-risk-95204",
+   "config_sha256": "25b7f06a1b36f964e69a26a8f60f49b1041825889086fdc4ba393467e73fe0a1"
+  },
+  {
+   "path": "results/r5_first_reported_prediction.json",
+   "sha256": "b7dd50d8ba75ace206d2ad66d4b38cb6b2b386e846e98c1b5abc46a807235a7b",
+   "producer": "code/34_r5_first_reported_prediction.py",
+   "panel_sha256": "6c315b9df441536ef23870d0418fc314be990b8d548491f47b80b439563ba675",
+   "sample_id": "R5-exactP-at-risk-95204",
+   "config_sha256": "25b7f06a1b36f964e69a26a8f60f49b1041825889086fdc4ba393467e73fe0a1"
+  },
+  {
+   "path": "results/r5_figure_data.json",
+   "sha256": "27c73615143f5db63a9eabd733366f8d9f6ef1f3a376e3aaaec7097fc759b78e",
+   "producer": "code/47_r5_final_figures.py",
+   "panel_sha256": "6c315b9df441536ef23870d0418fc314be990b8d548491f47b80b439563ba675",
+   "sample_id": "R5-exactP-at-risk-95204",
+   "config_sha256": "25b7f06a1b36f964e69a26a8f60f49b1041825889086fdc4ba393467e73fe0a1"
+  },
+  {
+   "path": "results/r5_alternative_labels.json",
+   "sha256": "6651ab8adea3a8254260e310082db46459d8465757941be24949a201afd3afd6",
+   "producer": "code/40_r5_alternative_labels.py",
+   "panel_sha256": "6c315b9df441536ef23870d0418fc314be990b8d548491f47b80b439563ba675",
+   "sample_id": "R5-exactP-at-risk-95204",
+   "config_sha256": "25b7f06a1b36f964e69a26a8f60f49b1041825889086fdc4ba393467e73fe0a1"
+  },
+  {
+   "path": "results/r5_exact_network_build.json",
+   "sha256": "f8cac599864b1aa8ab73754cc5fe18180a4bca669adbdf8a8a492311148d4529",
+   "producer": "code/42_r5_exact_date_network.py",
+   "panel_sha256": "6c315b9df441536ef23870d0418fc314be990b8d548491f47b80b439563ba675",
+   "sample_id": "R5-exactP-at-risk-95204",
+   "config_sha256": "25b7f06a1b36f964e69a26a8f60f49b1041825889086fdc4ba393467e73fe0a1"
+  },
+  {
+   "path": "results/r5_exact_date_evaluation.json",
+   "sha256": "f32ac461e4acdfcfce3dff7d70c0779d33c79aac8200039c4a5ab15615f0f8dc",
+   "producer": "code/43_r5_exact_date_evaluation.py",
+   "panel_sha256": "6c315b9df441536ef23870d0418fc314be990b8d548491f47b80b439563ba675",
+   "sample_id": "R5-exactP-at-risk-95204",
+   "config_sha256": "25b7f06a1b36f964e69a26a8f60f49b1041825889086fdc4ba393467e73fe0a1"
+  },
+  {
+   "path": "results/r5_spec_curve_exact.json",
+   "sha256": "b4ce82f5fe7be85e7861bd4dfd2dadea36662fd08f2f26bbcf1c4c44cfbda1f2",
+   "producer": "code/44_r5_exact_spec_curve.py",
+   "panel_sha256": "6c315b9df441536ef23870d0418fc314be990b8d548491f47b80b439563ba675",
+   "sample_id": "R5-exactP-at-risk-95204",
+   "config_sha256": "25b7f06a1b36f964e69a26a8f60f49b1041825889086fdc4ba393467e73fe0a1"
+  },
+  {
+   "path": "results/r5_final_crosscheck.json",
+   "sha256": "5ba991b61ba5924f7e70cdad31901b368041b73260583fde81c50e548704e95e",
+   "producer": "code/45_r5_final_independent_recomputation.py",
+   "panel_sha256": "6c315b9df441536ef23870d0418fc314be990b8d548491f47b80b439563ba675",
+   "sample_id": "R5-exactP-at-risk-95204",
+   "config_sha256": "25b7f06a1b36f964e69a26a8f60f49b1041825889086fdc4ba393467e73fe0a1"
+  },
+  {
+   "path": "results/r5_exact_permutation.json",
+   "sha256": "5901d68bf9ddb55781328df53c72756a87b0d23f366ddbe43902568edbaae77f",
+   "producer": "code/46_r5_exact_permutation.py",
+   "panel_sha256": "6c315b9df441536ef23870d0418fc314be990b8d548491f47b80b439563ba675",
+   "sample_id": "R5-exactP-at-risk-95204",
+   "config_sha256": "25b7f06a1b36f964e69a26a8f60f49b1041825889086fdc4ba393467e73fe0a1"
+  },
+  {
+   "path": "results/r5_primary_screening_metrics.json",
+   "sha256": "58ada2e79f0a6b7499cdacc7c8b4533418c7a64c3b68c41e20e200aadcaf7cf9",
+   "producer": "code/50_r5_primary_screening_metrics.py",
+   "panel_sha256": "6c315b9df441536ef23870d0418fc314be990b8d548491f47b80b439563ba675",
+   "sample_id": "R5-exactP-at-risk-95204",
+   "config_sha256": "25b7f06a1b36f964e69a26a8f60f49b1041825889086fdc4ba393467e73fe0a1"
+  },
+  {
+   "path": "results/r5_actual_filing_financial.json",
+   "sha256": "09a950732d00a304c4c6db27ccbc233802bdbcb18a3442e38e5a82114e164373",
+   "producer": "code/51_r5_actual_filing_financial.py",
+   "panel_sha256": "6c315b9df441536ef23870d0418fc314be990b8d548491f47b80b439563ba675",
+   "sample_id": "R5-exactP-at-risk-95204",
+   "config_sha256": "25b7f06a1b36f964e69a26a8f60f49b1041825889086fdc4ba393467e73fe0a1"
+  },
+  {
+   "path": "results/r5_mature_training_sensitivity.json",
+   "sha256": "1949d8c74fa4fdbba850c9897a49e1db5c59e126e1a98a93aa267e02bbfdb081",
+   "producer": "code/52_r5_mature_training_sensitivity.py",
+   "panel_sha256": "6c315b9df441536ef23870d0418fc314be990b8d548491f47b80b439563ba675",
+   "sample_id": "R5-exactP-at-risk-95204",
+   "config_sha256": "25b7f06a1b36f964e69a26a8f60f49b1041825889086fdc4ba393467e73fe0a1"
+  },
+  {
+   "path": "results/r5_firm_embargo_sensitivity.json",
+   "sha256": "5c41cf97dbb5495f78206baf4ecc570fce32d4f0297ea7b03611073593b3004c",
+   "producer": "code/62_r5_firm_embargo_sensitivity.py",
+   "panel_sha256": "6c315b9df441536ef23870d0418fc314be990b8d548491f47b80b439563ba675",
+   "sample_id": "R5-exactP-at-risk-95204",
+   "config_sha256": "25b7f06a1b36f964e69a26a8f60f49b1041825889086fdc4ba393467e73fe0a1"
+  },
+  {
+   "path": "results/r5_name_filter_independent_check.json",
+   "sha256": "243a3e55947b93aeb37161a728a44d0530e9297350dd6b44015586ce9cbc359d",
+   "producer": "code/65_r5_name_filter_independent_check.py",
+   "panel_sha256": "6c315b9df441536ef23870d0418fc314be990b8d548491f47b80b439563ba675",
+   "sample_id": "R5-exactP-at-risk-95204",
+   "config_sha256": "25b7f06a1b36f964e69a26a8f60f49b1041825889086fdc4ba393467e73fe0a1"
+  },
+  {
+   "path": "results/r5_case_structure_timeline.json",
+   "sha256": "003cf4c469a4e9864ea1993b155ec36dbc4416dca325cc2a7323de21521ebd58",
+   "producer": "code/66_r5_case_structure_timeline.py",
+   "panel_sha256": "6c315b9df441536ef23870d0418fc314be990b8d548491f47b80b439563ba675",
+   "sample_id": "R5-exactP-at-risk-95204",
+   "config_sha256": "25b7f06a1b36f964e69a26a8f60f49b1041825889086fdc4ba393467e73fe0a1"
+  },
+  {
+   "path": "results/r5_neighbour_information_flow.json",
+   "sha256": "aa379fd81dba9462013cfe8dde1dcc56db4ee51f16f194dcd412b2b575ee4631",
+   "producer": "code/68_r5_neighbour_information_flow.py",
+   "panel_sha256": "6c315b9df441536ef23870d0418fc314be990b8d548491f47b80b439563ba675",
+   "sample_id": "R5-exactP-at-risk-95204",
+   "config_sha256": "25b7f06a1b36f964e69a26a8f60f49b1041825889086fdc4ba393467e73fe0a1"
+  },
+  {
+   "path": "results/r5_bootstrap_reproduction.json",
+   "sha256": "a32e1a9baa4af9b2a1d1bf8ede311650d94755e8372e6ef02339a0fd2dbb59a8",
+   "producer": "code/69_r5_bootstrap_reproduction.py",
+   "panel_sha256": "6c315b9df441536ef23870d0418fc314be990b8d548491f47b80b439563ba675",
+   "sample_id": "R5-exactP-at-risk-95204",
+   "config_sha256": "25b7f06a1b36f964e69a26a8f60f49b1041825889086fdc4ba393467e73fe0a1"
+  },
+  {
+   "path": "results/r5_bootstrap_independent_check.json",
+   "sha256": "8194b0371a5e723a5f494f893f7b8aa7c53db6283f9181b1d2902804c1b9386f",
+   "producer": "code/72_r5_bootstrap_independent_check.py",
+   "panel_sha256": "6c315b9df441536ef23870d0418fc314be990b8d548491f47b80b439563ba675",
+   "sample_id": "R5-exactP-at-risk-95204",
+   "config_sha256": "25b7f06a1b36f964e69a26a8f60f49b1041825889086fdc4ba393467e73fe0a1"
+  },
+  {
+   "path": "results/r5_config.json",
+   "sha256": "25b7f06a1b36f964e69a26a8f60f49b1041825889086fdc4ba393467e73fe0a1",
+   "producer": "code/39_r5_pipeline_manifest.py",
+   "panel_sha256": "6c315b9df441536ef23870d0418fc314be990b8d548491f47b80b439563ba675",
+   "sample_id": "R5-exactP-at-risk-95204",
+   "config_sha256": "25b7f06a1b36f964e69a26a8f60f49b1041825889086fdc4ba393467e73fe0a1"
+  },
+  {
+   "path": "results/SAMPLE_FLOW.json",
+   "sha256": "bcdc28188e5ea11791102add4fc06cadd5b9c46aaf904d1507df77e67e5d04ba",
+   "producer": "code/39_r5_pipeline_manifest.py",
+   "panel_sha256": "6c315b9df441536ef23870d0418fc314be990b8d548491f47b80b439563ba675",
+   "sample_id": "R5-exactP-at-risk-95204",
+   "config_sha256": "25b7f06a1b36f964e69a26a8f60f49b1041825889086fdc4ba393467e73fe0a1"
+  },
+  {
+   "path": "results/CONTROLS.json",
+   "sha256": "4e09a19b906eb5124adf9a98ab897d685038847181e5307629ad4d62df835f5a",
+   "producer": "code/39_r5_pipeline_manifest.py",
+   "panel_sha256": "6c315b9df441536ef23870d0418fc314be990b8d548491f47b80b439563ba675",
+   "sample_id": "R5-exactP-at-risk-95204",
+   "config_sha256": "25b7f06a1b36f964e69a26a8f60f49b1041825889086fdc4ba393467e73fe0a1"
+  },
+  {
+   "path": "results/HEADLINE_CROSSCHECK.json",
+   "sha256": "839711b1b5ac2ba3c011a9932cef270d1a87392bfba421119f2597a0d365c52a",
+   "producer": "code/39_r5_pipeline_manifest.py",
+   "panel_sha256": "6c315b9df441536ef23870d0418fc314be990b8d548491f47b80b439563ba675",
+   "sample_id": "R5-exactP-at-risk-95204",
+   "config_sha256": "25b7f06a1b36f964e69a26a8f60f49b1041825889086fdc4ba393467e73fe0a1"
+  }
+ ],
+ "result_exclusions": [
+  "results/paper_numbers.json",
+  "results/final_submission_audit.json",
+  "results/missingness_sensitivity.json",
+  "results/r3_clarifications.json",
+  "results/reference_audit.json",
+  "results/reference_field_audit.json",
+  "results/r5_ensemble.json",
+  "results/r5_spec_curve.json",
+  "results/r5_independent_recomputation.json"
+ ],
+ "sample_flow": {
+  "path": "results/SAMPLE_FLOW.json",
+  "sha256": "bcdc28188e5ea11791102add4fc06cadd5b9c46aaf904d1507df77e67e5d04ba",
+  "reconciles": true
+ },
+ "controls": {
+  "calendar_outcome_alignment": {
+   "status": "PASS",
+   "artifact": "results/CONTROLS.json",
+   "key": "calendar_outcome_alignment"
+  },
+  "factor_outcome_alignment": {
+   "status": "PASS",
+   "artifact": "results/CONTROLS.json",
+   "key": "factor_outcome_alignment"
+  },
+  "missingness_semantics": {
+   "status": "PASS",
+   "artifact": "results/CONTROLS.json",
+   "key": "missingness_semantics"
+  },
+  "delisting_returns": {
+   "status": "PASS",
+   "artifact": "results/CONTROLS.json",
+   "key": "delisting_returns"
+  },
+  "formation_eligibility_no_future": {
+   "status": "PASS",
+   "artifact": "results/CONTROLS.json",
+   "key": "formation_eligibility_no_future"
+  },
+  "design_matrix_rank": {
+   "status": "PASS",
+   "artifact": "results/CONTROLS.json",
+   "key": "design_matrix_rank"
+  },
+  "known_answer": {
+   "status": "PASS",
+   "artifact": "results/CONTROLS.json",
+   "key": "known_answer"
+  },
+  "headline_two_route": {
+   "status": "PASS",
+   "artifact": "results/CONTROLS.json",
+   "key": "headline_two_route"
+  },
+  "expected_range_bug_first": {
+   "status": "PASS",
+   "artifact": "results/CONTROLS.json",
+   "key": "expected_range_bug_first"
+  },
+  "legacy_contamination": {
+   "status": "PASS",
+   "artifact": "results/CONTROLS.json",
+   "key": "legacy_contamination"
+  },
+  "result_json_finite": {
+   "status": "PASS",
+   "artifact": "results/CONTROLS.json",
+   "key": "result_json_finite"
+  },
+  "independent_recomputation": {
+   "status": "PASS",
+   "artifact": "results/CONTROLS.json",
+   "key": "independent_recomputation"
+  }
+ },
+ "headline_crosschecks": [
+  {
+   "claim": "final exact-P at-risk NET4 increment",
+   "route_a": 0.0018329787771932393,
+   "route_b": 0.0018329787771933503,
+   "abs_diff": 1.1102230246251565e-16,
+   "tolerance": 1e-09,
+   "status": "PASS"
+  },
+  {
+   "claim": "final FIN ROC-AUC",
+   "route_a": 0.6668366491823049,
+   "route_b": 0.6668366491823049,
+   "abs_diff": 0.0,
+   "tolerance": 1e-09,
+   "status": "PASS"
+  },
+  {
+   "claim": "final test positives",
+   "route_a": 104,
+   "route_b": 104,
+   "abs_diff": 0,
+   "tolerance": 0,
+   "status": "PASS"
+  },
+  {
+   "claim": "permutation observed equals final increment",
+   "route_a": 0.0018329787771932393,
+   "route_b": 0.0018329787771932393,
+   "abs_diff": 0.0,
+   "tolerance": 1e-12,
+   "status": "PASS"
+  }
+ ],
+ "risky_transform_allowlist": [
+  {
+   "location": "code/r5_common.py:38",
+   "pattern": "drop_duplicates",
+   "field": "funda (gvkey, fyear)",
+   "reason": "key uniqueness guard inherited from R4; no duplicate key exists",
+   "pre_count": 181634,
+   "post_count": 181634,
+   "validation_assertion": "pre_count == post_count (computed in 39)"
+  },
+  {
+   "location": "code/r5_common.py:43",
+   "pattern": "fillna(0)",
+   "field": "28 Compustat items",
+   "reason": "Bao et al. (2020) convention, not a verified economic zero; alternatives reported in r5_spec_curve.json missing",
+   "pre_count": 202834,
+   "post_count": 0,
+   "validation_assertion": "spec-curve missing-data variants"
+  },
+  {
+   "location": "code/24_r5_censoring_spell_diagnostics.py:46",
+   "pattern": "drop_duplicates",
+   "field": "funda (gvkey, fyear)",
+   "reason": "key uniqueness guard inherited from R4; no duplicate key exists",
+   "pre_count": 181634,
+   "post_count": 181634,
+   "validation_assertion": "pre_count == post_count (computed in 39)"
+  },
+  {
+   "location": "code/25_r5_prospective_design.py:52",
+   "pattern": "drop_duplicates",
+   "field": "funda (gvkey, fyear)",
+   "reason": "key uniqueness guard inherited from R4; no duplicate key exists",
+   "pre_count": 181634,
+   "post_count": 181634,
+   "validation_assertion": "pre_count == post_count (computed in 39)"
+  },
+  {
+   "location": "code/25_r5_prospective_design.py:53",
+   "pattern": "fillna(0)",
+   "field": "28 Compustat items",
+   "reason": "Bao et al. (2020) convention, not a verified economic zero; alternatives reported in r5_spec_curve.json missing",
+   "pre_count": 202834,
+   "post_count": 0,
+   "validation_assertion": "spec-curve missing-data variants"
+  },
+  {
+   "location": "code/26_r5_leakage_mechanisms.py:58",
+   "pattern": "drop_duplicates",
+   "field": "funda (gvkey, fyear)",
+   "reason": "key uniqueness guard inherited from R4; no duplicate key exists",
+   "pre_count": 181634,
+   "post_count": 181634,
+   "validation_assertion": "pre_count == post_count (computed in 39)"
+  },
+  {
+   "location": "code/26_r5_leakage_mechanisms.py:59",
+   "pattern": "fillna(0)",
+   "field": "28 Compustat items",
+   "reason": "Bao et al. (2020) convention, not a verified economic zero; alternatives reported in r5_spec_curve.json missing",
+   "pre_count": 202834,
+   "post_count": 0,
+   "validation_assertion": "spec-curve missing-data variants"
+  },
+  {
+   "location": "code/26_r5_leakage_mechanisms.py:216",
+   "pattern": "drop_duplicates",
+   "field": "director events (exact duplicate rows)",
+   "reason": "exact duplicate (firm, name, year) rows carry no extra information for graph construction; same rule as R4 02/08/10",
+   "pre_count": 290735,
+   "post_count": 274771,
+   "validation_assertion": "rebuilt primary network equals panel features (known answer)"
+  },
+  {
+   "location": "code/31_r5_vintage_comparison.py:25",
+   "pattern": "drop_duplicates",
+   "field": "funda (gvkey, fyear)",
+   "reason": "key uniqueness guard inherited from R4; no duplicate key exists",
+   "pre_count": 181634,
+   "post_count": 181634,
+   "validation_assertion": "pre_count == post_count (computed in 39)"
+  },
+  {
+   "location": "code/31_r5_vintage_comparison.py:54",
+   "pattern": "drop_duplicates",
+   "field": "snapshot (table, gvkey, fyear)",
+   "reason": "one row per table and firm year for comparison",
+   "pre_count": 18442,
+   "post_count": 18386,
+   "validation_assertion": "counts computed in 39"
+  },
+  {
+   "location": "code/33_r5_first_reported_comparison.py:60",
+   "pattern": "drop_duplicates",
+   "field": "SEC submissions",
+   "reason": "adsh is the SEC accession key; a submission listed in two quarter files is kept once",
+   "pre_count": 100332,
+   "post_count": 100332,
+   "validation_assertion": "see r5_first_reported.json sub_10k_original"
+  },
+  {
+   "location": "code/33_r5_first_reported_comparison.py:63",
+   "pattern": "drop_duplicates",
+   "field": "original 10-K per (cik, period)",
+   "reason": "earliest-filed original after explicit sort by filed, accepted (not input order)",
+   "pre_count": 94682,
+   "post_count": 94652,
+   "validation_assertion": "sort keys explicit"
+  },
+  {
+   "location": "code/33_r5_first_reported_comparison.py:98",
+   "pattern": "drop_duplicates",
+   "field": "funda (gvkey, fyear)",
+   "reason": "key uniqueness guard inherited from R4; no duplicate key exists",
+   "pre_count": 181634,
+   "post_count": 181634,
+   "validation_assertion": "pre_count == post_count (computed in 39)"
+  },
+  {
+   "location": "code/34_r5_first_reported_prediction.py:32",
+   "pattern": "drop_duplicates",
+   "field": "funda (gvkey, fyear)",
+   "reason": "key uniqueness guard inherited from R4; no duplicate key exists",
+   "pre_count": 181634,
+   "post_count": 181634,
+   "validation_assertion": "pre_count == post_count (computed in 39)"
+  },
+  {
+   "location": "code/35_r5_specification_curve.py:45",
+   "pattern": "drop_duplicates",
+   "field": "director events (exact duplicate rows)",
+   "reason": "exact duplicate (firm, name, year) rows carry no extra information for graph construction; same rule as R4 02/08/10",
+   "pre_count": 290735,
+   "post_count": 274771,
+   "validation_assertion": "rebuilt primary network equals panel features (known answer)"
+  },
+  {
+   "location": "code/35_r5_specification_curve.py:46",
+   "pattern": "drop_duplicates",
+   "field": "director events (exact duplicate rows)",
+   "reason": "exact duplicate (firm, name, year) rows carry no extra information for graph construction; same rule as R4 02/08/10",
+   "pre_count": 290735,
+   "post_count": 274771,
+   "validation_assertion": "rebuilt primary network equals panel features (known answer)"
+  },
+  {
+   "location": "code/35_r5_specification_curve.py:53",
+   "pattern": "drop_duplicates",
+   "field": "director events (exact duplicate rows)",
+   "reason": "exact duplicate (firm, name, year) rows carry no extra information for graph construction; same rule as R4 02/08/10",
+   "pre_count": 290735,
+   "post_count": 274771,
+   "validation_assertion": "rebuilt primary network equals panel features (known answer)"
+  },
+  {
+   "location": "code/35_r5_specification_curve.py:101",
+   "pattern": "fillna(0)",
+   "field": "variant-graph network features",
+   "reason": "firm not a node of the variant graph has no board link in the window (isolated); pre_count = largest number of panel rows filled over the variant graphs",
+   "pre_count": 12847,
+   "post_count": 0,
+   "validation_assertion": "variant_node_coverage_of_common_sample in r5_spec_curve.json"
+  },
+  {
+   "location": "code/35_r5_specification_curve.py:124",
+   "pattern": "drop_duplicates",
+   "field": "funda (gvkey, fyear)",
+   "reason": "key uniqueness guard inherited from R4; no duplicate key exists",
+   "pre_count": 181634,
+   "post_count": 181634,
+   "validation_assertion": "pre_count == post_count (computed in 39)"
+  },
+  {
+   "location": "code/35_r5_specification_curve.py:149",
+   "pattern": "fillna(0)",
+   "field": "train-median imputation, columns with no training value",
+   "reason": "median undefined only when the column is missing in every training row; pre_count = number of item columns entirely missing in the full panel",
+   "pre_count": 0,
+   "post_count": 0,
+   "validation_assertion": "train-median variant reported"
+  },
+  {
+   "location": "code/35_r5_specification_curve.py:150",
+   "pattern": "fillna(0)",
+   "field": "train-median imputation, columns with no training value",
+   "reason": "median undefined only when the column is missing in every training row; pre_count = number of item columns entirely missing in the full panel",
+   "pre_count": 0,
+   "post_count": 0,
+   "validation_assertion": "train-median variant reported"
+  },
+  {
+   "location": "code/36_r5_independent_recomputation.py:24",
+   "pattern": "drop_duplicates",
+   "field": "funda (gvkey, fyear)",
+   "reason": "key uniqueness guard inherited from R4; no duplicate key exists",
+   "pre_count": 181634,
+   "post_count": 181634,
+   "validation_assertion": "pre_count == post_count (computed in 39)"
+  },
+  {
+   "location": "code/39_r5_pipeline_manifest.py:90",
+   "pattern": "drop_duplicates",
+   "field": "funda (gvkey, fyear)",
+   "reason": "key uniqueness guard inherited from R4; no duplicate key exists",
+   "pre_count": 181634,
+   "post_count": 181634,
+   "validation_assertion": "pre_count == post_count (computed in 39)"
+  },
+  {
+   "location": "code/39_r5_pipeline_manifest.py:233",
+   "pattern": "drop_duplicates",
+   "field": "funda (gvkey, fyear)",
+   "reason": "key uniqueness guard inherited from R4; no duplicate key exists",
+   "pre_count": 181634,
+   "post_count": 181634,
+   "validation_assertion": "pre_count == post_count (computed in 39)"
+  },
+  {
+   "location": "code/39_r5_pipeline_manifest.py:240",
+   "pattern": "drop_duplicates",
+   "field": "director events (exact duplicate rows)",
+   "reason": "exact duplicate (firm, name, year) rows carry no extra information for graph construction; same rule as R4 02/08/10",
+   "pre_count": 290735,
+   "post_count": 274771,
+   "validation_assertion": "rebuilt primary network equals panel features (known answer)"
+  },
+  {
+   "location": "code/39_r5_pipeline_manifest.py:269",
+   "pattern": "drop_duplicates",
+   "field": "funda (gvkey, fyear)",
+   "reason": "key uniqueness guard inherited from R4; no duplicate key exists",
+   "pre_count": 181634,
+   "post_count": 181634,
+   "validation_assertion": "pre_count == post_count (computed in 39)"
+  },
+  {
+   "location": "code/42_r5_exact_date_network.py:40",
+   "pattern": "drop_duplicates",
+   "field": "director events (exact duplicate rows)",
+   "reason": "exact duplicate (firm, name, year) rows carry no extra information for graph construction; same rule as R4 02/08/10",
+   "pre_count": 290735,
+   "post_count": 274771,
+   "validation_assertion": "rebuilt primary network equals panel features (known answer)"
+  },
+  {
+   "location": "code/42_r5_exact_date_network.py:55",
+   "pattern": "drop_duplicates",
+   "field": "director events (exact duplicate rows)",
+   "reason": "exact duplicate (firm, name, year) rows carry no extra information for graph construction; same rule as R4 02/08/10",
+   "pre_count": 290735,
+   "post_count": 274771,
+   "validation_assertion": "rebuilt primary network equals panel features (known answer)"
+  },
+  {
+   "location": "code/44_r5_exact_spec_curve.py:46",
+   "pattern": "drop_duplicates",
+   "field": "director events (exact duplicate rows)",
+   "reason": "exact duplicate (firm, name, year) rows carry no extra information for graph construction; same rule as R4 02/08/10",
+   "pre_count": 290735,
+   "post_count": 274771,
+   "validation_assertion": "rebuilt primary network equals panel features (known answer)"
+  },
+  {
+   "location": "code/44_r5_exact_spec_curve.py:88",
+   "pattern": "drop_duplicates",
+   "field": "funda (gvkey, fyear)",
+   "reason": "key uniqueness guard inherited from R4; no duplicate key exists",
+   "pre_count": 181634,
+   "post_count": 181634,
+   "validation_assertion": "pre_count == post_count (computed in 39)"
+  },
+  {
+   "location": "code/44_r5_exact_spec_curve.py:98",
+   "pattern": "fillna(0)",
+   "field": "train-median imputation, columns with no training value",
+   "reason": "median undefined only when the column is missing in every training row; pre_count = number of item columns entirely missing in the full panel",
+   "pre_count": 0,
+   "post_count": 0,
+   "validation_assertion": "train-median variant reported"
+  },
+  {
+   "location": "code/45_r5_final_independent_recomputation.py:17",
+   "pattern": "drop_duplicates",
+   "field": "funda (gvkey, fyear)",
+   "reason": "key uniqueness guard inherited from R4; no duplicate key exists",
+   "pre_count": 181634,
+   "post_count": 181634,
+   "validation_assertion": "pre_count == post_count (computed in 39)"
+  },
+  {
+   "location": "code/45_r5_final_independent_recomputation.py:18",
+   "pattern": "fillna(0)",
+   "field": "28 Compustat items",
+   "reason": "Bao et al. (2020) convention, not a verified economic zero; alternatives reported in r5_spec_curve.json missing",
+   "pre_count": 202834,
+   "post_count": 0,
+   "validation_assertion": "spec-curve missing-data variants"
+  },
+  {
+   "location": "code/51_r5_actual_filing_financial.py:20",
+   "pattern": "fillna(0)",
+   "field": "validated first-reported financial items in strict original-filing sensitivity",
+   "reason": "no current-vintage value is substituted; an unavailable accepted item follows the benchmark missing-item zero convention and the manuscript states this explicitly",
+   "pre_count": 766262,
+   "post_count": 0,
+   "validation_assertion": "strict sensitivity includes only original filings by P with positive first-reported assets; r5_actual_filing_financial.json records the resulting sample"
+  },
+  {
+   "location": "code/65_r5_name_filter_independent_check.py:7",
+   "pattern": "drop_duplicates",
+   "field": "director events (exact duplicate rows)",
+   "reason": "exact duplicate (firm, name, year) rows carry no extra information for graph construction; same rule as R4 02/08/10",
+   "pre_count": 290735,
+   "post_count": 274771,
+   "validation_assertion": "rebuilt primary network equals panel features (known answer)"
+  },
+  {
+   "location": "code/65_r5_name_filter_independent_check.py:9",
+   "pattern": "drop_duplicates",
+   "field": "director events (exact duplicate rows)",
+   "reason": "exact duplicate (firm, name, year) rows carry no extra information for graph construction; same rule as R4 02/08/10",
+   "pre_count": 290735,
+   "post_count": 274771,
+   "validation_assertion": "rebuilt primary network equals panel features (known answer)"
+  },
+  {
+   "location": "code/66_r5_case_structure_timeline.py:126",
+   "pattern": "drop_duplicates",
+   "field": "funda (gvkey, fyear)",
+   "reason": "key uniqueness guard inherited from R4; no duplicate key exists",
+   "pre_count": 181634,
+   "post_count": 181634,
+   "validation_assertion": "pre_count == post_count (computed in 39)"
+  },
+  {
+   "location": "code/66_r5_case_structure_timeline.py:140",
+   "pattern": "drop_duplicates",
+   "field": "director events (exact duplicate rows)",
+   "reason": "exact duplicate (firm, name, year) rows carry no extra information for graph construction; same rule as R4 02/08/10",
+   "pre_count": 290735,
+   "post_count": 274771,
+   "validation_assertion": "rebuilt primary network equals panel features (known answer)"
+  },
+  {
+   "location": "code/68_r5_neighbour_information_flow.py:35",
+   "pattern": "drop_duplicates",
+   "field": "director events (exact duplicate rows)",
+   "reason": "exact duplicate (firm, name, year) rows carry no extra information for graph construction; same rule as R4 02/08/10",
+   "pre_count": 290735,
+   "post_count": 274771,
+   "validation_assertion": "rebuilt primary network equals panel features (known answer)"
+  }
+ ],
+ "provenance_manifest": {
+  "path": "results/PROVENANCE_MANIFEST.json",
+  "sha256": "a565e72e91092bb51038f19a4fabebec375bcbb8333038c185c76b76135d50a5"
+ },
+ "interface_cards": [
+  "docs/INTERFACE_CARD_AUDIT_ANALYTICS.md",
+  "docs/INTERFACE_CARD_COMPUSTAT_FUNDA.md",
+  "docs/INTERFACE_CARD_SEC_FSDS.md",
+  "docs/INTERFACE_CARD_EXACT_NETWORK.md",
+  "docs/INTERFACE_CARD_INDEPENDENT_AUDIT.md"
+ ],
+ "expected_ranges": "paper/5th_revision/PREREG_R5_corrected_design.md",
+ "independent_review": "reviews/INDEPENDENT_REVIEW_R5.md",
+ "notes": [
+  "controls marked not applicable are design facts, recorded with the reason in CONTROLS.json",
+  "code/28-30 import the policy-mandated WRDS connector ~/PhD/code/wrds_connect_once.py (one Duo attempt per session); it is outside the paper root by design and reads no data",
+  "reviews/INDEPENDENT_REVIEW_R5_ADDENDUM.md independently checks the rebuilt point-in-time name-filter variant across 20 snapshots"
+ ]
+}

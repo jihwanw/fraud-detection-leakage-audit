@@ -1,0 +1,59 @@
+{
+ "accepted_items": [
+  "act",
+  "ap",
+  "at",
+  "ceq",
+  "csho",
+  "dltis",
+  "ib",
+  "invt",
+  "lct",
+  "lt",
+  "ni",
+  "pstk",
+  "sale",
+  "txp",
+  "txt"
+ ],
+ "n_financial_features": 15,
+ "panel_rows": 95311,
+ "at_risk_rows": 95204,
+ "matched_positive_assets": 59074,
+ "filed_by_P": 53809,
+ "late_filed": 5265,
+ "missing_or_nonpositive_assets": 36237,
+ "primary_at_risk_rows": 41181,
+ "primary_filed_by_P_rows": 33254,
+ "primary_late_rows": 3520,
+ "primary_missing_rows": 4407,
+ "primary_late_positives": 22,
+ "primary_missing_positives": 6,
+ "test_n": 33254,
+ "test_pos": 76,
+ "auc": {
+  "FIN15": 0.5927800524126641,
+  "FIN15+NET4": 0.5916700111995584
+ },
+ "net4_vs_fin15": {
+  "delta": -0.0011100412131056503,
+  "boot_mean": -0.0015507787681078202,
+  "se": 0.008666564291928237,
+  "lo": -0.018027793610823104,
+  "hi": 0.016395214258832183,
+  "p_gt_zero": 0.4215,
+  "n_valid": 2000
+ },
+ "per_seed_delta": [
+  0.0004770916682265147,
+  0.008195427534415711,
+  -0.0006565463480873168,
+  -0.0093403682211739,
+  0.006205562658832209,
+  -0.0339575844487946,
+  0.0018936930305752941,
+  -0.01906363919020526,
+  0.030969911894692448,
+  0.025835723418498713
+ ]
+}

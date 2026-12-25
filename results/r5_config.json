@@ -1,0 +1,40 @@
+{
+ "prediction_date": "datadate + 90 days",
+ "extraction_bound_restatements": "2024-12-31",
+ "primary_detection_lag_years": 3,
+ "first_test_year": 2012,
+ "train_start": 2004,
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "learner": "RUSBoost(DecisionTree min_samples_leaf=5, 300 estimators, learning rate 0.1)",
+ "bootstrap": "paired firm cluster, 2000",
+ "retry_rule": "only ValueError containing 'worse than random'; retry seed s + 10007*k for k=1..10; stop at first success",
+ "canonical_order": [
+  "year",
+  "numeric cik",
+  "gvkey"
+ ],
+ "network_information_date": "eff_date <= P; feed-17 file_date <= P; fraud filing date < P",
+ "eligibility": "no fraud-flagged overlapping period filed on/before P",
+ "financial_vintage": "primary FIN uses current-vintage Compustat; hybrid and strict original-filing sensitivities are reported separately",
+ "manuscript_title": "Rolling board-event linkage features yield small and specification-sensitive changes in date-aligned corporate fraud prediction",
+ "packages": {
+  "python": "3.13.7",
+  "scikit-learn": "1.8.0",
+  "imbalanced-learn": "0.14.1",
+  "pandas": "2.2.3",
+  "numpy": "2.4.1",
+  "networkx": "3.6.1",
+  "scipy": "1.17.0"
+ }
+}

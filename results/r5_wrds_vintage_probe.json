@@ -1,0 +1,3347 @@
+{
+  "schemas": [
+    "audit_audit_comp",
+    "audit_audit_comp_old",
+    "calcbench_equity_compensation",
+    "calcbench_equity_compensation_old",
+    "comp",
+    "comp_bank_daily",
+    "comp_bank_daily_old",
+    "comp_execucomp",
+    "comp_execucomp_old",
+    "comp_filings",
+    "comp_global_daily",
+    "comp_global_daily_old",
+    "comp_na_daily_all",
+    "comp_na_daily_all_old",
+    "comp_na_daily_current_old",
+    "comp_ph",
+    "comp_ph_old",
+    "comp_pit",
+    "comp_pit_old",
+    "comp_ratings",
+    "comp_segments_hist_daily",
+    "comp_segments_hist_daily_old",
+    "comp_snapshot",
+    "comp_snapshot_old",
+    "comp_urq",
+    "comp_urq_old",
+    "compbd",
+    "compdcur",
+    "compgd",
+    "comph",
+    "compnad",
+    "compsamp",
+    "compsamp_all",
+    "compsamp_computext",
+    "compsamp_computext_old",
+    "compsamp_snapshot",
+    "compseg",
+    "compsegd",
+    "compsnap",
+    "execcomp",
+    "iss_compensation_analytics",
+    "iss_compensation_analytics_old",
+    "iss_compensation_peers",
+    "iss_compensation_peers_old",
+    "markit_cdxcomps",
+    "markit_cdxcomps_old",
+    "markit_itraxxascomps",
+    "markit_itraxxascomps_old",
+    "markit_itraxxeucomps",
+    "markit_itraxxeucomps_old",
+    "markit_itraxxsocomps",
+    "markit_itraxxsocomps_old",
+    "mpsych_companies",
+    "mpsych_companies_old",
+    "mpsych_esg_companies",
+    "mpsych_esg_companies_old",
+    "pitchbk_companies_deals",
+    "pitchbk_companies_deals_old",
+    "snapsamp",
+    "wrdsapps_link_comp_eushort",
+    "wrdsapps_link_comp_eushort_old",
+    "wrdsapps_link_crsp_comp_bdx",
+    "wrdsapps_link_crsp_comp_bdx_old",
+    "wta_audit_audit_comp"
+  ],
+  "snapshot_like_tables": [
+    {
+      "s": "comp_snapshot",
+      "t": "chars",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "cs_items",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "csco_aaudit",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "csco_afnd",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "csco_afntind",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "csco_ainvval",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "csco_akey",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "csco_atxt",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "csco_iaudit",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "csco_ifndq",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "csco_ifndytd",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "csco_ifntq",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "csco_ifntytd",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "csco_ikey",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "csco_ipcd",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "csco_itxt",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "cscompany",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "cssecurity",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "dd_group",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "dd_group_xref",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "dd_item",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "dd_package",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "r_actioncd",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "sec_idhist",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "wrds_cs_names",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "wrds_csa_pit",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "wrds_csa_pit_dc",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "wrds_csa_pit_dc_sorted",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "wrds_csa_pit_sorted",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "wrds_csa_restated",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "wrds_csa_restated_dc",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "wrds_csa_unrestated",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "wrds_csa_unrestated_dc",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "wrds_csq_pit",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "wrds_csq_pit_dc",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "wrds_csq_pit_dc_sorted",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "wrds_csq_pit_sorted",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "wrds_csq_restated",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "wrds_csq_restated_dc",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "wrds_csq_unrestated",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "wrds_csq_unrestated_dc",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_actionstartconditiontype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_actionstatetype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_actiontype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_activitytype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_changeflagtype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_cleanuptype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_column",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_columntodatabasetype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_columnusetype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_databasetype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_datetimeformattype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_datetimetodatabasetype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_daynotinfeedfrequency",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_delimitertype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_emailaccounttype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_errormessage",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_failuretype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_feedfrequencytype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_feedpop",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_hosttype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_indextype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_lengthsemantictype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_loaderobjecttype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_loadersetting",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_loaderver",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_loadjobtype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_loadsubstatetype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_loadsubtype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_notificationtype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_pac",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_pacgroup",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_pacsource",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_pacsourcetohost",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_pacsourcetype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_pacver",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_pacverfeedpoptopacsrchost",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_pacverfeedpoptotableinst",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_pacverfeedpoptozipfile",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_pacverfeedpopupgrade",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_pacverrelationship",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_pacvertofeedpop",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_phasetype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_prepostloadsql",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_prepostloadtype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_progresstype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_proxyprotocoltype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_relationshiptype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_resulttype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_table",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_tableinst",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_tableinstindex",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_tableinstindexcolumn",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_tableinsttocolumn",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_tabletype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_textfile",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_textfilecolumnmapping",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_textfiletype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_upgradeabstraction",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_upgradetable",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_upgradetablesql",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_upgradetype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_validationtype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_zipfile",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_zipfiletotextfile",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_zipfiletype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfc_zipruntype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfl_column",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfl_datagroup",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfl_datagroup_table",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfl_db_version",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfl_file_datagroup",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfl_filelayout",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfl_lrm_cstat_fsup0",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfl_lrm_cstat_fsup0_2",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfl_lrm_cstat_rsup0",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfl_lrm_cstat_tsup0",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfl_lrm_user_load_plan",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfl_mapping",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfl_package",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfl_package_file",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfl_package_rel",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfl_refer",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfl_sequence",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot",
+      "t": "xfl_table",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "chars",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "cs_items",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "csco_aaudit",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "csco_afnd",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "csco_afntind",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "csco_ainvval",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "csco_akey",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "csco_atxt",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "csco_iaudit",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "csco_ifndq",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "csco_ifndytd",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "csco_ifntq",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "csco_ifntytd",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "csco_ikey",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "csco_ipcd",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "csco_itxt",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "cscompany",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "cssecurity",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "dd_group",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "dd_group_xref",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "dd_item",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "dd_package",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "r_actioncd",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "sec_idhist",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "wrds_cs_names",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "wrds_csa_pit",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "wrds_csa_pit_dc",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "wrds_csa_pit_dc_sorted",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "wrds_csa_pit_sorted",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "wrds_csa_restated",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "wrds_csa_restated_dc",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "wrds_csa_unrestated",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "wrds_csa_unrestated_dc",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "wrds_csq_pit",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "wrds_csq_pit_dc",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "wrds_csq_pit_dc_sorted",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "wrds_csq_pit_sorted",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "wrds_csq_restated",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "wrds_csq_restated_dc",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "wrds_csq_unrestated",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "wrds_csq_unrestated_dc",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_actionstartconditiontype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_actionstatetype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_actiontype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_activitytype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_changeflagtype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_cleanuptype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_column",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_columntodatabasetype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_columnusetype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_databasetype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_datetimeformattype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_datetimetodatabasetype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_daynotinfeedfrequency",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_delimitertype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_emailaccounttype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_errormessage",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_failuretype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_feedfrequencytype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_feedpop",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_hosttype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_indextype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_lengthsemantictype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_loaderobjecttype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_loadersetting",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_loaderver",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_loadjobtype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_loadsubstatetype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_loadsubtype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_notificationtype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_pac",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_pacgroup",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_pacsource",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_pacsourcetohost",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_pacsourcetype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_pacver",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_pacverfeedpoptopacsrchost",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_pacverfeedpoptotableinst",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_pacverfeedpoptozipfile",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_pacverfeedpopupgrade",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_pacverrelationship",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_pacvertofeedpop",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_phasetype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_prepostloadsql",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_prepostloadtype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_progresstype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_proxyprotocoltype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_relationshiptype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_resulttype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_table",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_tableinst",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_tableinstindex",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_tableinstindexcolumn",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_tableinsttocolumn",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_tabletype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_textfile",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_textfilecolumnmapping",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_textfiletype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_upgradeabstraction",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_upgradetable",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_upgradetablesql",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_upgradetype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_validationtype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_zipfile",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_zipfiletotextfile",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_zipfiletype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfc_zipruntype",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfl_column",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfl_datagroup",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfl_datagroup_table",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfl_db_version",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfl_file_datagroup",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfl_filelayout",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfl_lrm_cstat_fsup0",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfl_lrm_cstat_fsup0_2",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfl_lrm_cstat_rsup0",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfl_lrm_cstat_tsup0",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfl_lrm_user_load_plan",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfl_mapping",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfl_package",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfl_package_file",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfl_package_rel",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfl_refer",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfl_sequence",
+      "k": "r"
+    },
+    {
+      "s": "comp_snapshot_old",
+      "t": "xfl_table",
+      "k": "r"
+    },
+    {
+      "s": "compsamp_snapshot",
+      "t": "chars",
+      "k": "r"
+    },
+    {
+      "s": "compsamp_snapshot",
+      "t": "wrds_cs_names",
+      "k": "r"
+    },
+    {
+      "s": "compsamp_snapshot",
+      "t": "wrds_csa_pit",
+      "k": "r"
+    },
+    {
+      "s": "compsamp_snapshot",
+      "t": "wrds_csa_pit_sorted",
+      "k": "r"
+    },
+    {
+      "s": "compsamp_snapshot",
+      "t": "wrds_csa_restated",
+      "k": "r"
+    },
+    {
+      "s": "compsamp_snapshot",
+      "t": "wrds_csa_unrestated",
+      "k": "r"
+    },
+    {
+      "s": "compsamp_snapshot",
+      "t": "wrds_csq_pit",
+      "k": "r"
+    },
+    {
+      "s": "compsamp_snapshot",
+      "t": "wrds_csq_pit_sorted",
+      "k": "r"
+    },
+    {
+      "s": "compsamp_snapshot",
+      "t": "wrds_csq_restated",
+      "k": "r"
+    },
+    {
+      "s": "compsamp_snapshot",
+      "t": "wrds_csq_unrestated",
+      "k": "r"
+    },
+    {
+      "s": "compsnap",
+      "t": "chars",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "cs_items",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "csco_aaudit",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "csco_afnd",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "csco_afntind",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "csco_ainvval",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "csco_akey",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "csco_atxt",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "csco_iaudit",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "csco_ifndq",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "csco_ifndytd",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "csco_ifntq",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "csco_ifntytd",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "csco_ikey",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "csco_ipcd",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "csco_itxt",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "cscompany",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "cssecurity",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "dd_group",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "dd_group_xref",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "dd_item",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "dd_package",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "r_actioncd",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "sec_idhist",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "wrds_cs_names",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "wrds_csa_pit",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "wrds_csa_pit_dc",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "wrds_csa_pit_dc_sorted",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "wrds_csa_pit_sorted",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "wrds_csa_restated",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "wrds_csa_restated_dc",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "wrds_csa_unrestated",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "wrds_csa_unrestated_dc",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "wrds_csq_pit",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "wrds_csq_pit_dc",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "wrds_csq_pit_dc_sorted",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "wrds_csq_pit_sorted",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "wrds_csq_restated",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "wrds_csq_restated_dc",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "wrds_csq_unrestated",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "wrds_csq_unrestated_dc",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_actionstartconditiontype",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_actionstatetype",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_actiontype",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_activitytype",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_changeflagtype",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_cleanuptype",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_column",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_columntodatabasetype",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_columnusetype",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_databasetype",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_datetimeformattype",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_datetimetodatabasetype",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_daynotinfeedfrequency",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_delimitertype",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_emailaccounttype",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_errormessage",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_failuretype",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_feedfrequencytype",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_feedpop",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_hosttype",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_indextype",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_lengthsemantictype",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_loaderobjecttype",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_loadersetting",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_loaderver",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_loadjobtype",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_loadsubstatetype",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_loadsubtype",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_notificationtype",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_pac",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_pacgroup",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_pacsource",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_pacsourcetohost",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_pacsourcetype",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_pacver",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_pacverfeedpoptopacsrchost",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_pacverfeedpoptotableinst",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_pacverfeedpoptozipfile",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_pacverfeedpopupgrade",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_pacverrelationship",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_pacvertofeedpop",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_phasetype",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_prepostloadsql",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_prepostloadtype",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_progresstype",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_proxyprotocoltype",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_relationshiptype",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_resulttype",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_table",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_tableinst",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_tableinstindex",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_tableinstindexcolumn",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_tableinsttocolumn",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_tabletype",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_textfile",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_textfilecolumnmapping",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_textfiletype",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_upgradeabstraction",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_upgradetable",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_upgradetablesql",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_upgradetype",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_validationtype",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_zipfile",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_zipfiletotextfile",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_zipfiletype",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfc_zipruntype",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfl_column",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfl_datagroup",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfl_datagroup_table",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfl_db_version",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfl_file_datagroup",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfl_filelayout",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfl_lrm_cstat_fsup0",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfl_lrm_cstat_fsup0_2",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfl_lrm_cstat_rsup0",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfl_lrm_cstat_tsup0",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfl_lrm_user_load_plan",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfl_mapping",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfl_package",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfl_package_file",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfl_package_rel",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfl_refer",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfl_sequence",
+      "k": "v"
+    },
+    {
+      "s": "compsnap",
+      "t": "xfl_table",
+      "k": "v"
+    },
+    {
+      "s": "form_metadata",
+      "t": "comp_snapshot_wrds_cs_names_identifyinginformation",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "comp_snapshot_wrds_csa_pit_balancesheetitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "comp_snapshot_wrds_csa_pit_cashflowitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "comp_snapshot_wrds_csa_pit_extra9_identifyinginformation",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "comp_snapshot_wrds_csa_pit_incomestatementitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "comp_snapshot_wrds_csa_pit_leaseaccountingitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "comp_snapshot_wrds_csa_pit_miscellaneousitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "comp_snapshot_wrds_csa_restated_balancesheetitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "comp_snapshot_wrds_csa_restated_cashflowitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "comp_snapshot_wrds_csa_restated_extra9_identifyinginformation",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "comp_snapshot_wrds_csa_restated_incomestatementitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "comp_snapshot_wrds_csa_restated_leaseaccountingitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "comp_snapshot_wrds_csa_restated_miscellaneousitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "comp_snapshot_wrds_csa_unrestated_balancesheetitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "comp_snapshot_wrds_csa_unrestated_cashflowitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "comp_snapshot_wrds_csa_unrestated_extra9_identifyinginformation",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "comp_snapshot_wrds_csa_unrestated_incomestatementitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "comp_snapshot_wrds_csa_unrestated_leaseaccountingitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "comp_snapshot_wrds_csa_unrestated_miscellaneousitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "comp_snapshot_wrds_csq_pit_balancesheetitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "comp_snapshot_wrds_csq_pit_cashflowitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "comp_snapshot_wrds_csq_pit_extra9_identifyinginformation",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "comp_snapshot_wrds_csq_pit_incomestatementitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "comp_snapshot_wrds_csq_pit_leaseaccountingitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "comp_snapshot_wrds_csq_pit_miscellaneousitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "comp_snapshot_wrds_csq_restated_balancesheetitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "comp_snapshot_wrds_csq_restated_cashflowitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "comp_snapshot_wrds_csq_restated_extra9_identifyinginformation",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "comp_snapshot_wrds_csq_restated_incomestatementitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "comp_snapshot_wrds_csq_restated_leaseaccountingitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "comp_snapshot_wrds_csq_restated_miscellaneousitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "comp_snapshot_wrds_csq_unrestated_balancesheetitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "comp_snapshot_wrds_csq_unrestated_cashflowitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "comp_snapshot_wrds_csq_unrestated_extra9_identifyinginformation",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "comp_snapshot_wrds_csq_unrestated_incomestatementitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "comp_snapshot_wrds_csq_unrestated_leaseaccountingitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "comp_snapshot_wrds_csq_unrestated_miscellaneousitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "compsamp_snapshot_wrds_cs_names_identifyinginformation",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "compsamp_snapshot_wrds_csa_pit_balancesheetitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "compsamp_snapshot_wrds_csa_pit_cashflowitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "compsamp_snapshot_wrds_csa_pit_extra9_identifyinginformation",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "compsamp_snapshot_wrds_csa_pit_incomestatementitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "compsamp_snapshot_wrds_csa_pit_miscellaneousitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "compsamp_snapshot_wrds_csa_restated_balancesheetitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "compsamp_snapshot_wrds_csa_restated_cashflowitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "compsamp_snapshot_wrds_csa_restated_extra9_identifyinginformati",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "compsamp_snapshot_wrds_csa_restated_incomestatementitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "compsamp_snapshot_wrds_csa_restated_miscellaneousitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "compsamp_snapshot_wrds_csa_unrestated_balancesheetitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "compsamp_snapshot_wrds_csa_unrestated_cashflowitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "compsamp_snapshot_wrds_csa_unrestated_extra9_identifyinginforma",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "compsamp_snapshot_wrds_csa_unrestated_incomestatementitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "compsamp_snapshot_wrds_csa_unrestated_miscellaneousitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "compsamp_snapshot_wrds_csq_pit_balancesheetitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "compsamp_snapshot_wrds_csq_pit_cashflowitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "compsamp_snapshot_wrds_csq_pit_extra9_identifyinginformation",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "compsamp_snapshot_wrds_csq_pit_incomestatementitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "compsamp_snapshot_wrds_csq_pit_miscellaneousitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "compsamp_snapshot_wrds_csq_unrestated_balancesheetitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "compsamp_snapshot_wrds_csq_unrestated_cashflowitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "compsamp_snapshot_wrds_csq_unrestated_extra9_identifyinginforma",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "compsamp_snapshot_wrds_csq_unrestated_incomestatementitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "compsamp_snapshot_wrds_csq_unrestated_miscellaneousitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "compsnap_samp_csq_restated_bs",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "compsnap_samp_csq_restated_cf",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "compsnap_samp_csq_restated_is",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata",
+      "t": "compsnap_samp_csq_restated_misc",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_cs_names_hiddenandrequired",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_cs_names_identifyinginformation",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_csa_pit_balancesheetitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_csa_pit_cashflowitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_csa_pit_extra9_identifyinginformation",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_csa_pit_hiddenandrequired",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_csa_pit_incomestatementitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_csa_pit_leaseaccountingitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_csa_pit_miscellaneousitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_csa_restated_balancesheetitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_csa_restated_cashflowitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_csa_restated_extra9_identifyinginformation",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_csa_restated_hiddenandrequired",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_csa_restated_incomestatementitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_csa_restated_leaseaccountingitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_csa_restated_miscellaneousitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_csa_unrestated_balancesheetitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_csa_unrestated_cashflowitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_csa_unrestated_extra9_identifyinginformation",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_csa_unrestated_hiddenandrequired",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_csa_unrestated_incomestatementitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_csa_unrestated_leaseaccountingitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_csa_unrestated_miscellaneousitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_csq_pit_balancesheetitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_csq_pit_cashflowitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_csq_pit_extra9_identifyinginformation",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_csq_pit_hiddenandrequired",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_csq_pit_incomestatementitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_csq_pit_leaseaccountingitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_csq_pit_miscellaneousitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_csq_restated_balancesheetitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_csq_restated_cashflowitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_csq_restated_extra9_identifyinginformation",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_csq_restated_hiddenandrequired",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_csq_restated_incomestatementitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_csq_restated_leaseaccountingitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_csq_restated_miscellaneousitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_csq_unrestated_balancesheetitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_csq_unrestated_cashflowitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_csq_unrestated_extra9_identifyinginformation",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_csq_unrestated_hiddenandrequired",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_csq_unrestated_incomestatementitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_csq_unrestated_leaseaccountingitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "comp_snapshot_wrds_csq_unrestated_miscellaneousitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "compsamp_snapshot_wrds_cs_names_hiddenandrequired",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "compsamp_snapshot_wrds_cs_names_identifyinginformation",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "compsamp_snapshot_wrds_csa_pit_balancesheetitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "compsamp_snapshot_wrds_csa_pit_cashflowitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "compsamp_snapshot_wrds_csa_pit_extra9_identifyinginformation",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "compsamp_snapshot_wrds_csa_pit_hiddenandrequired",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "compsamp_snapshot_wrds_csa_pit_incomestatementitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "compsamp_snapshot_wrds_csa_pit_miscellaneousitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "compsamp_snapshot_wrds_csa_restated_balancesheetitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "compsamp_snapshot_wrds_csa_restated_cashflowitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "compsamp_snapshot_wrds_csa_restated_extra9_identifyinginformati",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "compsamp_snapshot_wrds_csa_restated_hiddenandrequired",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "compsamp_snapshot_wrds_csa_restated_incomestatementitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "compsamp_snapshot_wrds_csa_restated_miscellaneousitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "compsamp_snapshot_wrds_csa_unrestated_balancesheetitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "compsamp_snapshot_wrds_csa_unrestated_cashflowitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "compsamp_snapshot_wrds_csa_unrestated_extra9_identifyinginforma",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "compsamp_snapshot_wrds_csa_unrestated_hiddenandrequired",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "compsamp_snapshot_wrds_csa_unrestated_incomestatementitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "compsamp_snapshot_wrds_csa_unrestated_miscellaneousitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "compsamp_snapshot_wrds_csq_pit_balancesheetitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "compsamp_snapshot_wrds_csq_pit_cashflowitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "compsamp_snapshot_wrds_csq_pit_extra9_identifyinginformation",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "compsamp_snapshot_wrds_csq_pit_hiddenandrequired",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "compsamp_snapshot_wrds_csq_pit_incomestatementitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "compsamp_snapshot_wrds_csq_pit_miscellaneousitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "compsamp_snapshot_wrds_csq_unrestated_balancesheetitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "compsamp_snapshot_wrds_csq_unrestated_cashflowitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "compsamp_snapshot_wrds_csq_unrestated_extra9_identifyinginforma",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "compsamp_snapshot_wrds_csq_unrestated_hiddenandrequired",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "compsamp_snapshot_wrds_csq_unrestated_incomestatementitems",
+      "k": "r"
+    },
+    {
+      "s": "form_metadata_20230206",
+      "t": "compsamp_snapshot_wrds_csq_unrestated_miscellaneousitems",
+      "k": "r"
+    },
+    {
+      "s": "snapsamp",
+      "t": "chars",
+      "k": "v"
+    },
+    {
+      "s": "snapsamp",
+      "t": "wrds_cs_names",
+      "k": "v"
+    },
+    {
+      "s": "snapsamp",
+      "t": "wrds_csa_pit",
+      "k": "v"
+    },
+    {
+      "s": "snapsamp",
+      "t": "wrds_csa_pit_sorted",
+      "k": "v"
+    },
+    {
+      "s": "snapsamp",
+      "t": "wrds_csa_restated",
+      "k": "v"
+    },
+    {
+      "s": "snapsamp",
+      "t": "wrds_csa_unrestated",
+      "k": "v"
+    },
+    {
+      "s": "snapsamp",
+      "t": "wrds_csq_pit",
+      "k": "v"
+    },
+    {
+      "s": "snapsamp",
+      "t": "wrds_csq_pit_sorted",
+      "k": "v"
+    },
+    {
+      "s": "snapsamp",
+      "t": "wrds_csq_restated",
+      "k": "v"
+    },
+    {
+      "s": "snapsamp",
+      "t": "wrds_csq_unrestated",
+      "k": "v"
+    }
+  ],
+  "access": {
+    "comp_snapshot.chars": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.cs_items": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.csco_aaudit": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.csco_afnd": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.csco_afntind": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.csco_ainvval": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.csco_akey": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.csco_atxt": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.csco_iaudit": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.csco_ifndq": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.csco_ifndytd": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.csco_ifntq": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.csco_ifntytd": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.csco_ikey": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.csco_ipcd": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.csco_itxt": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.cscompany": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.cssecurity": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.dd_group": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.dd_group_xref": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.dd_item": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.dd_package": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.r_actioncd": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.sec_idhist": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.wrds_cs_names": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.wrds_csa_pit": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.wrds_csa_pit_dc": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.wrds_csa_pit_dc_sorted": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.wrds_csa_pit_sorted": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.wrds_csa_restated": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.wrds_csa_restated_dc": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.wrds_csa_unrestated": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.wrds_csa_unrestated_dc": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.wrds_csq_pit": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.wrds_csq_pit_dc": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.wrds_csq_pit_dc_sorted": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.wrds_csq_pit_sorted": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.wrds_csq_restated": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.wrds_csq_restated_dc": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.wrds_csq_unrestated": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.wrds_csq_unrestated_dc": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_actionstartconditiontype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_actionstatetype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_actiontype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_activitytype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_changeflagtype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_cleanuptype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_column": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_columntodatabasetype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_columnusetype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_databasetype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_datetimeformattype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_datetimetodatabasetype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_daynotinfeedfrequency": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_delimitertype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_emailaccounttype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_errormessage": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_failuretype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_feedfrequencytype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_feedpop": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_hosttype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_indextype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_lengthsemantictype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_loaderobjecttype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_loadersetting": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_loaderver": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_loadjobtype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_loadsubstatetype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_loadsubtype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_notificationtype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_pac": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_pacgroup": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_pacsource": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_pacsourcetohost": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_pacsourcetype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_pacver": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_pacverfeedpoptopacsrchost": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_pacverfeedpoptotableinst": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_pacverfeedpoptozipfile": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_pacverfeedpopupgrade": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_pacverrelationship": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_pacvertofeedpop": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_phasetype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_prepostloadsql": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_prepostloadtype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_progresstype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_proxyprotocoltype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_relationshiptype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_resulttype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_table": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_tableinst": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_tableinstindex": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_tableinstindexcolumn": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_tableinsttocolumn": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_tabletype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_textfile": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_textfilecolumnmapping": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_textfiletype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_upgradeabstraction": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_upgradetable": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_upgradetablesql": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_upgradetype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_validationtype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_zipfile": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_zipfiletotextfile": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_zipfiletype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfc_zipruntype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfl_column": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfl_datagroup": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfl_datagroup_table": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfl_db_version": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfl_file_datagroup": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfl_filelayout": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfl_lrm_cstat_fsup0": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfl_lrm_cstat_fsup0_2": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfl_lrm_cstat_rsup0": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfl_lrm_cstat_tsup0": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfl_lrm_user_load_plan": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfl_mapping": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfl_package": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfl_package_file": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfl_package_rel": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfl_refer": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfl_sequence": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot.xfl_table": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "comp_snapshot_old.chars": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.cs_items": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.csco_aaudit": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.csco_afnd": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.csco_afntind": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.csco_ainvval": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.csco_akey": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.csco_atxt": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.csco_iaudit": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.csco_ifndq": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.csco_ifndytd": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.csco_ifntq": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.csco_ifntytd": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.csco_ikey": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.csco_ipcd": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.csco_itxt": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.cscompany": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.cssecurity": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.dd_group": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.dd_group_xref": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.dd_item": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.dd_package": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.r_actioncd": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.sec_idhist": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.wrds_cs_names": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.wrds_csa_pit": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.wrds_csa_pit_dc": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.wrds_csa_pit_dc_sorted": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.wrds_csa_pit_sorted": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.wrds_csa_restated": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.wrds_csa_restated_dc": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.wrds_csa_unrestated": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.wrds_csa_unrestated_dc": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.wrds_csq_pit": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.wrds_csq_pit_dc": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.wrds_csq_pit_dc_sorted": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.wrds_csq_pit_sorted": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.wrds_csq_restated": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.wrds_csq_restated_dc": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.wrds_csq_unrestated": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.wrds_csq_unrestated_dc": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_actionstartconditiontype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_actionstatetype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_actiontype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_activitytype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_changeflagtype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_cleanuptype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_column": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_columntodatabasetype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_columnusetype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_databasetype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_datetimeformattype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_datetimetodatabasetype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_daynotinfeedfrequency": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_delimitertype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_emailaccounttype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_errormessage": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_failuretype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_feedfrequencytype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_feedpop": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_hosttype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_indextype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_lengthsemantictype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_loaderobjecttype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_loadersetting": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_loaderver": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_loadjobtype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_loadsubstatetype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_loadsubtype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_notificationtype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_pac": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_pacgroup": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_pacsource": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_pacsourcetohost": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_pacsourcetype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_pacver": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_pacverfeedpoptopacsrchost": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_pacverfeedpoptotableinst": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_pacverfeedpoptozipfile": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_pacverfeedpopupgrade": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_pacverrelationship": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_pacvertofeedpop": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_phasetype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_prepostloadsql": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_prepostloadtype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_progresstype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_proxyprotocoltype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_relationshiptype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_resulttype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_table": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_tableinst": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_tableinstindex": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_tableinstindexcolumn": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_tableinsttocolumn": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_tabletype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_textfile": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_textfilecolumnmapping": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_textfiletype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_upgradeabstraction": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_upgradetable": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_upgradetablesql": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_upgradetype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_validationtype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_zipfile": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_zipfiletotextfile": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_zipfiletype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfc_zipruntype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfl_column": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfl_datagroup": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfl_datagroup_table": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfl_db_version": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfl_file_datagroup": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfl_filelayout": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfl_lrm_cstat_fsup0": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfl_lrm_cstat_fsup0_2": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfl_lrm_cstat_rsup0": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfl_lrm_cstat_tsup0": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfl_lrm_user_load_plan": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfl_mapping": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfl_package": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfl_package_file": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfl_package_rel": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfl_refer": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfl_sequence": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "comp_snapshot_old.xfl_table": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot_old",
+    "compsamp_snapshot.chars": "readable",
+    "compsamp_snapshot.wrds_cs_names": "readable",
+    "compsamp_snapshot.wrds_csa_pit": "readable",
+    "compsamp_snapshot.wrds_csa_pit_sorted": "readable",
+    "compsamp_snapshot.wrds_csa_restated": "readable",
+    "compsamp_snapshot.wrds_csa_unrestated": "readable",
+    "compsamp_snapshot.wrds_csq_pit": "readable",
+    "compsamp_snapshot.wrds_csq_pit_sorted": "readable",
+    "compsamp_snapshot.wrds_csq_restated": "readable",
+    "compsamp_snapshot.wrds_csq_unrestated": "readable",
+    "compsnap.chars": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.cs_items": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.csco_aaudit": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.csco_afnd": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.csco_afntind": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.csco_ainvval": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.csco_akey": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.csco_atxt": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.csco_iaudit": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.csco_ifndq": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.csco_ifndytd": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.csco_ifntq": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.csco_ifntytd": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.csco_ikey": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.csco_ipcd": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.csco_itxt": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.cscompany": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.cssecurity": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.dd_group": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.dd_group_xref": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.dd_item": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.dd_package": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.r_actioncd": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.sec_idhist": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.wrds_cs_names": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.wrds_csa_pit": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.wrds_csa_pit_dc": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.wrds_csa_pit_dc_sorted": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.wrds_csa_pit_sorted": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.wrds_csa_restated": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.wrds_csa_restated_dc": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.wrds_csa_unrestated": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.wrds_csa_unrestated_dc": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.wrds_csq_pit": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.wrds_csq_pit_dc": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.wrds_csq_pit_dc_sorted": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.wrds_csq_pit_sorted": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.wrds_csq_restated": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.wrds_csq_restated_dc": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.wrds_csq_unrestated": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.wrds_csq_unrestated_dc": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_actionstartconditiontype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_actionstatetype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_actiontype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_activitytype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_changeflagtype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_cleanuptype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_column": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_columntodatabasetype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_columnusetype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_databasetype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_datetimeformattype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_datetimetodatabasetype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_daynotinfeedfrequency": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_delimitertype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_emailaccounttype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_errormessage": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_failuretype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_feedfrequencytype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_feedpop": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_hosttype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_indextype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_lengthsemantictype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_loaderobjecttype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_loadersetting": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_loaderver": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_loadjobtype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_loadsubstatetype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_loadsubtype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_notificationtype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_pac": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_pacgroup": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_pacsource": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_pacsourcetohost": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_pacsourcetype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_pacver": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_pacverfeedpoptopacsrchost": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_pacverfeedpoptotableinst": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_pacverfeedpoptozipfile": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_pacverfeedpopupgrade": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_pacverrelationship": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_pacvertofeedpop": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_phasetype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_prepostloadsql": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_prepostloadtype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_progresstype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_proxyprotocoltype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_relationshiptype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_resulttype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_table": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_tableinst": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_tableinstindex": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_tableinstindexcolumn": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_tableinsttocolumn": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_tabletype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_textfile": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_textfilecolumnmapping": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_textfiletype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_upgradeabstraction": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_upgradetable": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_upgradetablesql": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_upgradetype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_validationtype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_zipfile": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_zipfiletotextfile": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_zipfiletype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfc_zipruntype": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfl_column": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfl_datagroup": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfl_datagroup_table": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfl_db_version": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfl_file_datagroup": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfl_filelayout": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfl_lrm_cstat_fsup0": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfl_lrm_cstat_fsup0_2": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfl_lrm_cstat_rsup0": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfl_lrm_cstat_tsup0": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfl_lrm_user_load_plan": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfl_mapping": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfl_package": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfl_package_file": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfl_package_rel": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfl_refer": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfl_sequence": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "compsnap.xfl_table": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema comp_snapshot",
+    "form_metadata.comp_snapshot_wrds_cs_names_identifyinginformation": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.comp_snapshot_wrds_csa_pit_balancesheetitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.comp_snapshot_wrds_csa_pit_cashflowitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.comp_snapshot_wrds_csa_pit_extra9_identifyinginformation": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.comp_snapshot_wrds_csa_pit_incomestatementitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.comp_snapshot_wrds_csa_pit_leaseaccountingitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.comp_snapshot_wrds_csa_pit_miscellaneousitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.comp_snapshot_wrds_csa_restated_balancesheetitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.comp_snapshot_wrds_csa_restated_cashflowitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.comp_snapshot_wrds_csa_restated_extra9_identifyinginformation": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.comp_snapshot_wrds_csa_restated_incomestatementitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.comp_snapshot_wrds_csa_restated_leaseaccountingitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.comp_snapshot_wrds_csa_restated_miscellaneousitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.comp_snapshot_wrds_csa_unrestated_balancesheetitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.comp_snapshot_wrds_csa_unrestated_cashflowitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.comp_snapshot_wrds_csa_unrestated_extra9_identifyinginformation": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.comp_snapshot_wrds_csa_unrestated_incomestatementitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.comp_snapshot_wrds_csa_unrestated_leaseaccountingitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.comp_snapshot_wrds_csa_unrestated_miscellaneousitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.comp_snapshot_wrds_csq_pit_balancesheetitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.comp_snapshot_wrds_csq_pit_cashflowitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.comp_snapshot_wrds_csq_pit_extra9_identifyinginformation": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.comp_snapshot_wrds_csq_pit_incomestatementitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.comp_snapshot_wrds_csq_pit_leaseaccountingitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.comp_snapshot_wrds_csq_pit_miscellaneousitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.comp_snapshot_wrds_csq_restated_balancesheetitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.comp_snapshot_wrds_csq_restated_cashflowitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.comp_snapshot_wrds_csq_restated_extra9_identifyinginformation": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.comp_snapshot_wrds_csq_restated_incomestatementitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.comp_snapshot_wrds_csq_restated_leaseaccountingitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.comp_snapshot_wrds_csq_restated_miscellaneousitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.comp_snapshot_wrds_csq_unrestated_balancesheetitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.comp_snapshot_wrds_csq_unrestated_cashflowitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.comp_snapshot_wrds_csq_unrestated_extra9_identifyinginformation": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.comp_snapshot_wrds_csq_unrestated_incomestatementitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.comp_snapshot_wrds_csq_unrestated_leaseaccountingitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.comp_snapshot_wrds_csq_unrestated_miscellaneousitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.compsamp_snapshot_wrds_cs_names_identifyinginformation": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.compsamp_snapshot_wrds_csa_pit_balancesheetitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.compsamp_snapshot_wrds_csa_pit_cashflowitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.compsamp_snapshot_wrds_csa_pit_extra9_identifyinginformation": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.compsamp_snapshot_wrds_csa_pit_incomestatementitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.compsamp_snapshot_wrds_csa_pit_miscellaneousitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.compsamp_snapshot_wrds_csa_restated_balancesheetitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.compsamp_snapshot_wrds_csa_restated_cashflowitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.compsamp_snapshot_wrds_csa_restated_extra9_identifyinginformati": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.compsamp_snapshot_wrds_csa_restated_incomestatementitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.compsamp_snapshot_wrds_csa_restated_miscellaneousitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.compsamp_snapshot_wrds_csa_unrestated_balancesheetitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.compsamp_snapshot_wrds_csa_unrestated_cashflowitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.compsamp_snapshot_wrds_csa_unrestated_extra9_identifyinginforma": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.compsamp_snapshot_wrds_csa_unrestated_incomestatementitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.compsamp_snapshot_wrds_csa_unrestated_miscellaneousitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.compsamp_snapshot_wrds_csq_pit_balancesheetitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.compsamp_snapshot_wrds_csq_pit_cashflowitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.compsamp_snapshot_wrds_csq_pit_extra9_identifyinginformation": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.compsamp_snapshot_wrds_csq_pit_incomestatementitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.compsamp_snapshot_wrds_csq_pit_miscellaneousitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.compsamp_snapshot_wrds_csq_unrestated_balancesheetitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.compsamp_snapshot_wrds_csq_unrestated_cashflowitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.compsamp_snapshot_wrds_csq_unrestated_extra9_identifyinginforma": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.compsamp_snapshot_wrds_csq_unrestated_incomestatementitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.compsamp_snapshot_wrds_csq_unrestated_miscellaneousitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.compsnap_samp_csq_restated_bs": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.compsnap_samp_csq_restated_cf": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.compsnap_samp_csq_restated_is": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata.compsnap_samp_csq_restated_misc": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata",
+    "form_metadata_20230206.comp_snapshot_wrds_cs_names_hiddenandrequired": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.comp_snapshot_wrds_cs_names_identifyinginformation": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.comp_snapshot_wrds_csa_pit_balancesheetitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.comp_snapshot_wrds_csa_pit_cashflowitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.comp_snapshot_wrds_csa_pit_extra9_identifyinginformation": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.comp_snapshot_wrds_csa_pit_hiddenandrequired": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.comp_snapshot_wrds_csa_pit_incomestatementitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.comp_snapshot_wrds_csa_pit_leaseaccountingitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.comp_snapshot_wrds_csa_pit_miscellaneousitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.comp_snapshot_wrds_csa_restated_balancesheetitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.comp_snapshot_wrds_csa_restated_cashflowitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.comp_snapshot_wrds_csa_restated_extra9_identifyinginformation": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.comp_snapshot_wrds_csa_restated_hiddenandrequired": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.comp_snapshot_wrds_csa_restated_incomestatementitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.comp_snapshot_wrds_csa_restated_leaseaccountingitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.comp_snapshot_wrds_csa_restated_miscellaneousitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.comp_snapshot_wrds_csa_unrestated_balancesheetitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.comp_snapshot_wrds_csa_unrestated_cashflowitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.comp_snapshot_wrds_csa_unrestated_extra9_identifyinginformation": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.comp_snapshot_wrds_csa_unrestated_hiddenandrequired": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.comp_snapshot_wrds_csa_unrestated_incomestatementitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.comp_snapshot_wrds_csa_unrestated_leaseaccountingitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.comp_snapshot_wrds_csa_unrestated_miscellaneousitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.comp_snapshot_wrds_csq_pit_balancesheetitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.comp_snapshot_wrds_csq_pit_cashflowitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.comp_snapshot_wrds_csq_pit_extra9_identifyinginformation": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.comp_snapshot_wrds_csq_pit_hiddenandrequired": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.comp_snapshot_wrds_csq_pit_incomestatementitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.comp_snapshot_wrds_csq_pit_leaseaccountingitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.comp_snapshot_wrds_csq_pit_miscellaneousitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.comp_snapshot_wrds_csq_restated_balancesheetitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.comp_snapshot_wrds_csq_restated_cashflowitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.comp_snapshot_wrds_csq_restated_extra9_identifyinginformation": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.comp_snapshot_wrds_csq_restated_hiddenandrequired": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.comp_snapshot_wrds_csq_restated_incomestatementitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.comp_snapshot_wrds_csq_restated_leaseaccountingitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.comp_snapshot_wrds_csq_restated_miscellaneousitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.comp_snapshot_wrds_csq_unrestated_balancesheetitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.comp_snapshot_wrds_csq_unrestated_cashflowitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.comp_snapshot_wrds_csq_unrestated_extra9_identifyinginformation": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.comp_snapshot_wrds_csq_unrestated_hiddenandrequired": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.comp_snapshot_wrds_csq_unrestated_incomestatementitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.comp_snapshot_wrds_csq_unrestated_leaseaccountingitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.comp_snapshot_wrds_csq_unrestated_miscellaneousitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.compsamp_snapshot_wrds_cs_names_hiddenandrequired": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.compsamp_snapshot_wrds_cs_names_identifyinginformation": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.compsamp_snapshot_wrds_csa_pit_balancesheetitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.compsamp_snapshot_wrds_csa_pit_cashflowitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.compsamp_snapshot_wrds_csa_pit_extra9_identifyinginformation": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.compsamp_snapshot_wrds_csa_pit_hiddenandrequired": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.compsamp_snapshot_wrds_csa_pit_incomestatementitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.compsamp_snapshot_wrds_csa_pit_miscellaneousitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.compsamp_snapshot_wrds_csa_restated_balancesheetitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.compsamp_snapshot_wrds_csa_restated_cashflowitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.compsamp_snapshot_wrds_csa_restated_extra9_identifyinginformati": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.compsamp_snapshot_wrds_csa_restated_hiddenandrequired": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.compsamp_snapshot_wrds_csa_restated_incomestatementitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.compsamp_snapshot_wrds_csa_restated_miscellaneousitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.compsamp_snapshot_wrds_csa_unrestated_balancesheetitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.compsamp_snapshot_wrds_csa_unrestated_cashflowitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.compsamp_snapshot_wrds_csa_unrestated_extra9_identifyinginforma": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.compsamp_snapshot_wrds_csa_unrestated_hiddenandrequired": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.compsamp_snapshot_wrds_csa_unrestated_incomestatementitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.compsamp_snapshot_wrds_csa_unrestated_miscellaneousitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.compsamp_snapshot_wrds_csq_pit_balancesheetitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.compsamp_snapshot_wrds_csq_pit_cashflowitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.compsamp_snapshot_wrds_csq_pit_extra9_identifyinginformation": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.compsamp_snapshot_wrds_csq_pit_hiddenandrequired": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.compsamp_snapshot_wrds_csq_pit_incomestatementitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.compsamp_snapshot_wrds_csq_pit_miscellaneousitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.compsamp_snapshot_wrds_csq_unrestated_balancesheetitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.compsamp_snapshot_wrds_csq_unrestated_cashflowitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.compsamp_snapshot_wrds_csq_unrestated_extra9_identifyinginforma": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.compsamp_snapshot_wrds_csq_unrestated_hiddenandrequired": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.compsamp_snapshot_wrds_csq_unrestated_incomestatementitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "form_metadata_20230206.compsamp_snapshot_wrds_csq_unrestated_miscellaneousitems": "ProgrammingError: (psycopg2.errors.InsufficientPrivilege) permission denied for schema form_metadata_20230206",
+    "snapsamp.chars": "readable",
+    "snapsamp.wrds_cs_names": "readable",
+    "snapsamp.wrds_csa_pit": "readable",
+    "snapsamp.wrds_csa_pit_sorted": "readable",
+    "snapsamp.wrds_csa_restated": "readable",
+    "snapsamp.wrds_csa_unrestated": "readable",
+    "snapsamp.wrds_csq_pit": "readable",
+    "snapsamp.wrds_csq_pit_sorted": "readable",
+    "snapsamp.wrds_csq_restated": "readable",
+    "snapsamp.wrds_csq_unrestated": "readable"
+  },
+  "comp_funda_column_descriptions": [
+    {
+      "t": "funda",
+      "col": "acctstd",
+      "description": "Accounting Standard"
+    },
+    {
+      "t": "funda",
+      "col": "consol",
+      "description": "Level of Consolidation - Company Annual Descriptor"
+    },
+    {
+      "t": "funda",
+      "col": "datafmt",
+      "description": "Data Format"
+    },
+    {
+      "t": "funda",
+      "col": "final",
+      "description": "Final Indicator Flag"
+    },
+    {
+      "t": "funda",
+      "col": "indfmt",
+      "description": "Industry Format"
+    },
+    {
+      "t": "funda",
+      "col": "popsrc",
+      "description": "Population Source"
+    },
+    {
+      "t": "funda",
+      "col": "upd",
+      "description": "Update Code"
+    }
+  ],
+  "comp_funda_datafmt_counts_2004_2024": [
+    {
+      "datafmt": "STD",
+      "n": 266276
+    },
+    {
+      "datafmt": "SUMM_STD",
+      "n": 145451
+    }
+  ]
+}

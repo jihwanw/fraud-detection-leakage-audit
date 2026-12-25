@@ -1,0 +1,1375 @@
+{
+ "scope": {
+  "sample": "pre-eligibility temporal mechanism panel, test fiscal years 2018-2020",
+  "rows": 14374,
+  "snapshots": 36,
+  "graph_rule": "event year in [t-4,t], effective date <= P, feed file date <= P",
+  "exposure_rule": "first fraud-flagged filing date < P+h calendar years; h=all uses completed-database membership",
+  "first_filing_count_note": "Each admitted firm contributes one first qualifying fraud filing; added-firm and added-first-filing counts are therefore identical by construction."
+ },
+ "known_answer_h0": {
+  "max_abs_diff_count": 0.0,
+  "max_abs_diff_ratio": 0.0,
+  "status": "PASS"
+ },
+ "windows": {
+  "1": {
+   "additional_first_filing_firms_per_snapshot": {
+    "mean": 6.555555555555555,
+    "min": 1,
+    "max": 11
+   },
+   "additional_first_filing_firms_present_in_graph_per_snapshot": {
+    "mean": 4.194444444444445,
+    "min": 1,
+    "max": 7
+   },
+   "test_rows_count_changed_vs_h0": 28,
+   "test_rows_ratio_changed_vs_h0": 28,
+   "test_rows_either_exposure_changed_vs_h0": 28
+  },
+  "2": {
+   "additional_first_filing_firms_per_snapshot": {
+    "mean": 12.083333333333334,
+    "min": 7,
+    "max": 18
+   },
+   "additional_first_filing_firms_present_in_graph_per_snapshot": {
+    "mean": 7.388888888888889,
+    "min": 4,
+    "max": 11
+   },
+   "test_rows_count_changed_vs_h0": 36,
+   "test_rows_ratio_changed_vs_h0": 36,
+   "test_rows_either_exposure_changed_vs_h0": 36
+  },
+  "3": {
+   "additional_first_filing_firms_per_snapshot": {
+    "mean": 16.944444444444443,
+    "min": 14,
+    "max": 22
+   },
+   "additional_first_filing_firms_present_in_graph_per_snapshot": {
+    "mean": 10.333333333333334,
+    "min": 8,
+    "max": 15
+   },
+   "test_rows_count_changed_vs_h0": 54,
+   "test_rows_ratio_changed_vs_h0": 54,
+   "test_rows_either_exposure_changed_vs_h0": 54
+  },
+  "all": {
+   "additional_first_filing_firms_per_snapshot": {
+    "mean": 27.305555555555557,
+    "min": 16,
+    "max": 38
+   },
+   "additional_first_filing_firms_present_in_graph_per_snapshot": {
+    "mean": 14.61111111111111,
+    "min": 9,
+    "max": 21
+   },
+   "test_rows_count_changed_vs_h0": 85,
+   "test_rows_ratio_changed_vs_h0": 85,
+   "test_rows_either_exposure_changed_vs_h0": 85
+  }
+ },
+ "snapshot_details": [
+  {
+   "year": 2018,
+   "prediction_date": "2019-08-29",
+   "windows": {
+    "0": {
+     "fraud_firms_in_exposure_set": 291,
+     "fraud_firms_in_graph": 147,
+     "additional_first_filing_firms_vs_h0": 0,
+     "additional_first_filing_firms_in_graph_vs_h0": 0
+    },
+    "1": {
+     "fraud_firms_in_exposure_set": 300,
+     "fraud_firms_in_graph": 151,
+     "additional_first_filing_firms_vs_h0": 9,
+     "additional_first_filing_firms_in_graph_vs_h0": 4
+    },
+    "2": {
+     "fraud_firms_in_exposure_set": 307,
+     "fraud_firms_in_graph": 156,
+     "additional_first_filing_firms_vs_h0": 16,
+     "additional_first_filing_firms_in_graph_vs_h0": 9
+    },
+    "3": {
+     "fraud_firms_in_exposure_set": 310,
+     "fraud_firms_in_graph": 158,
+     "additional_first_filing_firms_vs_h0": 19,
+     "additional_first_filing_firms_in_graph_vs_h0": 11
+    },
+    "all": {
+     "fraud_firms_in_exposure_set": 323,
+     "fraud_firms_in_graph": 162,
+     "additional_first_filing_firms_vs_h0": 32,
+     "additional_first_filing_firms_in_graph_vs_h0": 15
+    }
+   }
+  },
+  {
+   "year": 2018,
+   "prediction_date": "2019-03-31",
+   "windows": {
+    "0": {
+     "fraud_firms_in_exposure_set": 288,
+     "fraud_firms_in_graph": 144,
+     "additional_first_filing_firms_vs_h0": 0,
+     "additional_first_filing_firms_in_graph_vs_h0": 0
+    },
+    "1": {
+     "fraud_firms_in_exposure_set": 295,
+     "fraud_firms_in_graph": 151,
+     "additional_first_filing_firms_vs_h0": 7,
+     "additional_first_filing_firms_in_graph_vs_h0": 7
+    },
+    "2": {
+     "fraud_firms_in_exposure_set": 305,
+     "fraud_firms_in_graph": 154,
+     "additional_first_filing_firms_vs_h0": 17,
+     "additional_first_filing_firms_in_graph_vs_h0": 10
+    },
+    "3": {
+     "fraud_firms_in_exposure_set": 308,
+     "fraud_firms_in_graph": 157,
+     "additional_first_filing_firms_vs_h0": 20,
+     "additional_first_filing_firms_in_graph_vs_h0": 13
+    },
+    "all": {
+     "fraud_firms_in_exposure_set": 323,
+     "fraud_firms_in_graph": 162,
+     "additional_first_filing_firms_vs_h0": 35,
+     "additional_first_filing_firms_in_graph_vs_h0": 18
+    }
+   }
+  },
+  {
+   "year": 2018,
+   "prediction_date": "2018-09-28",
+   "windows": {
+    "0": {
+     "fraud_firms_in_exposure_set": 285,
+     "fraud_firms_in_graph": 140,
+     "additional_first_filing_firms_vs_h0": 0,
+     "additional_first_filing_firms_in_graph_vs_h0": 0
+    },
+    "1": {
+     "fraud_firms_in_exposure_set": 291,
+     "fraud_firms_in_graph": 146,
+     "additional_first_filing_firms_vs_h0": 6,
+     "additional_first_filing_firms_in_graph_vs_h0": 6
+    },
+    "2": {
+     "fraud_firms_in_exposure_set": 300,
+     "fraud_firms_in_graph": 150,
+     "additional_first_filing_firms_vs_h0": 15,
+     "additional_first_filing_firms_in_graph_vs_h0": 10
+    },
+    "3": {
+     "fraud_firms_in_exposure_set": 307,
+     "fraud_firms_in_graph": 155,
+     "additional_first_filing_firms_vs_h0": 22,
+     "additional_first_filing_firms_in_graph_vs_h0": 15
+    },
+    "all": {
+     "fraud_firms_in_exposure_set": 323,
+     "fraud_firms_in_graph": 161,
+     "additional_first_filing_firms_vs_h0": 38,
+     "additional_first_filing_firms_in_graph_vs_h0": 21
+    }
+   }
+  },
+  {
+   "year": 2018,
+   "prediction_date": "2018-12-29",
+   "windows": {
+    "0": {
+     "fraud_firms_in_exposure_set": 287,
+     "fraud_firms_in_graph": 143,
+     "additional_first_filing_firms_vs_h0": 0,
+     "additional_first_filing_firms_in_graph_vs_h0": 0
+    },
+    "1": {
+     "fraud_firms_in_exposure_set": 293,
+     "fraud_firms_in_graph": 149,
+     "additional_first_filing_firms_vs_h0": 6,
+     "additional_first_filing_firms_in_graph_vs_h0": 6
+    },
+    "2": {
+     "fraud_firms_in_exposure_set": 301,
+     "fraud_firms_in_graph": 152,
+     "additional_first_filing_firms_vs_h0": 14,
+     "additional_first_filing_firms_in_graph_vs_h0": 9
+    },
+    "3": {
+     "fraud_firms_in_exposure_set": 307,
+     "fraud_firms_in_graph": 156,
+     "additional_first_filing_firms_vs_h0": 20,
+     "additional_first_filing_firms_in_graph_vs_h0": 13
+    },
+    "all": {
+     "fraud_firms_in_exposure_set": 323,
+     "fraud_firms_in_graph": 162,
+     "additional_first_filing_firms_vs_h0": 36,
+     "additional_first_filing_firms_in_graph_vs_h0": 19
+    }
+   }
+  },
+  {
+   "year": 2018,
+   "prediction_date": "2019-06-29",
+   "windows": {
+    "0": {
+     "fraud_firms_in_exposure_set": 289,
+     "fraud_firms_in_graph": 145,
+     "additional_first_filing_firms_vs_h0": 0,
+     "additional_first_filing_firms_in_graph_vs_h0": 0
+    },
+    "1": {
+     "fraud_firms_in_exposure_set": 300,
+     "fraud_firms_in_graph": 151,
+     "additional_first_filing_firms_vs_h0": 11,
+     "additional_first_filing_firms_in_graph_vs_h0": 6
+    },
+    "2": {
+     "fraud_firms_in_exposure_set": 306,
+     "fraud_firms_in_graph": 155,
+     "additional_first_filing_firms_vs_h0": 17,
+     "additional_first_filing_firms_in_graph_vs_h0": 10
+    },
+    "3": {
+     "fraud_firms_in_exposure_set": 308,
+     "fraud_firms_in_graph": 157,
+     "additional_first_filing_firms_vs_h0": 19,
+     "additional_first_filing_firms_in_graph_vs_h0": 12
+    },
+    "all": {
+     "fraud_firms_in_exposure_set": 323,
+     "fraud_firms_in_graph": 162,
+     "additional_first_filing_firms_vs_h0": 34,
+     "additional_first_filing_firms_in_graph_vs_h0": 17
+    }
+   }
+  },
+  {
+   "year": 2018,
+   "prediction_date": "2019-01-29",
+   "windows": {
+    "0": {
+     "fraud_firms_in_exposure_set": 287,
+     "fraud_firms_in_graph": 143,
+     "additional_first_filing_firms_vs_h0": 0,
+     "additional_first_filing_firms_in_graph_vs_h0": 0
+    },
+    "1": {
+     "fraud_firms_in_exposure_set": 293,
+     "fraud_firms_in_graph": 149,
+     "additional_first_filing_firms_vs_h0": 6,
+     "additional_first_filing_firms_in_graph_vs_h0": 6
+    },
+    "2": {
+     "fraud_firms_in_exposure_set": 301,
+     "fraud_firms_in_graph": 152,
+     "additional_first_filing_firms_vs_h0": 14,
+     "additional_first_filing_firms_in_graph_vs_h0": 9
+    },
+    "3": {
+     "fraud_firms_in_exposure_set": 307,
+     "fraud_firms_in_graph": 156,
+     "additional_first_filing_firms_vs_h0": 20,
+     "additional_first_filing_firms_in_graph_vs_h0": 13
+    },
+    "all": {
+     "fraud_firms_in_exposure_set": 323,
+     "fraud_firms_in_graph": 162,
+     "additional_first_filing_firms_vs_h0": 36,
+     "additional_first_filing_firms_in_graph_vs_h0": 19
+    }
+   }
+  },
+  {
+   "year": 2018,
+   "prediction_date": "2019-05-29",
+   "windows": {
+    "0": {
+     "fraud_firms_in_exposure_set": 289,
+     "fraud_firms_in_graph": 145,
+     "additional_first_filing_firms_vs_h0": 0,
+     "additional_first_filing_firms_in_graph_vs_h0": 0
+    },
+    "1": {
+     "fraud_firms_in_exposure_set": 300,
+     "fraud_firms_in_graph": 151,
+     "additional_first_filing_firms_vs_h0": 11,
+     "additional_first_filing_firms_in_graph_vs_h0": 6
+    },
+    "2": {
+     "fraud_firms_in_exposure_set": 306,
+     "fraud_firms_in_graph": 155,
+     "additional_first_filing_firms_vs_h0": 17,
+     "additional_first_filing_firms_in_graph_vs_h0": 10
+    },
+    "3": {
+     "fraud_firms_in_exposure_set": 308,
+     "fraud_firms_in_graph": 157,
+     "additional_first_filing_firms_vs_h0": 19,
+     "additional_first_filing_firms_in_graph_vs_h0": 12
+    },
+    "all": {
+     "fraud_firms_in_exposure_set": 323,
+     "fraud_firms_in_graph": 162,
+     "additional_first_filing_firms_vs_h0": 34,
+     "additional_first_filing_firms_in_graph_vs_h0": 17
+    }
+   }
+  },
+  {
+   "year": 2018,
+   "prediction_date": "2019-05-01",
+   "windows": {
+    "0": {
+     "fraud_firms_in_exposure_set": 289,
+     "fraud_firms_in_graph": 145,
+     "additional_first_filing_firms_vs_h0": 0,
+     "additional_first_filing_firms_in_graph_vs_h0": 0
+    },
+    "1": {
+     "fraud_firms_in_exposure_set": 298,
+     "fraud_firms_in_graph": 151,
+     "additional_first_filing_firms_vs_h0": 9,
+     "additional_first_filing_firms_in_graph_vs_h0": 6
+    },
+    "2": {
+     "fraud_firms_in_exposure_set": 305,
+     "fraud_firms_in_graph": 154,
+     "additional_first_filing_firms_vs_h0": 16,
+     "additional_first_filing_firms_in_graph_vs_h0": 9
+    },
+    "3": {
+     "fraud_firms_in_exposure_set": 308,
+     "fraud_firms_in_graph": 157,
+     "additional_first_filing_firms_vs_h0": 19,
+     "additional_first_filing_firms_in_graph_vs_h0": 12
+    },
+    "all": {
+     "fraud_firms_in_exposure_set": 323,
+     "fraud_firms_in_graph": 162,
+     "additional_first_filing_firms_vs_h0": 34,
+     "additional_first_filing_firms_in_graph_vs_h0": 17
+    }
+   }
+  },
+  {
+   "year": 2018,
+   "prediction_date": "2018-11-29",
+   "windows": {
+    "0": {
+     "fraud_firms_in_exposure_set": 287,
+     "fraud_firms_in_graph": 143,
+     "additional_first_filing_firms_vs_h0": 0,
+     "additional_first_filing_firms_in_graph_vs_h0": 0
+    },
+    "1": {
+     "fraud_firms_in_exposure_set": 293,
+     "fraud_firms_in_graph": 149,
+     "additional_first_filing_firms_vs_h0": 6,
+     "additional_first_filing_firms_in_graph_vs_h0": 6
+    },
+    "2": {
+     "fraud_firms_in_exposure_set": 300,
+     "fraud_firms_in_graph": 151,
+     "additional_first_filing_firms_vs_h0": 13,
+     "additional_first_filing_firms_in_graph_vs_h0": 8
+    },
+    "3": {
+     "fraud_firms_in_exposure_set": 307,
+     "fraud_firms_in_graph": 156,
+     "additional_first_filing_firms_vs_h0": 20,
+     "additional_first_filing_firms_in_graph_vs_h0": 13
+    },
+    "all": {
+     "fraud_firms_in_exposure_set": 323,
+     "fraud_firms_in_graph": 162,
+     "additional_first_filing_firms_vs_h0": 36,
+     "additional_first_filing_firms_in_graph_vs_h0": 19
+    }
+   }
+  },
+  {
+   "year": 2018,
+   "prediction_date": "2019-02-28",
+   "windows": {
+    "0": {
+     "fraud_firms_in_exposure_set": 288,
+     "fraud_firms_in_graph": 144,
+     "additional_first_filing_firms_vs_h0": 0,
+     "additional_first_filing_firms_in_graph_vs_h0": 0
+    },
+    "1": {
+     "fraud_firms_in_exposure_set": 293,
+     "fraud_firms_in_graph": 149,
+     "additional_first_filing_firms_vs_h0": 5,
+     "additional_first_filing_firms_in_graph_vs_h0": 5
+    },
+    "2": {
+     "fraud_firms_in_exposure_set": 303,
+     "fraud_firms_in_graph": 152,
+     "additional_first_filing_firms_vs_h0": 15,
+     "additional_first_filing_firms_in_graph_vs_h0": 8
+    },
+    "3": {
+     "fraud_firms_in_exposure_set": 307,
+     "fraud_firms_in_graph": 156,
+     "additional_first_filing_firms_vs_h0": 19,
+     "additional_first_filing_firms_in_graph_vs_h0": 12
+    },
+    "all": {
+     "fraud_firms_in_exposure_set": 323,
+     "fraud_firms_in_graph": 162,
+     "additional_first_filing_firms_vs_h0": 35,
+     "additional_first_filing_firms_in_graph_vs_h0": 18
+    }
+   }
+  },
+  {
+   "year": 2018,
+   "prediction_date": "2019-07-29",
+   "windows": {
+    "0": {
+     "fraud_firms_in_exposure_set": 289,
+     "fraud_firms_in_graph": 145,
+     "additional_first_filing_firms_vs_h0": 0,
+     "additional_first_filing_firms_in_graph_vs_h0": 0
+    },
+    "1": {
+     "fraud_firms_in_exposure_set": 300,
+     "fraud_firms_in_graph": 151,
+     "additional_first_filing_firms_vs_h0": 11,
+     "additional_first_filing_firms_in_graph_vs_h0": 6
+    },
+    "2": {
+     "fraud_firms_in_exposure_set": 307,
+     "fraud_firms_in_graph": 156,
+     "additional_first_filing_firms_vs_h0": 18,
+     "additional_first_filing_firms_in_graph_vs_h0": 11
+    },
+    "3": {
+     "fraud_firms_in_exposure_set": 308,
+     "fraud_firms_in_graph": 157,
+     "additional_first_filing_firms_vs_h0": 19,
+     "additional_first_filing_firms_in_graph_vs_h0": 12
+    },
+    "all": {
+     "fraud_firms_in_exposure_set": 323,
+     "fraud_firms_in_graph": 162,
+     "additional_first_filing_firms_vs_h0": 34,
+     "additional_first_filing_firms_in_graph_vs_h0": 17
+    }
+   }
+  },
+  {
+   "year": 2018,
+   "prediction_date": "2018-10-29",
+   "windows": {
+    "0": {
+     "fraud_firms_in_exposure_set": 287,
+     "fraud_firms_in_graph": 143,
+     "additional_first_filing_firms_vs_h0": 0,
+     "additional_first_filing_firms_in_graph_vs_h0": 0
+    },
+    "1": {
+     "fraud_firms_in_exposure_set": 292,
+     "fraud_firms_in_graph": 148,
+     "additional_first_filing_firms_vs_h0": 5,
+     "additional_first_filing_firms_in_graph_vs_h0": 5
+    },
+    "2": {
+     "fraud_firms_in_exposure_set": 300,
+     "fraud_firms_in_graph": 151,
+     "additional_first_filing_firms_vs_h0": 13,
+     "additional_first_filing_firms_in_graph_vs_h0": 8
+    },
+    "3": {
+     "fraud_firms_in_exposure_set": 307,
+     "fraud_firms_in_graph": 156,
+     "additional_first_filing_firms_vs_h0": 20,
+     "additional_first_filing_firms_in_graph_vs_h0": 13
+    },
+    "all": {
+     "fraud_firms_in_exposure_set": 323,
+     "fraud_firms_in_graph": 162,
+     "additional_first_filing_firms_vs_h0": 36,
+     "additional_first_filing_firms_in_graph_vs_h0": 19
+    }
+   }
+  },
+  {
+   "year": 2019,
+   "prediction_date": "2020-08-29",
+   "windows": {
+    "0": {
+     "fraud_firms_in_exposure_set": 300,
+     "fraud_firms_in_graph": 146,
+     "additional_first_filing_firms_vs_h0": 0,
+     "additional_first_filing_firms_in_graph_vs_h0": 0
+    },
+    "1": {
+     "fraud_firms_in_exposure_set": 307,
+     "fraud_firms_in_graph": 151,
+     "additional_first_filing_firms_vs_h0": 7,
+     "additional_first_filing_firms_in_graph_vs_h0": 5
+    },
+    "2": {
+     "fraud_firms_in_exposure_set": 310,
+     "fraud_firms_in_graph": 153,
+     "additional_first_filing_firms_vs_h0": 10,
+     "additional_first_filing_firms_in_graph_vs_h0": 7
+    },
+    "3": {
+     "fraud_firms_in_exposure_set": 314,
+     "fraud_firms_in_graph": 155,
+     "additional_first_filing_firms_vs_h0": 14,
+     "additional_first_filing_firms_in_graph_vs_h0": 9
+    },
+    "all": {
+     "fraud_firms_in_exposure_set": 323,
+     "fraud_firms_in_graph": 159,
+     "additional_first_filing_firms_vs_h0": 23,
+     "additional_first_filing_firms_in_graph_vs_h0": 13
+    }
+   }
+  },
+  {
+   "year": 2019,
+   "prediction_date": "2020-03-30",
+   "windows": {
+    "0": {
+     "fraud_firms_in_exposure_set": 295,
+     "fraud_firms_in_graph": 145,
+     "additional_first_filing_firms_vs_h0": 0,
+     "additional_first_filing_firms_in_graph_vs_h0": 0
+    },
+    "1": {
+     "fraud_firms_in_exposure_set": 305,
+     "fraud_firms_in_graph": 148,
+     "additional_first_filing_firms_vs_h0": 10,
+     "additional_first_filing_firms_in_graph_vs_h0": 3
+    },
+    "2": {
+     "fraud_firms_in_exposure_set": 308,
+     "fraud_firms_in_graph": 151,
+     "additional_first_filing_firms_vs_h0": 13,
+     "additional_first_filing_firms_in_graph_vs_h0": 6
+    },
+    "3": {
+     "fraud_firms_in_exposure_set": 313,
+     "fraud_firms_in_graph": 154,
+     "additional_first_filing_firms_vs_h0": 18,
+     "additional_first_filing_firms_in_graph_vs_h0": 9
+    },
+    "all": {
+     "fraud_firms_in_exposure_set": 323,
+     "fraud_firms_in_graph": 158,
+     "additional_first_filing_firms_vs_h0": 28,
+     "additional_first_filing_firms_in_graph_vs_h0": 13
+    }
+   }
+  },
+  {
+   "year": 2019,
+   "prediction_date": "2019-12-29",
+   "windows": {
+    "0": {
+     "fraud_firms_in_exposure_set": 293,
+     "fraud_firms_in_graph": 143,
+     "additional_first_filing_firms_vs_h0": 0,
+     "additional_first_filing_firms_in_graph_vs_h0": 0
+    },
+    "1": {
+     "fraud_firms_in_exposure_set": 301,
+     "fraud_firms_in_graph": 146,
+     "additional_first_filing_firms_vs_h0": 8,
+     "additional_first_filing_firms_in_graph_vs_h0": 3
+    },
+    "2": {
+     "fraud_firms_in_exposure_set": 307,
+     "fraud_firms_in_graph": 150,
+     "additional_first_filing_firms_vs_h0": 14,
+     "additional_first_filing_firms_in_graph_vs_h0": 7
+    },
+    "3": {
+     "fraud_firms_in_exposure_set": 311,
+     "fraud_firms_in_graph": 153,
+     "additional_first_filing_firms_vs_h0": 18,
+     "additional_first_filing_firms_in_graph_vs_h0": 10
+    },
+    "all": {
+     "fraud_firms_in_exposure_set": 323,
+     "fraud_firms_in_graph": 158,
+     "additional_first_filing_firms_vs_h0": 30,
+     "additional_first_filing_firms_in_graph_vs_h0": 15
+    }
+   }
+  },
+  {
+   "year": 2019,
+   "prediction_date": "2020-06-29",
+   "windows": {
+    "0": {
+     "fraud_firms_in_exposure_set": 300,
+     "fraud_firms_in_graph": 146,
+     "additional_first_filing_firms_vs_h0": 0,
+     "additional_first_filing_firms_in_graph_vs_h0": 0
+    },
+    "1": {
+     "fraud_firms_in_exposure_set": 306,
+     "fraud_firms_in_graph": 150,
+     "additional_first_filing_firms_vs_h0": 6,
+     "additional_first_filing_firms_in_graph_vs_h0": 4
+    },
+    "2": {
+     "fraud_firms_in_exposure_set": 308,
+     "fraud_firms_in_graph": 152,
+     "additional_first_filing_firms_vs_h0": 8,
+     "additional_first_filing_firms_in_graph_vs_h0": 6
+    },
+    "3": {
+     "fraud_firms_in_exposure_set": 314,
+     "fraud_firms_in_graph": 155,
+     "additional_first_filing_firms_vs_h0": 14,
+     "additional_first_filing_firms_in_graph_vs_h0": 9
+    },
+    "all": {
+     "fraud_firms_in_exposure_set": 323,
+     "fraud_firms_in_graph": 159,
+     "additional_first_filing_firms_vs_h0": 23,
+     "additional_first_filing_firms_in_graph_vs_h0": 13
+    }
+   }
+  },
+  {
+   "year": 2019,
+   "prediction_date": "2020-01-29",
+   "windows": {
+    "0": {
+     "fraud_firms_in_exposure_set": 293,
+     "fraud_firms_in_graph": 143,
+     "additional_first_filing_firms_vs_h0": 0,
+     "additional_first_filing_firms_in_graph_vs_h0": 0
+    },
+    "1": {
+     "fraud_firms_in_exposure_set": 301,
+     "fraud_firms_in_graph": 146,
+     "additional_first_filing_firms_vs_h0": 8,
+     "additional_first_filing_firms_in_graph_vs_h0": 3
+    },
+    "2": {
+     "fraud_firms_in_exposure_set": 307,
+     "fraud_firms_in_graph": 150,
+     "additional_first_filing_firms_vs_h0": 14,
+     "additional_first_filing_firms_in_graph_vs_h0": 7
+    },
+    "3": {
+     "fraud_firms_in_exposure_set": 311,
+     "fraud_firms_in_graph": 153,
+     "additional_first_filing_firms_vs_h0": 18,
+     "additional_first_filing_firms_in_graph_vs_h0": 10
+    },
+    "all": {
+     "fraud_firms_in_exposure_set": 323,
+     "fraud_firms_in_graph": 158,
+     "additional_first_filing_firms_vs_h0": 30,
+     "additional_first_filing_firms_in_graph_vs_h0": 15
+    }
+   }
+  },
+  {
+   "year": 2019,
+   "prediction_date": "2020-05-29",
+   "windows": {
+    "0": {
+     "fraud_firms_in_exposure_set": 300,
+     "fraud_firms_in_graph": 146,
+     "additional_first_filing_firms_vs_h0": 0,
+     "additional_first_filing_firms_in_graph_vs_h0": 0
+    },
+    "1": {
+     "fraud_firms_in_exposure_set": 306,
+     "fraud_firms_in_graph": 150,
+     "additional_first_filing_firms_vs_h0": 6,
+     "additional_first_filing_firms_in_graph_vs_h0": 4
+    },
+    "2": {
+     "fraud_firms_in_exposure_set": 308,
+     "fraud_firms_in_graph": 152,
+     "additional_first_filing_firms_vs_h0": 8,
+     "additional_first_filing_firms_in_graph_vs_h0": 6
+    },
+    "3": {
+     "fraud_firms_in_exposure_set": 314,
+     "fraud_firms_in_graph": 155,
+     "additional_first_filing_firms_vs_h0": 14,
+     "additional_first_filing_firms_in_graph_vs_h0": 9
+    },
+    "all": {
+     "fraud_firms_in_exposure_set": 323,
+     "fraud_firms_in_graph": 159,
+     "additional_first_filing_firms_vs_h0": 23,
+     "additional_first_filing_firms_in_graph_vs_h0": 13
+    }
+   }
+  },
+  {
+   "year": 2019,
+   "prediction_date": "2019-11-29",
+   "windows": {
+    "0": {
+     "fraud_firms_in_exposure_set": 293,
+     "fraud_firms_in_graph": 143,
+     "additional_first_filing_firms_vs_h0": 0,
+     "additional_first_filing_firms_in_graph_vs_h0": 0
+    },
+    "1": {
+     "fraud_firms_in_exposure_set": 300,
+     "fraud_firms_in_graph": 145,
+     "additional_first_filing_firms_vs_h0": 7,
+     "additional_first_filing_firms_in_graph_vs_h0": 2
+    },
+    "2": {
+     "fraud_firms_in_exposure_set": 307,
+     "fraud_firms_in_graph": 150,
+     "additional_first_filing_firms_vs_h0": 14,
+     "additional_first_filing_firms_in_graph_vs_h0": 7
+    },
+    "3": {
+     "fraud_firms_in_exposure_set": 311,
+     "fraud_firms_in_graph": 153,
+     "additional_first_filing_firms_vs_h0": 18,
+     "additional_first_filing_firms_in_graph_vs_h0": 10
+    },
+    "all": {
+     "fraud_firms_in_exposure_set": 323,
+     "fraud_firms_in_graph": 158,
+     "additional_first_filing_firms_vs_h0": 30,
+     "additional_first_filing_firms_in_graph_vs_h0": 15
+    }
+   }
+  },
+  {
+   "year": 2019,
+   "prediction_date": "2020-02-28",
+   "windows": {
+    "0": {
+     "fraud_firms_in_exposure_set": 293,
+     "fraud_firms_in_graph": 143,
+     "additional_first_filing_firms_vs_h0": 0,
+     "additional_first_filing_firms_in_graph_vs_h0": 0
+    },
+    "1": {
+     "fraud_firms_in_exposure_set": 303,
+     "fraud_firms_in_graph": 146,
+     "additional_first_filing_firms_vs_h0": 10,
+     "additional_first_filing_firms_in_graph_vs_h0": 3
+    },
+    "2": {
+     "fraud_firms_in_exposure_set": 307,
+     "fraud_firms_in_graph": 150,
+     "additional_first_filing_firms_vs_h0": 14,
+     "additional_first_filing_firms_in_graph_vs_h0": 7
+    },
+    "3": {
+     "fraud_firms_in_exposure_set": 312,
+     "fraud_firms_in_graph": 153,
+     "additional_first_filing_firms_vs_h0": 19,
+     "additional_first_filing_firms_in_graph_vs_h0": 10
+    },
+    "all": {
+     "fraud_firms_in_exposure_set": 323,
+     "fraud_firms_in_graph": 158,
+     "additional_first_filing_firms_vs_h0": 30,
+     "additional_first_filing_firms_in_graph_vs_h0": 15
+    }
+   }
+  },
+  {
+   "year": 2019,
+   "prediction_date": "2020-04-30",
+   "windows": {
+    "0": {
+     "fraud_firms_in_exposure_set": 298,
+     "fraud_firms_in_graph": 146,
+     "additional_first_filing_firms_vs_h0": 0,
+     "additional_first_filing_firms_in_graph_vs_h0": 0
+    },
+    "1": {
+     "fraud_firms_in_exposure_set": 305,
+     "fraud_firms_in_graph": 149,
+     "additional_first_filing_firms_vs_h0": 7,
+     "additional_first_filing_firms_in_graph_vs_h0": 3
+    },
+    "2": {
+     "fraud_firms_in_exposure_set": 308,
+     "fraud_firms_in_graph": 152,
+     "additional_first_filing_firms_vs_h0": 10,
+     "additional_first_filing_firms_in_graph_vs_h0": 6
+    },
+    "3": {
+     "fraud_firms_in_exposure_set": 313,
+     "fraud_firms_in_graph": 155,
+     "additional_first_filing_firms_vs_h0": 15,
+     "additional_first_filing_firms_in_graph_vs_h0": 9
+    },
+    "all": {
+     "fraud_firms_in_exposure_set": 323,
+     "fraud_firms_in_graph": 159,
+     "additional_first_filing_firms_vs_h0": 25,
+     "additional_first_filing_firms_in_graph_vs_h0": 13
+    }
+   }
+  },
+  {
+   "year": 2019,
+   "prediction_date": "2019-09-28",
+   "windows": {
+    "0": {
+     "fraud_firms_in_exposure_set": 291,
+     "fraud_firms_in_graph": 139,
+     "additional_first_filing_firms_vs_h0": 0,
+     "additional_first_filing_firms_in_graph_vs_h0": 0
+    },
+    "1": {
+     "fraud_firms_in_exposure_set": 300,
+     "fraud_firms_in_graph": 143,
+     "additional_first_filing_firms_vs_h0": 9,
+     "additional_first_filing_firms_in_graph_vs_h0": 4
+    },
+    "2": {
+     "fraud_firms_in_exposure_set": 307,
+     "fraud_firms_in_graph": 148,
+     "additional_first_filing_firms_vs_h0": 16,
+     "additional_first_filing_firms_in_graph_vs_h0": 9
+    },
+    "3": {
+     "fraud_firms_in_exposure_set": 310,
+     "fraud_firms_in_graph": 150,
+     "additional_first_filing_firms_vs_h0": 19,
+     "additional_first_filing_firms_in_graph_vs_h0": 11
+    },
+    "all": {
+     "fraud_firms_in_exposure_set": 323,
+     "fraud_firms_in_graph": 155,
+     "additional_first_filing_firms_vs_h0": 32,
+     "additional_first_filing_firms_in_graph_vs_h0": 16
+    }
+   }
+  },
+  {
+   "year": 2019,
+   "prediction_date": "2020-07-29",
+   "windows": {
+    "0": {
+     "fraud_firms_in_exposure_set": 300,
+     "fraud_firms_in_graph": 146,
+     "additional_first_filing_firms_vs_h0": 0,
+     "additional_first_filing_firms_in_graph_vs_h0": 0
+    },
+    "1": {
+     "fraud_firms_in_exposure_set": 307,
+     "fraud_firms_in_graph": 151,
+     "additional_first_filing_firms_vs_h0": 7,
+     "additional_first_filing_firms_in_graph_vs_h0": 5
+    },
+    "2": {
+     "fraud_firms_in_exposure_set": 308,
+     "fraud_firms_in_graph": 152,
+     "additional_first_filing_firms_vs_h0": 8,
+     "additional_first_filing_firms_in_graph_vs_h0": 6
+    },
+    "3": {
+     "fraud_firms_in_exposure_set": 314,
+     "fraud_firms_in_graph": 155,
+     "additional_first_filing_firms_vs_h0": 14,
+     "additional_first_filing_firms_in_graph_vs_h0": 9
+    },
+    "all": {
+     "fraud_firms_in_exposure_set": 323,
+     "fraud_firms_in_graph": 159,
+     "additional_first_filing_firms_vs_h0": 23,
+     "additional_first_filing_firms_in_graph_vs_h0": 13
+    }
+   }
+  },
+  {
+   "year": 2019,
+   "prediction_date": "2019-10-29",
+   "windows": {
+    "0": {
+     "fraud_firms_in_exposure_set": 292,
+     "fraud_firms_in_graph": 141,
+     "additional_first_filing_firms_vs_h0": 0,
+     "additional_first_filing_firms_in_graph_vs_h0": 0
+    },
+    "1": {
+     "fraud_firms_in_exposure_set": 300,
+     "fraud_firms_in_graph": 144,
+     "additional_first_filing_firms_vs_h0": 8,
+     "additional_first_filing_firms_in_graph_vs_h0": 3
+    },
+    "2": {
+     "fraud_firms_in_exposure_set": 307,
+     "fraud_firms_in_graph": 149,
+     "additional_first_filing_firms_vs_h0": 15,
+     "additional_first_filing_firms_in_graph_vs_h0": 8
+    },
+    "3": {
+     "fraud_firms_in_exposure_set": 310,
+     "fraud_firms_in_graph": 151,
+     "additional_first_filing_firms_vs_h0": 18,
+     "additional_first_filing_firms_in_graph_vs_h0": 10
+    },
+    "all": {
+     "fraud_firms_in_exposure_set": 323,
+     "fraud_firms_in_graph": 156,
+     "additional_first_filing_firms_vs_h0": 31,
+     "additional_first_filing_firms_in_graph_vs_h0": 15
+    }
+   }
+  },
+  {
+   "year": 2020,
+   "prediction_date": "2021-08-29",
+   "windows": {
+    "0": {
+     "fraud_firms_in_exposure_set": 307,
+     "fraud_firms_in_graph": 147,
+     "additional_first_filing_firms_vs_h0": 0,
+     "additional_first_filing_firms_in_graph_vs_h0": 0
+    },
+    "1": {
+     "fraud_firms_in_exposure_set": 310,
+     "fraud_firms_in_graph": 149,
+     "additional_first_filing_firms_vs_h0": 3,
+     "additional_first_filing_firms_in_graph_vs_h0": 2
+    },
+    "2": {
+     "fraud_firms_in_exposure_set": 314,
+     "fraud_firms_in_graph": 151,
+     "additional_first_filing_firms_vs_h0": 7,
+     "additional_first_filing_firms_in_graph_vs_h0": 4
+    },
+    "3": {
+     "fraud_firms_in_exposure_set": 321,
+     "fraud_firms_in_graph": 155,
+     "additional_first_filing_firms_vs_h0": 14,
+     "additional_first_filing_firms_in_graph_vs_h0": 8
+    },
+    "all": {
+     "fraud_firms_in_exposure_set": 323,
+     "fraud_firms_in_graph": 156,
+     "additional_first_filing_firms_vs_h0": 16,
+     "additional_first_filing_firms_in_graph_vs_h0": 9
+    }
+   }
+  },
+  {
+   "year": 2020,
+   "prediction_date": "2021-03-31",
+   "windows": {
+    "0": {
+     "fraud_firms_in_exposure_set": 305,
+     "fraud_firms_in_graph": 144,
+     "additional_first_filing_firms_vs_h0": 0,
+     "additional_first_filing_firms_in_graph_vs_h0": 0
+    },
+    "1": {
+     "fraud_firms_in_exposure_set": 308,
+     "fraud_firms_in_graph": 147,
+     "additional_first_filing_firms_vs_h0": 3,
+     "additional_first_filing_firms_in_graph_vs_h0": 3
+    },
+    "2": {
+     "fraud_firms_in_exposure_set": 313,
+     "fraud_firms_in_graph": 150,
+     "additional_first_filing_firms_vs_h0": 8,
+     "additional_first_filing_firms_in_graph_vs_h0": 6
+    },
+    "3": {
+     "fraud_firms_in_exposure_set": 319,
+     "fraud_firms_in_graph": 153,
+     "additional_first_filing_firms_vs_h0": 14,
+     "additional_first_filing_firms_in_graph_vs_h0": 9
+    },
+    "all": {
+     "fraud_firms_in_exposure_set": 323,
+     "fraud_firms_in_graph": 155,
+     "additional_first_filing_firms_vs_h0": 18,
+     "additional_first_filing_firms_in_graph_vs_h0": 11
+    }
+   }
+  },
+  {
+   "year": 2020,
+   "prediction_date": "2020-12-29",
+   "windows": {
+    "0": {
+     "fraud_firms_in_exposure_set": 301,
+     "fraud_firms_in_graph": 142,
+     "additional_first_filing_firms_vs_h0": 0,
+     "additional_first_filing_firms_in_graph_vs_h0": 0
+    },
+    "1": {
+     "fraud_firms_in_exposure_set": 307,
+     "fraud_firms_in_graph": 146,
+     "additional_first_filing_firms_vs_h0": 6,
+     "additional_first_filing_firms_in_graph_vs_h0": 4
+    },
+    "2": {
+     "fraud_firms_in_exposure_set": 311,
+     "fraud_firms_in_graph": 149,
+     "additional_first_filing_firms_vs_h0": 10,
+     "additional_first_filing_firms_in_graph_vs_h0": 7
+    },
+    "3": {
+     "fraud_firms_in_exposure_set": 316,
+     "fraud_firms_in_graph": 151,
+     "additional_first_filing_firms_vs_h0": 15,
+     "additional_first_filing_firms_in_graph_vs_h0": 9
+    },
+    "all": {
+     "fraud_firms_in_exposure_set": 323,
+     "fraud_firms_in_graph": 155,
+     "additional_first_filing_firms_vs_h0": 22,
+     "additional_first_filing_firms_in_graph_vs_h0": 13
+    }
+   }
+  },
+  {
+   "year": 2020,
+   "prediction_date": "2021-06-29",
+   "windows": {
+    "0": {
+     "fraud_firms_in_exposure_set": 306,
+     "fraud_firms_in_graph": 146,
+     "additional_first_filing_firms_vs_h0": 0,
+     "additional_first_filing_firms_in_graph_vs_h0": 0
+    },
+    "1": {
+     "fraud_firms_in_exposure_set": 308,
+     "fraud_firms_in_graph": 148,
+     "additional_first_filing_firms_vs_h0": 2,
+     "additional_first_filing_firms_in_graph_vs_h0": 2
+    },
+    "2": {
+     "fraud_firms_in_exposure_set": 314,
+     "fraud_firms_in_graph": 151,
+     "additional_first_filing_firms_vs_h0": 8,
+     "additional_first_filing_firms_in_graph_vs_h0": 5
+    },
+    "3": {
+     "fraud_firms_in_exposure_set": 321,
+     "fraud_firms_in_graph": 155,
+     "additional_first_filing_firms_vs_h0": 15,
+     "additional_first_filing_firms_in_graph_vs_h0": 9
+    },
+    "all": {
+     "fraud_firms_in_exposure_set": 323,
+     "fraud_firms_in_graph": 156,
+     "additional_first_filing_firms_vs_h0": 17,
+     "additional_first_filing_firms_in_graph_vs_h0": 10
+    }
+   }
+  },
+  {
+   "year": 2020,
+   "prediction_date": "2021-07-29",
+   "windows": {
+    "0": {
+     "fraud_firms_in_exposure_set": 307,
+     "fraud_firms_in_graph": 147,
+     "additional_first_filing_firms_vs_h0": 0,
+     "additional_first_filing_firms_in_graph_vs_h0": 0
+    },
+    "1": {
+     "fraud_firms_in_exposure_set": 308,
+     "fraud_firms_in_graph": 148,
+     "additional_first_filing_firms_vs_h0": 1,
+     "additional_first_filing_firms_in_graph_vs_h0": 1
+    },
+    "2": {
+     "fraud_firms_in_exposure_set": 314,
+     "fraud_firms_in_graph": 151,
+     "additional_first_filing_firms_vs_h0": 7,
+     "additional_first_filing_firms_in_graph_vs_h0": 4
+    },
+    "3": {
+     "fraud_firms_in_exposure_set": 321,
+     "fraud_firms_in_graph": 155,
+     "additional_first_filing_firms_vs_h0": 14,
+     "additional_first_filing_firms_in_graph_vs_h0": 8
+    },
+    "all": {
+     "fraud_firms_in_exposure_set": 323,
+     "fraud_firms_in_graph": 156,
+     "additional_first_filing_firms_vs_h0": 16,
+     "additional_first_filing_firms_in_graph_vs_h0": 9
+    }
+   }
+  },
+  {
+   "year": 2020,
+   "prediction_date": "2021-01-29",
+   "windows": {
+    "0": {
+     "fraud_firms_in_exposure_set": 301,
+     "fraud_firms_in_graph": 142,
+     "additional_first_filing_firms_vs_h0": 0,
+     "additional_first_filing_firms_in_graph_vs_h0": 0
+    },
+    "1": {
+     "fraud_firms_in_exposure_set": 307,
+     "fraud_firms_in_graph": 146,
+     "additional_first_filing_firms_vs_h0": 6,
+     "additional_first_filing_firms_in_graph_vs_h0": 4
+    },
+    "2": {
+     "fraud_firms_in_exposure_set": 311,
+     "fraud_firms_in_graph": 149,
+     "additional_first_filing_firms_vs_h0": 10,
+     "additional_first_filing_firms_in_graph_vs_h0": 7
+    },
+    "3": {
+     "fraud_firms_in_exposure_set": 317,
+     "fraud_firms_in_graph": 151,
+     "additional_first_filing_firms_vs_h0": 16,
+     "additional_first_filing_firms_in_graph_vs_h0": 9
+    },
+    "all": {
+     "fraud_firms_in_exposure_set": 323,
+     "fraud_firms_in_graph": 155,
+     "additional_first_filing_firms_vs_h0": 22,
+     "additional_first_filing_firms_in_graph_vs_h0": 13
+    }
+   }
+  },
+  {
+   "year": 2020,
+   "prediction_date": "2021-05-29",
+   "windows": {
+    "0": {
+     "fraud_firms_in_exposure_set": 306,
+     "fraud_firms_in_graph": 146,
+     "additional_first_filing_firms_vs_h0": 0,
+     "additional_first_filing_firms_in_graph_vs_h0": 0
+    },
+    "1": {
+     "fraud_firms_in_exposure_set": 308,
+     "fraud_firms_in_graph": 148,
+     "additional_first_filing_firms_vs_h0": 2,
+     "additional_first_filing_firms_in_graph_vs_h0": 2
+    },
+    "2": {
+     "fraud_firms_in_exposure_set": 314,
+     "fraud_firms_in_graph": 151,
+     "additional_first_filing_firms_vs_h0": 8,
+     "additional_first_filing_firms_in_graph_vs_h0": 5
+    },
+    "3": {
+     "fraud_firms_in_exposure_set": 321,
+     "fraud_firms_in_graph": 155,
+     "additional_first_filing_firms_vs_h0": 15,
+     "additional_first_filing_firms_in_graph_vs_h0": 9
+    },
+    "all": {
+     "fraud_firms_in_exposure_set": 323,
+     "fraud_firms_in_graph": 156,
+     "additional_first_filing_firms_vs_h0": 17,
+     "additional_first_filing_firms_in_graph_vs_h0": 10
+    }
+   }
+  },
+  {
+   "year": 2020,
+   "prediction_date": "2020-11-29",
+   "windows": {
+    "0": {
+     "fraud_firms_in_exposure_set": 300,
+     "fraud_firms_in_graph": 141,
+     "additional_first_filing_firms_vs_h0": 0,
+     "additional_first_filing_firms_in_graph_vs_h0": 0
+    },
+    "1": {
+     "fraud_firms_in_exposure_set": 307,
+     "fraud_firms_in_graph": 146,
+     "additional_first_filing_firms_vs_h0": 7,
+     "additional_first_filing_firms_in_graph_vs_h0": 5
+    },
+    "2": {
+     "fraud_firms_in_exposure_set": 311,
+     "fraud_firms_in_graph": 149,
+     "additional_first_filing_firms_vs_h0": 11,
+     "additional_first_filing_firms_in_graph_vs_h0": 8
+    },
+    "3": {
+     "fraud_firms_in_exposure_set": 315,
+     "fraud_firms_in_graph": 150,
+     "additional_first_filing_firms_vs_h0": 15,
+     "additional_first_filing_firms_in_graph_vs_h0": 9
+    },
+    "all": {
+     "fraud_firms_in_exposure_set": 323,
+     "fraud_firms_in_graph": 155,
+     "additional_first_filing_firms_vs_h0": 23,
+     "additional_first_filing_firms_in_graph_vs_h0": 14
+    }
+   }
+  },
+  {
+   "year": 2020,
+   "prediction_date": "2021-02-28",
+   "windows": {
+    "0": {
+     "fraud_firms_in_exposure_set": 303,
+     "fraud_firms_in_graph": 142,
+     "additional_first_filing_firms_vs_h0": 0,
+     "additional_first_filing_firms_in_graph_vs_h0": 0
+    },
+    "1": {
+     "fraud_firms_in_exposure_set": 307,
+     "fraud_firms_in_graph": 146,
+     "additional_first_filing_firms_vs_h0": 4,
+     "additional_first_filing_firms_in_graph_vs_h0": 4
+    },
+    "2": {
+     "fraud_firms_in_exposure_set": 312,
+     "fraud_firms_in_graph": 149,
+     "additional_first_filing_firms_vs_h0": 9,
+     "additional_first_filing_firms_in_graph_vs_h0": 7
+    },
+    "3": {
+     "fraud_firms_in_exposure_set": 317,
+     "fraud_firms_in_graph": 151,
+     "additional_first_filing_firms_vs_h0": 14,
+     "additional_first_filing_firms_in_graph_vs_h0": 9
+    },
+    "all": {
+     "fraud_firms_in_exposure_set": 323,
+     "fraud_firms_in_graph": 155,
+     "additional_first_filing_firms_vs_h0": 20,
+     "additional_first_filing_firms_in_graph_vs_h0": 13
+    }
+   }
+  },
+  {
+   "year": 2020,
+   "prediction_date": "2021-05-01",
+   "windows": {
+    "0": {
+     "fraud_firms_in_exposure_set": 305,
+     "fraud_firms_in_graph": 144,
+     "additional_first_filing_firms_vs_h0": 0,
+     "additional_first_filing_firms_in_graph_vs_h0": 0
+    },
+    "1": {
+     "fraud_firms_in_exposure_set": 308,
+     "fraud_firms_in_graph": 147,
+     "additional_first_filing_firms_vs_h0": 3,
+     "additional_first_filing_firms_in_graph_vs_h0": 3
+    },
+    "2": {
+     "fraud_firms_in_exposure_set": 313,
+     "fraud_firms_in_graph": 150,
+     "additional_first_filing_firms_vs_h0": 8,
+     "additional_first_filing_firms_in_graph_vs_h0": 6
+    },
+    "3": {
+     "fraud_firms_in_exposure_set": 319,
+     "fraud_firms_in_graph": 153,
+     "additional_first_filing_firms_vs_h0": 14,
+     "additional_first_filing_firms_in_graph_vs_h0": 9
+    },
+    "all": {
+     "fraud_firms_in_exposure_set": 323,
+     "fraud_firms_in_graph": 155,
+     "additional_first_filing_firms_vs_h0": 18,
+     "additional_first_filing_firms_in_graph_vs_h0": 11
+    }
+   }
+  },
+  {
+   "year": 2020,
+   "prediction_date": "2020-09-28",
+   "windows": {
+    "0": {
+     "fraud_firms_in_exposure_set": 300,
+     "fraud_firms_in_graph": 140,
+     "additional_first_filing_firms_vs_h0": 0,
+     "additional_first_filing_firms_in_graph_vs_h0": 0
+    },
+    "1": {
+     "fraud_firms_in_exposure_set": 307,
+     "fraud_firms_in_graph": 145,
+     "additional_first_filing_firms_vs_h0": 7,
+     "additional_first_filing_firms_in_graph_vs_h0": 5
+    },
+    "2": {
+     "fraud_firms_in_exposure_set": 310,
+     "fraud_firms_in_graph": 147,
+     "additional_first_filing_firms_vs_h0": 10,
+     "additional_first_filing_firms_in_graph_vs_h0": 7
+    },
+    "3": {
+     "fraud_firms_in_exposure_set": 314,
+     "fraud_firms_in_graph": 149,
+     "additional_first_filing_firms_vs_h0": 14,
+     "additional_first_filing_firms_in_graph_vs_h0": 9
+    },
+    "all": {
+     "fraud_firms_in_exposure_set": 323,
+     "fraud_firms_in_graph": 154,
+     "additional_first_filing_firms_vs_h0": 23,
+     "additional_first_filing_firms_in_graph_vs_h0": 14
+    }
+   }
+  },
+  {
+   "year": 2020,
+   "prediction_date": "2020-10-29",
+   "windows": {
+    "0": {
+     "fraud_firms_in_exposure_set": 300,
+     "fraud_firms_in_graph": 141,
+     "additional_first_filing_firms_vs_h0": 0,
+     "additional_first_filing_firms_in_graph_vs_h0": 0
+    },
+    "1": {
+     "fraud_firms_in_exposure_set": 307,
+     "fraud_firms_in_graph": 146,
+     "additional_first_filing_firms_vs_h0": 7,
+     "additional_first_filing_firms_in_graph_vs_h0": 5
+    },
+    "2": {
+     "fraud_firms_in_exposure_set": 310,
+     "fraud_firms_in_graph": 148,
+     "additional_first_filing_firms_vs_h0": 10,
+     "additional_first_filing_firms_in_graph_vs_h0": 7
+    },
+    "3": {
+     "fraud_firms_in_exposure_set": 315,
+     "fraud_firms_in_graph": 150,
+     "additional_first_filing_firms_vs_h0": 15,
+     "additional_first_filing_firms_in_graph_vs_h0": 9
+    },
+    "all": {
+     "fraud_firms_in_exposure_set": 323,
+     "fraud_firms_in_graph": 155,
+     "additional_first_filing_firms_vs_h0": 23,
+     "additional_first_filing_firms_in_graph_vs_h0": 14
+    }
+   }
+  }
+ ]
+}

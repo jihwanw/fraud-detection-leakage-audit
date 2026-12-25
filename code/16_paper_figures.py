@@ -17,21 +17,22 @@ J = json.load(open(os.path.join(BASE, "results", "paper_numbers.json")))
 
 # ---- Fig 1: leakage dose-response (referee.log [B] + leak.log self-leak) ----
 labels = ["Leak-free\n(reveal $<t$)", "reveal\n$<t{+}1$", "reveal\n$<t{+}2$",
-          "reveal\n$<t{+}3$", "All fraud\n(dates ignored)", "Leak-free\n+ own flag", "All fraud\n+ own flag"]
+          "reveal\n$<t{+}3$", "All fraud\n(dates ignored)", "Leak-free\n+ own-firm\nmembership flag", "Dates ignored\n+ own-firm\nmembership flag"]
 D = J["dose_response"]
 vals = [D["clean"], D["t1"], D["t2"], D["t3"], D["all"], D["self_leak_clean"], D["self_leak"]]
 colors = ["#2b7a3e"] + ["#b8a83a"] * 4 + ["#b03030"] * 2
-fig, ax = plt.subplots(figsize=(8, 4.2))
+fig, ax = plt.subplots(figsize=(9, 4.4))
 bars = ax.bar(range(7), vals, color=colors)
 ax.axhline(J["fixed_split"]["FIN"]["roc"], ls="--", c="gray", lw=1)
-ax.text(6.45, 0.635, "FIN baseline", ha="right", fontsize=9, color="gray")
+ax.text(2.5, 0.735, "FIN baseline (0.645)", ha="center", fontsize=9, color="gray")
+ax.annotate("", xy=(2.5, J["fixed_split"]["FIN"]["roc"] + 0.003), xytext=(2.5, 0.73), arrowprops=dict(arrowstyle="-", color="gray", lw=0.8))
 for i, v in enumerate(vals):
     ax.text(i, v + 0.008, f"{v:.3f}", ha="center", fontsize=9)
 ax.set_ylim(0.6, 1.03)
 ax.set_ylabel("Test ROC-AUC")
 ax.set_xticks(range(7))
-ax.set_xticklabels(labels, fontsize=9)
-ax.set_title("Leakage dose-response: one pipeline, increasing reveal-date violations")
+ax.set_xticklabels(labels, fontsize=8)
+ax.set_title("Leakage dose-response: seven ladder configurations, increasing reveal-date violations")
 plt.savefig(f"{FIG}/fig1_dose_response.pdf")
 plt.close()
 
@@ -83,7 +84,7 @@ for i, v in enumerate(dd):
     ax.text(i, v + (0.001 if v > 0 else -0.0025), f"{v:+.3f}", ha="center", fontsize=10)
 ax.set_xticks(range(3)); ax.set_xticklabels(rules, fontsize=9)
 ax.set_ylabel("$\\Delta$ROC-AUC (common sample)")
-ax.set_title("Stricter person identification $\\Rightarrow$ larger increment\n(measurement-error attenuation)")
+ax.set_title("Increment under stricter person identification\n(matching-rule sensitivity)")
 plt.savefig(f"{FIG}/fig4_homonym.pdf")
 plt.close()
 

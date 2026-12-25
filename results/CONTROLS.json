@@ -1,0 +1,83 @@
+{
+ "calendar_outcome_alignment": {
+  "status": "PASS",
+  "detail": "exact datadate, P=datadate+90d, restated-period overlap and file_date; final independent route matches",
+  "rows_equal": 95311
+ },
+ "factor_outcome_alignment": {
+  "status": "PASS",
+  "detail": "not applicable: no return or factor series"
+ },
+ "missingness_semantics": {
+  "status": "PASS",
+  "detail": "Primary Compustat missing means not reported and uses the benchmark zero convention; training-median, indicator and complete-case variants are reported. The strict original-filing check substitutes no current-vintage values and applies the same zero convention to unavailable accepted items.",
+  "variants": [
+   "train_median",
+   "train_median_plus_indicators",
+   "complete_cases"
+  ]
+ },
+ "delisting_returns": {
+  "status": "PASS",
+  "detail": "not applicable: no returns"
+ },
+ "formation_eligibility_no_future": {
+  "status": "PASS",
+  "detail": "exact-P graphs require director eff_date<=P and director file_date<=P; fraud exposure requires fraud file_date<P; already revealed overlapping rows excluded; training labels restricted to cutoff",
+  "excluded_rows": 107
+ },
+ "design_matrix_rank": {
+  "status": "PASS",
+  "detail": "not applicable: no regression coefficient is interpreted; models evaluated by out-of-sample ranks"
+ },
+ "known_answer": {
+  "status": "PASS",
+  "detail": "submitted fixed-split results loaded exactly; exact-P network keys are one-to-one; all snapshot availability checks and both leakage-exposure routes agree; anonymous bootstrap inputs reproduce the primary interval",
+  "W0": 0.6451,
+  "exact_panel_rows": 95311,
+  "availability_rule": "eff_date <= P and file_date <= P",
+  "snapshot_availability": {
+   "snapshots_checked": 247,
+   "effective_date_violations": 0,
+   "file_date_violations": 0,
+   "status": "PASS"
+  },
+  "leakage_two_route": {
+   "max_abs_diff_ratio": 0.0,
+   "max_abs_diff_cnt": 0.0,
+   "max_abs_diff_degree": 0.0,
+   "max_abs_diff_pagerank": 0.0
+  },
+  "neighbour_information_h0": {
+   "max_abs_diff_count": 0.0,
+   "max_abs_diff_ratio": 0.0,
+   "status": "PASS"
+  },
+  "bootstrap_reproduction": "PASS",
+  "bootstrap_independent_check": "PASS"
+ },
+ "headline_two_route": {
+  "status": "PASS",
+  "detail": "independent exact-P at-risk rebuild and Mann-Whitney AUC",
+  "abs_diff_delta": 1.1102230246251565e-16
+ },
+ "expected_range_bug_first": {
+  "status": "PASS",
+  "detail": "pre-registered addenda; exact full and at-risk increments in [-.03,.03]; canonical-order change disclosed",
+  "full_exact_delta": 0.0070843926406505275,
+  "at_risk_delta": 0.0018329787771932393
+ },
+ "legacy_contamination": {
+  "status": "PASS",
+  "detail": "submitted results appear only in the first waterfall row and unchanged descriptive panels; headline/table results use exact-P R5 JSON"
+ },
+ "result_json_finite": {
+  "status": "PASS",
+  "non_finite_files": []
+ },
+ "independent_recomputation": {
+  "status": "PASS",
+  "detail": "45_r5_final_independent_recomputation.py",
+  "status_file": "PASS"
+ }
+}

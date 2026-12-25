@@ -1,0 +1,50 @@
+{
+ "ticker_file": "sec_company_tickers_2026-12-24.json",
+ "aaer_releases": 3317,
+ "aaer_matched_releases": 422,
+ "aaer_matched_firms": 231,
+ "r4_reported_matched_firms": 235,
+ "r4_reported_matched_releases": 433,
+ "aaer_matched_firms_with_fraud_flag": 13,
+ "aaer_matched_firms_with_accounting_restatement": 180,
+ "aaer_share_with_fraud_flag": 0.05627705627705628,
+ "aaer_share_with_accounting_restatement": 0.7792207792207793,
+ "broad": {
+  "positives_all_years": 762,
+  "eligible_panel_rows": 94916,
+  "excluded_known_rows": 395,
+  "test_pos": 236,
+  "auc": {
+   "FIN": 0.6441261697436808,
+   "FIN+NET4": 0.6466430056751543
+  },
+  "net4_vs_fin": {
+   "delta": 0.00251683593147356,
+   "boot_mean": 0.0023680182864520027,
+   "se": 0.006316875611091231,
+   "lo": -0.01062466608284055,
+   "hi": 0.014715024471229755,
+   "p_gt_zero": 0.6665,
+   "n_valid": 2000
+  }
+ },
+ "aaer_associated": {
+  "positives_all_years": 281,
+  "eligible_panel_rows": 95064,
+  "excluded_known_rows": 247,
+  "test_pos": 103,
+  "auc": {
+   "FIN": 0.7316435254115548,
+   "FIN+NET4": 0.732349359158865
+  },
+  "net4_vs_fin": {
+   "delta": 0.0007058337473102583,
+   "boot_mean": 0.0007541209990399524,
+   "se": 0.004793600709300966,
+   "lo": -0.009164832640364643,
+   "hi": 0.009946888810519104,
+   "p_gt_zero": 0.58,
+   "n_valid": 2000
+  }
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "scope": {
+  "panel": "pre-eligibility full panel",
+  "network": "descriptive annual event-linkage graph",
+  "prediction_metrics_status": "superseded by exact-P at-risk results in r5_spec_curve_exact.json",
+  "feature_change_counts": "graph-independent counts on the common 95,311-row financial panel"
+ },
+ "sec_total_assets_nonpositive_set_unavailable": 1,
+ "accepted_items": [
+  "act",
+  "ap",
+  "at",
+  "ceq",
+  "csho",
+  "dltis",
+  "ib",
+  "invt",
+  "lct",
+  "lt",
+  "ni",
+  "pstk",
+  "sale",
+  "txp",
+  "txt"
+ ],
+ "panel_rows_with_any_feature_changed": 45581,
+ "positives_with_any_feature_changed": 110,
+ "comparison_change_cross_tab": {
+  "comparable_rows": 59318,
+  "comparable_positives": 144,
+  "changed_and_comparable_rows": 45579,
+  "changed_and_comparable_positives": 110,
+  "changed_outside_comparable_rows": 2,
+  "changed_outside_comparable_positives": 0
+ },
+ "funda": {
+  "auc": {
+   "FIN": 0.6597673923211218,
+   "FIN+NET4": 0.6678912953881349
+  },
+  "net4_vs_fin": {
+   "delta": 0.00812390306701305,
+   "boot_mean": 0.007995086012313786,
+   "se": 0.005532430971780689,
+   "lo": -0.002761980624380994,
+   "hi": 0.019055671785863794,
+   "p_gt_zero": 0.926,
+   "n_valid": 2000
+  }
+ },
+ "first_reported": {
+  "auc": {
+   "FIN": 0.6744862070083308,
+   "FIN+NET4": 0.6845972085226193
+  },
+  "net4_vs_fin": {
+   "delta": 0.010111001514288454,
+   "boot_mean": 0.010029386221070934,
+   "se": 0.005453861550108198,
+   "lo": -0.0006500556844373894,
+   "hi": 0.020453074019859914,
+   "p_gt_zero": 0.965,
+   "n_valid": 2000
+  }
+ },
+ "fin_first_reported_minus_fin_funda": {
+  "delta": 0.014718814687209036,
+  "boot_mean": 0.015044040942892519,
+  "se": 0.007234152130468239,
+  "lo": 0.0006537768535150786,
+  "hi": 0.028867437614919306,
+  "p_gt_zero": 0.98,
+  "n_valid": 2000
+ },
+ "finnet4_first_reported_minus_finnet4_funda": {
+  "delta": 0.01670591313448444,
+  "boot_mean": 0.017078341151649665,
+  "se": 0.0071334811344368355,
+  "lo": 0.003329028784263832,
+  "hi": 0.03148281407131968,
+  "p_gt_zero": 0.9915,
+  "n_valid": 2000
+ },
+ "two_route_check_vs_27B": {
+  "27B": 0.0025885303066086607,
+  "here_funda": 0.00812390306701305
+ }
+}

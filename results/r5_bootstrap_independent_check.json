@@ -1,0 +1,26 @@
+{
+ "status": "PASS",
+ "method": "independent Mann-Whitney AUC and cluster bootstrap; no import from producer",
+ "input_rows": 41181,
+ "input_groups": 7945,
+ "results": {
+  "FIN+NET4": {
+   "delta": 0.0018329787771933503,
+   "boot_mean": 0.0018714773014586981,
+   "se": 0.005116851704768968,
+   "lo": -0.008141232419279849,
+   "hi": 0.011994831550317673,
+   "p_gt_zero": 0.649,
+   "n_valid": 2000
+  },
+  "FIN+NET7": {
+   "delta": 0.0025491525296769124,
+   "boot_mean": 0.002596151439911757,
+   "se": 0.005173660348012644,
+   "lo": -0.007744984198879501,
+   "hi": 0.012963551143726043,
+   "p_gt_zero": 0.7035,
+   "n_valid": 2000
+  }
+ }
+}

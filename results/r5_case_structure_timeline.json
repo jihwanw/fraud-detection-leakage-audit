@@ -1,0 +1,32 @@
+{
+ "definition": "primary exact-P at-risk positives, fiscal years 2012-2020, common maximum detection lag 3 years",
+ "positive_firm_years": 104,
+ "distinct_positive_firms": 53,
+ "distinct_first_revelations": 54,
+ "distinct_first_revelation_records": 54,
+ "financial_denominator_check": {
+  "post_cik_dedup_rows": 181634,
+  "missing_total_assets": 0,
+  "zero_total_assets": 0,
+  "negative_total_assets": 0
+ },
+ "anonymised_board_event": {
+  "fiscal_year": 2004,
+  "prediction_date": "2004-12-29",
+  "effective_date": "2004-12-03",
+  "feed_file_date": "2005-01-06",
+  "days_file_after_prediction": 8,
+  "identifier_policy": "firm and person identifiers omitted"
+ },
+ "anonymised_timeline": {
+  "fiscal_year": 2012,
+  "fiscal_year_end": "2012-12-31",
+  "prediction_date": "2013-03-31",
+  "test_year_training_cutoff": "2012-09-28",
+  "first_qualifying_filing": "2015-03-16",
+  "days_prediction_to_filing": 715,
+  "available_board_events_for_focal_firm": 5,
+  "events_excluded_only_by_feed_file_date": 0,
+  "identifier_policy": "firm and person identifiers omitted"
+ }
+}

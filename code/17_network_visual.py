@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
-"""17_network_visual.py — Network figure + graph-property table for the paper.
+"""17_network_visual.py — descriptive effective-year event-linkage figure and graph-property table.
 
-Fig 5: 2018 interlock network, largest connected component, nodes sized by
-degree; firms with past-revealed fraud (reveal < 2018) in red; a zoom panel
-shows the 2-hop neighborhood of the highest-exposure firm.
-Table: topology statistics for snapshot years 2008/2013/2018/2023.
+Figure 1 is a descriptive 2018 annual graph from the complete extracted feed. It is not one of the
+exact prediction-date, file-date-bounded graphs used by the primary R5 model.
 """
 import pandas as pd
 import numpy as np
@@ -16,7 +14,8 @@ import os
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(BASE, "data")
-FIG = os.path.join(BASE, "paper", "figures")
+FIG = os.environ.get("FIG_DIR", os.path.join(BASE, "paper", "5th_revision", "manuscript", "figures"))
+os.makedirs(FIG, exist_ok=True)
 WINDOW = 4
 
 d = pd.read_parquet(f"{DATA}/directors.parquet")
@@ -92,7 +91,7 @@ nx.draw_networkx_nodes(Gg, pos, nodelist=clean_nodes, ax=a1,
 nx.draw_networkx_nodes(Gg, pos, nodelist=fraud_nodes, ax=a1,
                        node_size=[14 + deg[n] * 2 for n in fraud_nodes],
                        node_color="#c0392b", alpha=0.95, linewidths=0)
-a1.set_title(f"(a) Board interlock network, {t} snapshot\n"
+a1.set_title(f"(a) Descriptive effective-year event-linkage graph, {t}\n"
              f"giant component: {Gg.number_of_nodes():,} firms, "
              f"{Gg.number_of_edges():,} edges; "
              f"red = fraud revealed before {t} (n={len(fraud_nodes)})",
@@ -119,8 +118,7 @@ nx.draw_networkx_nodes(Gz, posz, nodelist=fz, ax=a2, node_size=110,
                        node_color="#c0392b", alpha=0.95, linewidths=0)
 nx.draw_networkx_nodes(Gz, posz, nodelist=[best], ax=a2, node_size=220,
                        node_color="#e8a13a", edgecolors="black", linewidths=1.2)
-a2.set_title(f"(b) Two-hop neighborhood of the highest-exposure firm\n"
-             f"(orange; {cnt} of its neighbors had revealed fraud)",
+a2.set_title("(b) Two-hop neighborhood of the highest-exposure firm (orange)",
              fontsize=10)
 a2.axis("off")
 plt.tight_layout()

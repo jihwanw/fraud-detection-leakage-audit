@@ -1,0 +1,21 @@
+{
+ "snapshots_checked": 20,
+ "rows_checked": 8745,
+ "availability_rule": "event-year lower bound; eff_date<=P; file_date<=P; linked-firm frequency recomputed within snapshot",
+ "max_abs_diff": {
+  "degree": 0.0,
+  "pagerank": 0.0,
+  "fraud_neighbor_cnt": 0.0,
+  "fraud_neighbor_ratio": 0.0
+ },
+ "reported_variant": {
+  "delta": 0.006504201302993784,
+  "boot_mean": 0.006513236221175929,
+  "se": 0.0035960104455631547,
+  "lo": -0.00020956749299367582,
+  "hi": 0.013806297825179741,
+  "p_gt_zero": 0.971,
+  "n_valid": 2000
+ },
+ "status": "PASS"
+}

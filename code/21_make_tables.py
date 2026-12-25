@@ -43,6 +43,7 @@ w("tab_desc.tex", f"""\\begin{{table}}[H]
 \\caption{{Panel and network description.}}
 \\small
 \\textbf{{Panel A: firm-year panel}}\\\\[2pt]
+\\resizebox{{\\textwidth}}{{!}}{{%
 \\begin{{tabular}}{{lcc}}
 \\toprule
  & 2004--2013 & 2014--2024 \\\\
@@ -53,7 +54,8 @@ Interlock edges (avg.\\ snapshot) & {n(np1['avg_edges'])} & {n(np2['avg_edges'])
 Past-revealed fraud firms, cumulative stock (start $\\to$ end) & {np1['fraud_start']} $\\to$ {np1['fraud_end']} & {np2['fraud_start']} $\\to$ {np2['fraud_end']} \\\\
 Fraud-label base rate & {e['base_pct']:.2f}\\% ({e['pos']} pos) & {l['base_pct']:.2f}\\% ({l['pos']} pos) \\\\
 \\bottomrule
-\\end{{tabular}}\\\\[8pt]
+\\end{{tabular}}%
+}}\\\\[8pt]
 \\textbf{{Panel B: graph topology by snapshot}}\\\\[2pt]
 \\resizebox{{\\textwidth}}{{!}}{{%
 \\begin{{tabular}}{{lcccccccc}}
@@ -85,7 +87,7 @@ FIN$+$NET7 & {F['FIN_NET7']['roc']:.4f} & {F['FIN_NET7']['pr']:.4f} & Logistic &
 \\bottomrule
 \\end{{tabular}}
 \\\\[4pt]
-\\begin{{minipage}}{{\\textwidth}}\\footnotesize \\emph{{Note:}} Fixed temporal split (train 2004--2017, test 2018--2023; 45 test positives), fraud label. Left: point estimates. Right: increment of FIN$+$NET4 over FIN across ten seeds.\\end{{minipage}}
+\\begin{{minipage}}{{\\textwidth}}\\footnotesize \\emph{{Note:}} Fixed temporal split (train 2004--2017, test 2018--2023; 45 test positives), fraud label. Left: point estimates. Right: increment of FIN$+$NET4 over FIN across ten seeds for RUSBoost and gradient boosting; logistic regression has no random component in its estimation and is reported from a single run.\\end{{minipage}}
 \\label{{tab:main}}
 \\end{{table}}
 """)
@@ -104,12 +106,12 @@ Reveal $< t+1$ & {D['t1']:.3f} \\\\
 Reveal $< t+2$ & {D['t2']:.3f} \\\\
 Reveal $< t+3$ & {D['t3']:.3f} \\\\
 All fraud, reveal dates ignored & {D['all']:.3f} \\\\
-Leak-free $+$ own future revelation flag & \\textbf{{{D['self_leak_clean']:.3f}}} \\\\
-All fraud ignored $+$ own future revelation flag & \\textbf{{{D['self_leak']:.3f}}} \\\\
+Leak-free $+$ complete-database fraud-membership flag & \\textbf{{{D['self_leak_clean']:.3f}}} \\\\
+Reveal dates ignored $+$ complete-database fraud-membership flag & \\textbf{{{D['self_leak']:.3f}}} \\\\
 \\bottomrule
 \\end{{tabular}}
 \\\\[4pt]
-\\begin{{minipage}}{{\\textwidth}}\\footnotesize \\emph{{Note:}} One pipeline, one model (RUSBoost), fixed split, fraud label. The first five rows vary the reveal-date discipline of the neighbor-exposure feature; the final two rows add the firm's own future revelation flag to the leak-free and reveal-dates-ignored configurations, respectively.\\end{{minipage}}
+\\begin{{minipage}}{{\\textwidth}}\\footnotesize \\emph{{Note:}} One pipeline, one model (RUSBoost), fixed split, fraud label. The first five rows vary the reveal-date discipline of the neighbor-exposure feature; the final two rows add the firm's complete-database fraud-membership flag $\\mathbf{{1}}[c \\in F_\\infty]$ (Section 6) to the leak-free and reveal-dates-ignored configurations, respectively.\\end{{minipage}}
 \\label{{tab:leak}}
 \\end{{table}}
 """)

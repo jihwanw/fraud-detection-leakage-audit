@@ -1,0 +1,13 @@
+{
+ "panel_rows": 95311,
+ "test_rows": 41181,
+ "test_pos": 104,
+ "fin_auc_routeB": 0.6668366491823049,
+ "net_auc_routeB": 0.6686696279594982,
+ "delta_routeB": 0.0018329787771933503,
+ "fin_auc_routeA": 0.6668366491823049,
+ "net_auc_routeA": 0.6686696279594981,
+ "delta_routeA": 0.0018329787771932393,
+ "abs_diff_delta": 1.1102230246251565e-16,
+ "status": "PASS"
+}

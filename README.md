@@ -1,138 +1,80 @@
-# Board interlock features add a small and specification-sensitive increment to leakage-controlled corporate fraud prediction
-## Replication & Audit Pipeline
+# Rolling board-event linkage features yield small and specification-sensitive changes in date-aligned corporate fraud prediction
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23333568.svg)](https://doi.org/10.5281/zenodo.23333568)
+## Replication and evaluation-audit pipeline
 
-This repository contains the replication pipeline for *Board interlock
-features add a small and specification-sensitive increment to
-leakage-controlled corporate fraud prediction* (Jihwan Woo; Scientific Reports,
-under review; earlier revisions circulated under the title *Does the Boardroom
-Network Predict Corporate Fraud? A Leakage-Controlled Evaluation with a
-Cautionary Demonstration*). It reconstructs every empirical
-result from licensed source data and public data, and provides a reusable
-leakage-audit template for network-based fraud-detection research.
+This repository contains the code and aggregate evidence for Jihwan Woo's Scientific Reports manuscript. The R5 design predicts provider-flagged financial-statement misstatement from a dated information set. Audit Analytics feed 17 records board-member change events rather than complete tenure spells, so the study calls its graph a rolling board-event linkage proxy and does not interpret an edge as verified simultaneous board service.
 
-## Design rules
+Version DOI: `10.5281/zenodo.25626462`
 
-1. **Reveal-date discipline (features).** Fraud-exposure features at year *t*
-   use only fraud whose first public revelation precedes *t*.
-2. **Reveal-date discipline (labels).** Positives at *t* are misstatements
-   ongoing at *t* and revealed after *t*.
-3. **Temporal evaluation.** Models are never evaluated with random
-   cross-validation or a resampled test distribution. Paired cluster bootstrap
-   by firm is used only after scoring to quantify uncertainty in model
-   differences.
-4. **Rare-event metrics.** ROC-AUC, PR-AUC, and precision@top-1% are computed
-   on the intact temporally held-out test sample.
-5. **No synthetic or placeholder inputs.** Random seeds control learner
-   stochasticity, bootstrap inference, and graph layout; they never generate
-   financial variables, labels, or network observations.
+Concept DOI: https://doi.org/10.5281/zenodo.22271883
 
-## Single source of truth
+## Primary design
 
-`code/20_build_numbers_json.py` recomputes panel and label facts from source
-parquets and parses model results from execution logs and aggregate diagnostic
-JSON files. It writes `results/paper_numbers.json`. Numeric tables are generated
-by `code/21_make_tables.py`; figures by `code/16_paper_figures.py` and
-`code/17_network_visual.py`. No empirical result statistic is manually entered
-into a table or figure generator.
+1. A firm year's prediction date is its Compustat fiscal-year end plus 90 days.
+2. A positive requires an Audit Analytics feed-39 fraud-flagged period to overlap the fiscal year and to be filed after the prediction date.
+3. A firm year leaves the risk set if fraud affecting that period was already filed by the prediction date.
+4. Training positives must have been revealed by the test-year cutoff. Training and test labels share a three-year maximum detection lag.
+5. Board events enter an exact prediction-date graph only when both their effective date and feed file date are no later than the prediction date. Fraud exposure uses filing dates strictly before that date.
+6. Every fit uses stable `(fiscal year, numeric CIK, GVKEY)` row order and the frozen financial-feature order.
+7. The primary score averages within-year percentile ranks over RUSBoost random states 0 through 9. Test rows retain their observed prevalence.
+8. Paired firm-bootstrap intervals condition on the observed training samples, fitted ensembles and constructed graphs.
 
-The confidential manuscript source is not distributed here. Before release,
-the canonical JSON and generated artifacts passed 50 JSON-derived checks
-against the manuscript; the archived audit output is included in
-`results/numeric_audit_report.txt`.
+The primary pooled test contains 41,181 firm years and 104 positives. FIN has ROC-AUC 0.667; FIN plus NET4 has 0.669. The 0.2-point increment has a conditional 95 percent interval from −0.8 to +1.2 ROC-AUC points. In `r5_exact_date_evaluation.json`, `at_risk_exact` is this final headline branch; `primary_exact` is the pre-eligibility exact-graph diagnostic with 105 positives. Aggregate result files, not this README, are the numerical source of truth.
 
-## Result-to-script map
+## Reproduction map
 
-| Paper item | Script | Audit artifact |
+| Step | Code | Main aggregate output |
 |---|---|---|
-| Licensed data collection | `01_collect.py`, `05_collect_bao_items.py` | `logs/collection_log.txt` |
-| Leak-free network panel | `02_build_panel.py`, `08_extend_network.py` | `logs/panel_build.log` |
-| Ongoing-misstatement labels and baseline | `04_ongoing_fraud_eval.py`, `06_bao_eval.py` | `logs/eval04.log`, `logs/eval06.log` |
-| Fixed split, firm-cluster bootstrap, rolling origin | `09_final_eval.py`, `07_bootstrap_test.py` | `logs/final.log`, `logs/boot.log` |
-| Leakage dose-response | `10_leakage_demo.py`, `12_referee_experiments.py` | `logs/leak.log`, `logs/referee.log` |
-| Homonym sensitivity | `11_homonym_sensitivity.py`, `15_final_referee.py` | `logs/homonym.log`, `logs/final_ref.log` |
-| Construction grid (Supplementary Table S1) | `13_construction_grid.py` | `logs/grid.log` |
-| SEC AAER validation | `14_aaer_overlap.py`, `15_final_referee.py` | `logs/aaer.log`, `logs/final_ref.log` |
-| Industry controls | `15_final_referee.py` | `logs/final_ref.log` |
-| Network figure and topology | `17_network_visual.py` | `logs/netviz.log` |
-| BoardEx trial aggregate diagnostic | `18_boardex_trial_diagnostic.py` | `data/boardex_trial_diag.json` |
-| Missing-data sensitivity (Supplementary Table S2) | `19_missingness_sensitivity.py` | `results/missingness_sensitivity.json`, `logs/missingness.log` |
-| Canonical results and internal manuscript audit | `20_build_numbers_json.py` | `results/paper_numbers.json`, `results/numeric_audit_report.txt` |
-| Generated tables and figures | `21_make_tables.py`, `16_paper_figures.py` | generated artifacts |
+| Original data collection | `01_collect.py`, `05_collect_bao_items.py` | licensed local inputs |
+| Date-aligned panel and labels | `r5_common.py`, `24_r5_censoring_spell_diagnostics.py`, `25_r5_prospective_design.py` | `r5_diagnostics.json`, `r5_prospective.json` |
+| Leakage experiments | `26_r5_leakage_mechanisms.py` | `r5_leakage_mechanisms.json` |
+| Compustat-vintage probes | `28_r5_wrds_vintage_probe.py` through `31_r5_vintage_comparison.py` | vintage metadata and aggregate comparison |
+| SEC as-filed extraction and mapping | `32_r5_sec_fsds_extract_ec2.py` through `34_r5_first_reported_prediction.py` | `r5_first_reported.json`, `r5_first_reported_prediction.json` |
+| Exact prediction-date graph | `42_r5_exact_date_network.py` | `r5_exact_network_build.json` |
+| Primary estimator | `43_r5_exact_date_evaluation.py` | `r5_exact_date_evaluation.json` |
+| Diagnostic curve | `44_r5_exact_spec_curve.py` | `r5_spec_curve_exact.json` |
+| Independent headline calculation | `45_r5_final_independent_recomputation.py` | `r5_final_crosscheck.json` |
+| Within-snapshot assignment placebo | `46_r5_exact_permutation.py` | `r5_exact_permutation.json` |
+| Figures and manuscript values | `47_r5_final_figures.py`, `38_r5_make_numbers_tables.py`, `41_r5_make_definitions.py` | `r5_figure_data.json`, generated macros and tables |
+| Rare-event metrics | `50_r5_primary_screening_metrics.py` | `r5_primary_screening_metrics.json` |
+| Strict original-filing check | `51_r5_actual_filing_financial.py` | `r5_actual_filing_financial.json` |
+| Fully mature training rows | `52_r5_mature_training_sensitivity.py` | `r5_mature_training_sensitivity.json` |
+| Prespecified firm embargo | `62_r5_firm_embargo_sensitivity.py` | `r5_firm_embargo_sensitivity.json` |
+| Independent point-in-time name-filter check | `65_r5_name_filter_independent_check.py` | `r5_name_filter_independent_check.json` |
+| Lineage and claim gates | `39_r5_pipeline_manifest.py`, `49_r5_claim_assertions.py` | manifest and audit artifacts |
+
+`reviews/EMPIRICAL_PIPELINE_MANIFEST.json` records input, panel, code and result hashes. `results/PROVENANCE_MANIFEST.json` records the frozen lineage. The independent route in `45_r5_final_independent_recomputation.py` matches the headline estimate within the declared numerical tolerance.
 
 ## Data access and redistribution
 
-Audit Analytics restatements and director/officer records and Compustat
-fundamentals are licensed through WRDS and cannot be redistributed. Derived
-row-level panels retaining licensed identifiers are also excluded. Researchers
-with the required WRDS subscriptions can reconstruct them with the collection
-and processing scripts.
+Audit Analytics restatements and director/officer records and Compustat fundamentals are licensed through WRDS and are not redistributed. Derived row-level panels retaining licensed identifiers are also excluded. Researchers with the required subscriptions can reconstruct those inputs with the collection scripts. WRDS connections on the author's system use a single-attempt Duo-guarded connector; unattended or retrying authentication is not supported.
 
-Redistributable artifacts included here:
+Public or redistributable inputs and outputs include:
 
-- `data/aaer_public.parquet` — public SEC AAER index (3,317 releases,
-  1997–2026), used for label validation.
-- `data/boardex_trial_diag.json` — aggregate counts only; no licensed BoardEx
-  rows.
-- `logs/` — aggregate execution logs used as audit evidence.
-- `results/paper_numbers.json` and `results/missingness_sensitivity.json` —
-  aggregate result artifacts.
-- `results/numeric_audit_report.txt`, `results/final_submission_audit.json`, and
-  `results/reference_audit_final.md` — pre-submission numeric, data, randomness,
-  and bibliography audit evidence.
+- the SEC Accounting and Auditing Enforcement Release index used in the alternative-label check;
+- aggregate BoardEx trial diagnostics without licensed rows;
+- aggregate R5 result JSONs, sample-flow records, validation manifests and figure data;
+- code for extracting the SEC Financial Statement Data Sets; the large quarterly source files are obtained from the SEC rather than copied into this repository.
 
-## WRDS authentication
+No credential, licensed row-level record, director name, firm-level derived panel or private manuscript correspondence is included.
 
-Set environment variables:
+## Environment
 
-```bash
-export WRDS_USERNAME='your_username'
-export WRDS_PASSWORD='your_password'
-```
-
-Alternatively, set `WRDS_CONFIG` to an INI file with a `[wrds]` section or a
-simple `USERNAME=...` / `PASSWORD=...` file. Credentials are never printed or
-stored by the scripts.
-
-## Reproduction
+Create a Python environment and install the pinned requirements. The frozen package versions are also recorded in `results/r5_config.json`.
 
 ```bash
 python -m venv venv
 source venv/bin/activate
-pip install -r requirements.txt
-mkdir -p data logs results paper/tables paper/figures
-
-python code/01_collect.py | tee logs/collect_stdout.log
-python code/05_collect_bao_items.py
-python code/02_build_panel.py | tee logs/panel_build.log
-python code/08_extend_network.py
-python code/09_final_eval.py | tee logs/final.log
-python code/07_bootstrap_test.py | tee logs/boot.log
-python code/10_leakage_demo.py | tee logs/leak.log
-python code/11_homonym_sensitivity.py | tee logs/homonym.log
-python code/12_referee_experiments.py | tee logs/referee.log
-python code/13_construction_grid.py | tee logs/grid.log
-python code/14_aaer_overlap.py | tee logs/aaer.log
-python code/15_final_referee.py | tee logs/final_ref.log
-python code/17_network_visual.py | tee logs/netviz.log
-python code/18_boardex_trial_diagnostic.py
-python code/19_missingness_sensitivity.py | tee logs/missingness.log
-python code/20_build_numbers_json.py
-python code/21_make_tables.py
-python code/16_paper_figures.py
+python -m pip install -r requirements.txt
 ```
 
-`code/18` requires access to the WRDS `boardex_trial` library. If that library
-is unavailable, the released aggregate diagnostic JSON can be used to recreate
-the submitted canonical results without redistributing trial rows.
+Acquisition scripts require the user's own licensed access and a guarded connector. The analysis scripts expect the input names documented in `reviews/EMPIRICAL_PIPELINE_MANIFEST.json`. Run the R5 steps in the order shown in the reproduction map. Do not initiate a new WRDS connection merely to audit the released aggregate results; the lineage audit is offline.
 
 ## Citation
 
-Woo, Jihwan. (2026). *fraud-detection-leakage-audit: Leakage-controlled
-evaluation pipeline for network-based fraud detection* (v1.1.3). Zenodo.
-https://doi.org/10.5281/zenodo.23333568 (version of record for the Scientific Reports manuscript; empirical scripts identical to v1.1.0).
-Concept DOI (all versions): https://doi.org/10.5281/zenodo.22271883. Initial snapshot v1.0.0: https://doi.org/10.5281/zenodo.22271884.
+Woo, Jihwan. (2026). *fraud-detection-leakage-audit: date-aligned corporate fraud prediction and evaluation audit* (`v2.0.0`). Zenodo. `10.5281/zenodo.25626462`.
+
+Concept DOI for all versions: https://doi.org/10.5281/zenodo.22271883.
 
 ## License
 

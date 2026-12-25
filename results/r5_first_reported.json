@@ -1,0 +1,597 @@
+{
+ "sub_10k_original": 94652,
+ "panel_rows": 95311,
+ "panel_rows_fyear_ge_2009": 75933,
+ "panel_rows_matched_to_sec": 59503,
+ "ambiguous_tag_values_dropped": 1,
+ "matched_by_group": {
+  "no_restatement": 51684,
+  "other_restated_period": 7674,
+  "fraud_positive": 145
+ },
+ "items": {
+  "act": {
+   "both_available": 47539,
+   "no_restatement": {
+    "n": 40978,
+    "agree_share": 0.996144272536483
+   },
+   "other_restated_period": {
+    "n": 6425,
+    "agree_share": 0.983035019455253
+   },
+   "fraud_positive": {
+    "n": 136,
+    "agree_share": 0.9411764705882353
+   },
+   "accepted": true,
+   "tag_counts": {
+    "AssetsCurrent": 47539
+   }
+  },
+  "ap": {
+   "both_available": 45814,
+   "no_restatement": {
+    "n": 39511,
+    "agree_share": 0.8773253018146845
+   },
+   "other_restated_period": {
+    "n": 6169,
+    "agree_share": 0.8664289187874858
+   },
+   "fraud_positive": {
+    "n": 134,
+    "agree_share": 0.8731343283582089
+   },
+   "accepted": true,
+   "tag_counts": {
+    "AccountsPayableCurrent": 36761,
+    "AccountsPayableAndAccruedLiabilitiesCurrent": 6934,
+    "AccountsPayableTradeCurrent": 2119
+   }
+  },
+  "at": {
+   "both_available": 59075,
+   "no_restatement": {
+    "n": 51316,
+    "agree_share": 0.9942123314365889
+   },
+   "other_restated_period": {
+    "n": 7615,
+    "agree_share": 0.9785948785292187
+   },
+   "fraud_positive": {
+    "n": 144,
+    "agree_share": 0.9722222222222222
+   },
+   "accepted": true,
+   "tag_counts": {
+    "Assets": 59075
+   }
+  },
+  "ceq": {
+   "both_available": 55158,
+   "no_restatement": {
+    "n": 47904,
+    "agree_share": 0.9373956245824984
+   },
+   "other_restated_period": {
+    "n": 7116,
+    "agree_share": 0.903035413153457
+   },
+   "fraud_positive": {
+    "n": 138,
+    "agree_share": 0.8623188405797102
+   },
+   "accepted": true,
+   "tag_counts": {
+    "StockholdersEquity": 55158
+   }
+  },
+  "che": {
+   "both_available": 57905,
+   "no_restatement": {
+    "n": 50270,
+    "agree_share": 0.6089914461905709
+   },
+   "other_restated_period": {
+    "n": 7491,
+    "agree_share": 0.5941796822854092
+   },
+   "fraud_positive": {
+    "n": 144,
+    "agree_share": 0.6736111111111112
+   },
+   "accepted": false,
+   "tag_counts": {
+    "CashAndCashEquivalentsAtCarryingValue": 52662,
+    "Cash": 2643,
+    "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents": 2065,
+    "CashCashEquivalentsAndShortTermInvestments": 535
+   }
+  },
+  "cogs": {
+   "both_available": 31458,
+   "no_restatement": {
+    "n": 26943,
+    "agree_share": 0.28345024681735514
+   },
+   "other_restated_period": {
+    "n": 4410,
+    "agree_share": 0.26598639455782314
+   },
+   "fraud_positive": {
+    "n": 105,
+    "agree_share": 0.3142857142857143
+   },
+   "accepted": false,
+   "tag_counts": {
+    "CostOfGoodsAndServicesSold": 13947,
+    "CostOfRevenue": 10311,
+    "CostOfGoodsSold": 6164,
+    "CostOfServices": 1036
+   }
+  },
+  "csho": {
+   "both_available": 43356,
+   "no_restatement": {
+    "n": 37849,
+    "agree_share": 0.9467885545192739
+   },
+   "other_restated_period": {
+    "n": 5410,
+    "agree_share": 0.9393715341959334
+   },
+   "fraud_positive": {
+    "n": 97,
+    "agree_share": 0.9690721649484536
+   },
+   "accepted": true,
+   "tag_counts": {
+    "CommonStockSharesOutstanding": 43356
+   }
+  },
+  "dlc": {
+   "both_available": 23400,
+   "no_restatement": {
+    "n": 19901,
+    "agree_share": 0.4574644490226622
+   },
+   "other_restated_period": {
+    "n": 3406,
+    "agree_share": 0.5610687022900763
+   },
+   "fraud_positive": {
+    "n": 93,
+    "agree_share": 0.5698924731182796
+   },
+   "accepted": false,
+   "tag_counts": {
+    "LongTermDebtCurrent": 12431,
+    "LongTermDebtAndCapitalLeaseObligationsCurrent": 4241,
+    "DebtCurrent": 3384,
+    "ShortTermBorrowings": 3344
+   }
+  },
+  "dltis": {
+   "both_available": 16613,
+   "no_restatement": {
+    "n": 14122,
+    "agree_share": 0.8031440305905679
+   },
+   "other_restated_period": {
+    "n": 2423,
+    "agree_share": 0.7556747833264548
+   },
+   "fraud_positive": {
+    "n": 68,
+    "agree_share": 0.6911764705882353
+   },
+   "accepted": true,
+   "tag_counts": {
+    "ProceedsFromIssuanceOfLongTermDebt": 13615,
+    "ProceedsFromIssuanceOfDebt": 2998
+   }
+  },
+  "dltt": {
+   "both_available": 23877,
+   "no_restatement": {
+    "n": 20283,
+    "agree_share": 0.5477493467435783
+   },
+   "other_restated_period": {
+    "n": 3495,
+    "agree_share": 0.670958512160229
+   },
+   "fraud_positive": {
+    "n": 99,
+    "agree_share": 0.7777777777777778
+   },
+   "accepted": false,
+   "tag_counts": {
+    "LongTermDebtNoncurrent": 18246,
+    "LongTermDebtAndCapitalLeaseObligations": 5631
+   }
+  },
+  "dp": {
+   "both_available": 40414,
+   "no_restatement": {
+    "n": 34960,
+    "agree_share": 0.7768592677345538
+   },
+   "other_restated_period": {
+    "n": 5338,
+    "agree_share": 0.7547770700636943
+   },
+   "fraud_positive": {
+    "n": 116,
+    "agree_share": 0.8017241379310345
+   },
+   "accepted": false,
+   "tag_counts": {
+    "DepreciationDepletionAndAmortization": 26189,
+    "DepreciationAndAmortization": 11314,
+    "DepreciationAmortizationAndAccretionNet": 2911
+   }
+  },
+  "ib": {
+   "both_available": 54363,
+   "no_restatement": {
+    "n": 47244,
+    "agree_share": 0.9543222419778173
+   },
+   "other_restated_period": {
+    "n": 6991,
+    "agree_share": 0.9001573451580603
+   },
+   "fraud_positive": {
+    "n": 128,
+    "agree_share": 0.875
+   },
+   "accepted": true,
+   "tag_counts": {
+    "NetIncomeLoss": 47522,
+    "IncomeLossFromContinuingOperations": 6841
+   }
+  },
+  "invt": {
+   "both_available": 28246,
+   "no_restatement": {
+    "n": 24087,
+    "agree_share": 0.9603520571262507
+   },
+   "other_restated_period": {
+    "n": 4068,
+    "agree_share": 0.9419862340216323
+   },
+   "fraud_positive": {
+    "n": 91,
+    "agree_share": 0.9010989010989011
+   },
+   "accepted": true,
+   "tag_counts": {
+    "InventoryNet": 28246
+   }
+  },
+  "ivao": {
+   "both_available": 3639,
+   "no_restatement": {
+    "n": 3084,
+    "agree_share": 0.5330739299610895
+   },
+   "other_restated_period": {
+    "n": 538,
+    "agree_share": 0.4368029739776952
+   },
+   "fraud_positive": {
+    "n": 17,
+    "agree_share": 0.5294117647058824
+   },
+   "accepted": false,
+   "tag_counts": {
+    "LongTermInvestments": 3047,
+    "OtherLongTermInvestments": 592
+   }
+  },
+  "ivst": {
+   "both_available": 10429,
+   "no_restatement": {
+    "n": 9077,
+    "agree_share": 0.7870441775917153
+   },
+   "other_restated_period": {
+    "n": 1329,
+    "agree_share": 0.7373965387509406
+   },
+   "fraud_positive": {
+    "n": 23,
+    "agree_share": 0.5652173913043478
+   },
+   "accepted": false,
+   "tag_counts": {
+    "ShortTermInvestments": 5910,
+    "MarketableSecuritiesCurrent": 3028,
+    "AvailableForSaleSecuritiesCurrent": 1491
+   }
+  },
+  "lct": {
+   "both_available": 47311,
+   "no_restatement": {
+    "n": 40786,
+    "agree_share": 0.9959790124062178
+   },
+   "other_restated_period": {
+    "n": 6389,
+    "agree_share": 0.9774612615432775
+   },
+   "fraud_positive": {
+    "n": 136,
+    "agree_share": 0.9338235294117647
+   },
+   "accepted": true,
+   "tag_counts": {
+    "LiabilitiesCurrent": 47311
+   }
+  },
+  "lt": {
+   "both_available": 47041,
+   "no_restatement": {
+    "n": 40787,
+    "agree_share": 0.991614975359796
+   },
+   "other_restated_period": {
+    "n": 6159,
+    "agree_share": 0.9597337230069817
+   },
+   "fraud_positive": {
+    "n": 95,
+    "agree_share": 0.9263157894736842
+   },
+   "accepted": true,
+   "tag_counts": {
+    "Liabilities": 47041
+   }
+  },
+  "ni": {
+   "both_available": 57567,
+   "no_restatement": {
+    "n": 50057,
+    "agree_share": 0.9676968256187946
+   },
+   "other_restated_period": {
+    "n": 7369,
+    "agree_share": 0.9234631564662776
+   },
+   "fraud_positive": {
+    "n": 141,
+    "agree_share": 0.8652482269503546
+   },
+   "accepted": true,
+   "tag_counts": {
+    "NetIncomeLoss": 53862,
+    "ProfitLoss": 3705
+   }
+  },
+  "ppegt": {
+   "both_available": 5480,
+   "no_restatement": {
+    "n": 4735,
+    "agree_share": 0.7425554382259768
+   },
+   "other_restated_period": {
+    "n": 734,
+    "agree_share": 0.832425068119891
+   },
+   "fraud_positive": {
+    "n": 11,
+    "agree_share": 1.0
+   },
+   "accepted": false,
+   "tag_counts": {
+    "PropertyPlantAndEquipmentGross": 5480
+   }
+  },
+  "pstk": {
+   "both_available": 19744,
+   "no_restatement": {
+    "n": 17316,
+    "agree_share": 0.9684684684684685
+   },
+   "other_restated_period": {
+    "n": 2370,
+    "agree_share": 0.9578059071729957
+   },
+   "fraud_positive": {
+    "n": 58,
+    "agree_share": 0.9655172413793104
+   },
+   "accepted": true,
+   "tag_counts": {
+    "PreferredStockValue": 19744
+   }
+  },
+  "re": {
+   "both_available": 55936,
+   "no_restatement": {
+    "n": 48596,
+    "agree_share": 0.5307432710511153
+   },
+   "other_restated_period": {
+    "n": 7202,
+    "agree_share": 0.46778672590946957
+   },
+   "fraud_positive": {
+    "n": 138,
+    "agree_share": 0.38405797101449274
+   },
+   "accepted": false,
+   "tag_counts": {
+    "RetainedEarningsAccumulatedDeficit": 55936
+   }
+  },
+  "rect": {
+   "both_available": 37683,
+   "no_restatement": {
+    "n": 32280,
+    "agree_share": 0.6324659231722429
+   },
+   "other_restated_period": {
+    "n": 5290,
+    "agree_share": 0.5964083175803403
+   },
+   "fraud_positive": {
+    "n": 113,
+    "agree_share": 0.6814159292035398
+   },
+   "accepted": false,
+   "tag_counts": {
+    "AccountsReceivableNetCurrent": 32927,
+    "ReceivablesNetCurrent": 4756
+   }
+  },
+  "sale": {
+   "both_available": 44565,
+   "no_restatement": {
+    "n": 38365,
+    "agree_share": 0.9422390199400495
+   },
+   "other_restated_period": {
+    "n": 6075,
+    "agree_share": 0.9381069958847736
+   },
+   "fraud_positive": {
+    "n": 125,
+    "agree_share": 0.944
+   },
+   "accepted": true,
+   "tag_counts": {
+    "Revenues": 21133,
+    "RevenueFromContractWithCustomerExcludingAssessedTax": 11985,
+    "SalesRevenueNet": 9233,
+    "SalesRevenueGoodsNet": 2214
+   }
+  },
+  "sstk": {
+   "both_available": 18469,
+   "no_restatement": {
+    "n": 16060,
+    "agree_share": 0.7149439601494396
+   },
+   "other_restated_period": {
+    "n": 2361,
+    "agree_share": 0.7204574332909784
+   },
+   "fraud_positive": {
+    "n": 48,
+    "agree_share": 0.8333333333333334
+   },
+   "accepted": false,
+   "tag_counts": {
+    "ProceedsFromIssuanceOfCommonStock": 18469
+   }
+  },
+  "txp": {
+   "both_available": 11489,
+   "no_restatement": {
+    "n": 9820,
+    "agree_share": 0.9661914460285133
+   },
+   "other_restated_period": {
+    "n": 1615,
+    "agree_share": 0.9535603715170279
+   },
+   "fraud_positive": {
+    "n": 54,
+    "agree_share": 0.9444444444444444
+   },
+   "accepted": true,
+   "tag_counts": {
+    "AccruedIncomeTaxesCurrent": 7929,
+    "TaxesPayableCurrent": 3560
+   }
+  },
+  "txt": {
+   "both_available": 48789,
+   "no_restatement": {
+    "n": 42161,
+    "agree_share": 0.9914375844975214
+   },
+   "other_restated_period": {
+    "n": 6497,
+    "agree_share": 0.9712174849930737
+   },
+   "fraud_positive": {
+    "n": 131,
+    "agree_share": 0.9007633587786259
+   },
+   "accepted": true,
+   "tag_counts": {
+    "IncomeTaxExpenseBenefit": 48789
+   }
+  },
+  "xint": {
+   "both_available": 31761,
+   "no_restatement": {
+    "n": 27013,
+    "agree_share": 0.7629289601303076
+   },
+   "other_restated_period": {
+    "n": 4641,
+    "agree_share": 0.7446670976082741
+   },
+   "fraud_positive": {
+    "n": 107,
+    "agree_share": 0.7476635514018691
+   },
+   "accepted": false,
+   "tag_counts": {
+    "InterestExpense": 29922,
+    "InterestExpenseDebt": 1839
+   }
+  }
+ },
+ "accepted_items": [
+  "act",
+  "ap",
+  "at",
+  "ceq",
+  "csho",
+  "dltis",
+  "ib",
+  "invt",
+  "lct",
+  "lt",
+  "ni",
+  "pstk",
+  "sale",
+  "txp",
+  "txt"
+ ],
+ "firm_year_share_any_accepted_item_differs": {
+  "no_restatement": {
+   "n": 51532,
+   "share": 0.3063727392688039
+  },
+  "other_restated_period": {
+   "n": 7642,
+   "share": 0.3887725726249673
+  },
+  "fraud_positive": {
+   "n": 144,
+   "share": 0.4444444444444444
+  }
+ },
+ "comparison_flow": {
+  "matched_original_filing_rows": 59503,
+  "matched_original_filing_positives": 145,
+  "at_least_one_accepted_item_comparable_rows": 59318,
+  "at_least_one_accepted_item_comparable_positives": 144,
+  "matched_but_no_accepted_item_comparable_rows": 185,
+  "matched_but_no_accepted_item_comparable_positives": 1
+ },
+ "amended_10k_exists_share_by_group": {
+  "no_restatement": 0.017761783143719526,
+  "other_restated_period": 0.09369298931456867,
+  "fraud_positive": 0.15862068965517243
+ }
+}

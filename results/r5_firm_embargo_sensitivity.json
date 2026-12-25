@@ -1,0 +1,134 @@
+{
+ "rule": "for test year t, remove test rows whose CIK has any positive training row under cutoff C_t and L=3; training set unchanged",
+ "flow": {
+  "2012": {
+   "cutoff": "2012-09-28",
+   "training_positive_rows": 67,
+   "training_positive_firms": 40,
+   "test_rows_before": 4536,
+   "test_pos_before": 13,
+   "test_rows_removed": 19,
+   "test_pos_removed": 0,
+   "test_rows_after": 4517,
+   "test_pos_after": 13
+  },
+  "2013": {
+   "cutoff": "2013-09-28",
+   "training_positive_rows": 74,
+   "training_positive_firms": 44,
+   "test_rows_before": 4603,
+   "test_pos_before": 19,
+   "test_rows_removed": 21,
+   "test_pos_removed": 0,
+   "test_rows_after": 4582,
+   "test_pos_after": 19
+  },
+  "2014": {
+   "cutoff": "2014-09-28",
+   "training_positive_rows": 84,
+   "training_positive_firms": 49,
+   "test_rows_before": 4570,
+   "test_pos_before": 14,
+   "test_rows_removed": 17,
+   "test_pos_removed": 0,
+   "test_rows_after": 4553,
+   "test_pos_after": 14
+  },
+  "2015": {
+   "cutoff": "2015-09-28",
+   "training_positive_rows": 104,
+   "training_positive_firms": 58,
+   "test_rows_before": 4466,
+   "test_pos_before": 15,
+   "test_rows_removed": 21,
+   "test_pos_removed": 0,
+   "test_rows_after": 4445,
+   "test_pos_after": 15
+  },
+  "2016": {
+   "cutoff": "2016-09-28",
+   "training_positive_rows": 116,
+   "training_positive_firms": 66,
+   "test_rows_before": 4325,
+   "test_pos_before": 14,
+   "test_rows_removed": 24,
+   "test_pos_removed": 0,
+   "test_rows_after": 4301,
+   "test_pos_after": 14
+  },
+  "2017": {
+   "cutoff": "2017-09-28",
+   "training_positive_rows": 134,
+   "training_positive_firms": 73,
+   "test_rows_before": 4319,
+   "test_pos_before": 12,
+   "test_rows_removed": 23,
+   "test_pos_removed": 0,
+   "test_rows_after": 4296,
+   "test_pos_after": 12
+  },
+  "2018": {
+   "cutoff": "2018-09-28",
+   "training_positive_rows": 149,
+   "training_positive_firms": 80,
+   "test_rows_before": 4629,
+   "test_pos_before": 9,
+   "test_rows_removed": 24,
+   "test_pos_removed": 0,
+   "test_rows_after": 4605,
+   "test_pos_after": 9
+  },
+  "2019": {
+   "cutoff": "2019-09-28",
+   "training_positive_rows": 162,
+   "training_positive_firms": 85,
+   "test_rows_before": 4764,
+   "test_pos_before": 5,
+   "test_rows_removed": 30,
+   "test_pos_removed": 0,
+   "test_rows_after": 4734,
+   "test_pos_after": 5
+  },
+  "2020": {
+   "cutoff": "2020-09-28",
+   "training_positive_rows": 172,
+   "training_positive_firms": 90,
+   "test_rows_before": 4969,
+   "test_pos_before": 3,
+   "test_rows_removed": 30,
+   "test_pos_removed": 0,
+   "test_rows_after": 4939,
+   "test_pos_after": 3
+  }
+ },
+ "test_n": 40972,
+ "test_pos": 104,
+ "rows_removed": 209,
+ "positives_removed": 0,
+ "auc": {
+  "FIN": 0.6683852233457059,
+  "FIN+NET4": 0.6702387517787097
+ },
+ "net4_vs_fin": {
+  "delta": 0.0018535284330037927,
+  "boot_mean": 0.0018334834970471635,
+  "se": 0.005145876025834161,
+  "lo": -0.008179890251683248,
+  "hi": 0.012037419381374051,
+  "p_gt_zero": 0.6265,
+  "n_valid": 2000
+ },
+ "refits": 0,
+ "per_seed_delta": [
+  -0.018000612666671745,
+  -0.008336642925441118,
+  0.02102936000331279,
+  -0.005315189239653351,
+  0.016358953027006184,
+  0.01967568193282687,
+  -0.009203881539816772,
+  -0.017930264227795423,
+  0.010610732677814538,
+  -2.35279059790372e-06
+ ]
+}

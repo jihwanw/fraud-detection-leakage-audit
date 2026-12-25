@@ -1,0 +1,6600 @@
+{
+ "wrds_csa_unrestated": [
+  {
+   "col": "gvkey",
+   "description": "Global Company Key"
+  },
+  {
+   "col": "indfmt",
+   "description": "Industry Format"
+  },
+  {
+   "col": "datafmt",
+   "description": "Data Format"
+  },
+  {
+   "col": "consol",
+   "description": "Level of Consolidation - Company Annual Fundamental"
+  },
+  {
+   "col": "popsrc",
+   "description": "Population Source - Company Annual Fundamental"
+  },
+  {
+   "col": "coafnd_id",
+   "description": "Unique Key Annual Fundamentals"
+  },
+  {
+   "col": "curcd",
+   "description": "ISO Currency Code"
+  },
+  {
+   "col": "cyear",
+   "description": "Calendar Year"
+  },
+  {
+   "col": "fyear",
+   "description": "Fiscal Year"
+  },
+  {
+   "col": "datadate",
+   "description": "Data Date"
+  },
+  {
+   "col": "fdate",
+   "description": "Final Update Date"
+  },
+  {
+   "col": "pdate",
+   "description": "Preliminary Update Date"
+  },
+  {
+   "col": "rd",
+   "description": "Earnings Report Date"
+  },
+  {
+   "col": "acchg",
+   "description": "Accounting Changes - Cumulative Effect"
+  },
+  {
+   "col": "acdo",
+   "description": "Current Assets of Discontinued Operations"
+  },
+  {
+   "col": "aco",
+   "description": "Current Assets - Other - Total"
+  },
+  {
+   "col": "acodo",
+   "description": "Other Current Assets Excl Discontinued Operations"
+  },
+  {
+   "col": "acominc",
+   "description": "Accumulated Other Comprehensive Income (Loss)"
+  },
+  {
+   "col": "acox",
+   "description": "Current Assets - Other - Sundry"
+  },
+  {
+   "col": "acqao",
+   "description": "Acquired Assets \\x1A Other Long-Term Assets"
+  },
+  {
+   "col": "acqcshi",
+   "description": "Shares Issued for Acquisition"
+  },
+  {
+   "col": "acqgdwl",
+   "description": "Acquired Assets - Goodwill"
+  },
+  {
+   "col": "acqic",
+   "description": "Acquisitions - Current Income Contribution"
+  },
+  {
+   "col": "acqintan",
+   "description": "Acquired Assets - Intangibles"
+  },
+  {
+   "col": "acqinvt",
+   "description": "Acquired Assets - Inventory"
+  },
+  {
+   "col": "acqlntal",
+   "description": "Acquired Loans"
+  },
+  {
+   "col": "acqniintc",
+   "description": "Net Interest Income Contribution"
+  },
+  {
+   "col": "acqppe",
+   "description": "Acquired Assets \\x1A Property, Plant & Equipment"
+  },
+  {
+   "col": "acqsc",
+   "description": "Acquisitions - Current Sales Contribution"
+  },
+  {
+   "col": "act",
+   "description": "Current Assets - Total"
+  },
+  {
+   "col": "afudcc",
+   "description": "Allowance for Funds Used During Construction (Cash Flow)"
+  },
+  {
+   "col": "afudci",
+   "description": "Allowance for Funds Used During Construction (Investing) (Cash Flow)"
+  },
+  {
+   "col": "aldo",
+   "description": "Long-term Assets of Discontinued Operations"
+  },
+  {
+   "col": "am",
+   "description": "Amortization of Intangibles"
+  },
+  {
+   "col": "amc",
+   "description": "Amortization (Cash Flow) - Utility"
+  },
+  {
+   "col": "ano",
+   "description": "Assets Netting & Other Adjustments"
+  },
+  {
+   "col": "ao",
+   "description": "Assets - Other"
+  },
+  {
+   "col": "aocidergl",
+   "description": "Accum Other Comp Inc - Derivatives Unrealized Gain/Loss"
+  },
+  {
+   "col": "aociother",
+   "description": "Accum Other Comp Inc - Other Adjustments"
+  },
+  {
+   "col": "aocipen",
+   "description": "Accum Other Comp Inc - Min Pension Liab Adj"
+  },
+  {
+   "col": "aocisecgl",
+   "description": "Accum Other Comp Inc - Unreal G/L Ret Int in Sec Assets"
+  },
+  {
+   "col": "aodo",
+   "description": "Other Assets excluding Discontinued Operations"
+  },
+  {
+   "col": "aol2",
+   "description": "Assets Level2 (Observable)"
+  },
+  {
+   "col": "aoloch",
+   "description": "Assets and Liabilities - Other - Net Change"
+  },
+  {
+   "col": "aox",
+   "description": "Assets - Other - Sundry"
+  },
+  {
+   "col": "ap",
+   "description": "Accounts Payable - Trade"
+  },
+  {
+   "col": "apalch",
+   "description": "Accounts Payable and Accrued Liabilities - Increase/(Decrease)"
+  },
+  {
+   "col": "aqa",
+   "description": "Acquisition/Merger After-tax"
+  },
+  {
+   "col": "aqc",
+   "description": "Acquisitions"
+  },
+  {
+   "col": "aqd",
+   "description": "Acquisition/Merger Diluted EPS Effect"
+  },
+  {
+   "col": "aqeps",
+   "description": "Acquisition/Merger Basic EPS Effect"
+  },
+  {
+   "col": "aqi",
+   "description": "Acquisitions - Income Contribution"
+  },
+  {
+   "col": "aqp",
+   "description": "Acquisition/Merger Pretax"
+  },
+  {
+   "col": "aqpl1",
+   "description": "Assets Level1 (Quoted Prices)"
+  },
+  {
+   "col": "aqs",
+   "description": "Acquisitions - Sales Contribution"
+  },
+  {
+   "col": "arce",
+   "description": "As Reported Core - After-tax"
+  },
+  {
+   "col": "arced",
+   "description": "As Reported Core - Diluted EPS Effect"
+  },
+  {
+   "col": "arceeps",
+   "description": "As Reported Core - Basic EPS Effect"
+  },
+  {
+   "col": "at",
+   "description": "Assets - Total"
+  },
+  {
+   "col": "aul3",
+   "description": "Assets Level3 (Unobservable)"
+  },
+  {
+   "col": "bast",
+   "description": "Average Short-Term Borrowings"
+  },
+  {
+   "col": "bastr",
+   "description": "Average Short-Term Borrowings Rate"
+  },
+  {
+   "col": "billexce",
+   "description": "Billings in Excess of Cost & Earnings"
+  },
+  {
+   "col": "bkvlps",
+   "description": "Book Value Per Share"
+  },
+  {
+   "col": "capr1",
+   "description": "Risk-Adjusted Capital Ratio - Tier 1"
+  },
+  {
+   "col": "capr3",
+   "description": "Risk-Adjusted Capital Ratio - Combined"
+  },
+  {
+   "col": "caps",
+   "description": "Capital Surplus/Share Premium Reserve"
+  },
+  {
+   "col": "capx",
+   "description": "Capital Expenditures"
+  },
+  {
+   "col": "capxv",
+   "description": "Capital Expend Property, Plant and Equipment Schd V"
+  },
+  {
+   "col": "cb",
+   "description": "Compensating Balance"
+  },
+  {
+   "col": "cbi",
+   "description": "Claims Incurred - Insurance"
+  },
+  {
+   "col": "cdvc",
+   "description": "Cash Dividends on Common Stock (Cash Flow)"
+  },
+  {
+   "col": "ceq",
+   "description": "Common/Ordinary Equity - Total"
+  },
+  {
+   "col": "ceql",
+   "description": "Common Equity - Liquidation Value"
+  },
+  {
+   "col": "ceqt",
+   "description": "Common Equity - Tangible"
+  },
+  {
+   "col": "ch",
+   "description": "Cash"
+  },
+  {
+   "col": "che",
+   "description": "Cash and Short-Term Investments"
+  },
+  {
+   "col": "chech",
+   "description": "Cash and Cash Equivalents - Increase/(Decrease)"
+  },
+  {
+   "col": "ci",
+   "description": "Comprehensive Income - Total"
+  },
+  {
+   "col": "cibegni",
+   "description": "Comp Inc - Beginning Net Income"
+  },
+  {
+   "col": "cicurr",
+   "description": "Comp Inc - Currency Trans Adj"
+  },
+  {
+   "col": "cidergl",
+   "description": "Comp Inc - Derivative Gains/Losses"
+  },
+  {
+   "col": "cimii",
+   "description": "Comprehensive Income - Noncontrolling Interest"
+  },
+  {
+   "col": "ciother",
+   "description": "Comp Inc - Other Adj"
+  },
+  {
+   "col": "cipen",
+   "description": "Comp Inc - Minimum Pension Adj"
+  },
+  {
+   "col": "cisecgl",
+   "description": "Comp Inc - Securities Gains/Losses"
+  },
+  {
+   "col": "citotal",
+   "description": "Comprehensive Income - Parent"
+  },
+  {
+   "col": "cld2",
+   "description": "Capitalized Leases - Due in 2nd Year"
+  },
+  {
+   "col": "cld3",
+   "description": "Capitalized Leases - Due in 3rd Year"
+  },
+  {
+   "col": "cld4",
+   "description": "Capitalized Leases - Due in 4th Year"
+  },
+  {
+   "col": "cld5",
+   "description": "Capitalized Leases - Due in 5th Year"
+  },
+  {
+   "col": "clg",
+   "description": "Contingent Liabilities - Guarantees"
+  },
+  {
+   "col": "cmp",
+   "description": "Commercial Paper"
+  },
+  {
+   "col": "cogs",
+   "description": "Cost of Goods Sold"
+  },
+  {
+   "col": "cshfd",
+   "description": "Common Shares Used to Calc Earnings Per Share - Fully Diluted"
+  },
+  {
+   "col": "cshi",
+   "description": "Common Shares Issued"
+  },
+  {
+   "col": "csho",
+   "description": "Common Shares Outstanding"
+  },
+  {
+   "col": "cshpri",
+   "description": "Common Shares Used to Calculate Earnings Per Share - Basic"
+  },
+  {
+   "col": "cshr",
+   "description": "Common/Ordinary Shareholders"
+  },
+  {
+   "col": "cshrc",
+   "description": "Common Shares Reserved for Conversion - Convertible Debt"
+  },
+  {
+   "col": "cshrp",
+   "description": "Common Shares Reserved for Conversion - Preferred Stock"
+  },
+  {
+   "col": "cshrso",
+   "description": "Common Shares Reserved for Conversion - Stock Options"
+  },
+  {
+   "col": "cshrt",
+   "description": "Common Shares Reserved for Conversion - Total"
+  },
+  {
+   "col": "cshrw",
+   "description": "Common Shares Reserved for Conversion - Warrants and Other"
+  },
+  {
+   "col": "cstk",
+   "description": "Common/Ordinary Stock (Capital)"
+  },
+  {
+   "col": "cstkcv",
+   "description": "Common Stock-Carrying Value"
+  },
+  {
+   "col": "cstke",
+   "description": "Common Stock Equivalents - Dollar Savings"
+  },
+  {
+   "col": "dbi",
+   "description": "Death Benefits - Insurance"
+  },
+  {
+   "col": "dc",
+   "description": "Deferred Charges"
+  },
+  {
+   "col": "dclo",
+   "description": "Debt - Capitalized Lease Obligations"
+  },
+  {
+   "col": "dcom",
+   "description": "Deferred Compensation"
+  },
+  {
+   "col": "dcpstk",
+   "description": "Convertible Debt and Preferred Stock"
+  },
+  {
+   "col": "dcs",
+   "description": "Debt - Consolidated Subsidiary"
+  },
+  {
+   "col": "dcvsr",
+   "description": "Debt - Senior Convertible"
+  },
+  {
+   "col": "dcvsub",
+   "description": "Debt - Subordinated Convertible"
+  },
+  {
+   "col": "dcvt",
+   "description": "Debt - Convertible"
+  },
+  {
+   "col": "dd",
+   "description": "Debt - Debentures"
+  },
+  {
+   "col": "dd1",
+   "description": "Long-Term Debt Due in One Year"
+  },
+  {
+   "col": "dd2",
+   "description": "Debt - Due in 2nd Year"
+  },
+  {
+   "col": "dd3",
+   "description": "Debt - Due in 3rd Year"
+  },
+  {
+   "col": "dd4",
+   "description": "Debt - Due in 4th Year"
+  },
+  {
+   "col": "dd5",
+   "description": "Debt - Due in 5th Year"
+  },
+  {
+   "col": "depc",
+   "description": "Depreciation and Depletion (Cash Flow)"
+  },
+  {
+   "col": "dfs",
+   "description": "Debt - Finance Subsidiary"
+  },
+  {
+   "col": "dfxa",
+   "description": "Depreciation of Tangible Fixed Assets"
+  },
+  {
+   "col": "diladj",
+   "description": "Dilution Adjustment"
+  },
+  {
+   "col": "dilavx",
+   "description": "Dilution Available - Excluding Extraordinary Items"
+  },
+  {
+   "col": "dlc",
+   "description": "Debt in Current Liabilities - Total"
+  },
+  {
+   "col": "dlcch",
+   "description": "Current Debt - Changes"
+  },
+  {
+   "col": "dltis",
+   "description": "Long-Term Debt - Issuance"
+  },
+  {
+   "col": "dlto",
+   "description": "Other Long-term Debt"
+  },
+  {
+   "col": "dltp",
+   "description": "Long-Term Debt - Tied to Prime"
+  },
+  {
+   "col": "dltr",
+   "description": "Long-Term Debt - Reduction"
+  },
+  {
+   "col": "dltt",
+   "description": "Long-Term Debt - Total"
+  },
+  {
+   "col": "dm",
+   "description": "Debt - Mortgages & Other Secured"
+  },
+  {
+   "col": "dn",
+   "description": "Debt - Notes"
+  },
+  {
+   "col": "do",
+   "description": "Discontinued Operations"
+  },
+  {
+   "col": "donr",
+   "description": "Nonrecurring Disc Operations"
+  },
+  {
+   "col": "dp",
+   "description": "Depreciation and Amortization"
+  },
+  {
+   "col": "dpacb",
+   "description": "Depreciation (Accumulated) - Buildings"
+  },
+  {
+   "col": "dpacc",
+   "description": "Depreciation (Accumulated) - Construction in Progress"
+  },
+  {
+   "col": "dpacli",
+   "description": "Depreciation (Accumulated) - Land and Improvements"
+  },
+  {
+   "col": "dpacls",
+   "description": "Depreciation (Accumulated) - Leases"
+  },
+  {
+   "col": "dpacme",
+   "description": "Depreciation (Accumulated) - Machinery and Equipment"
+  },
+  {
+   "col": "dpacnr",
+   "description": "Depreciation (Accumulated) - Natural Resources"
+  },
+  {
+   "col": "dpaco",
+   "description": "Depreciation (Accumulated) - Other"
+  },
+  {
+   "col": "dpacre",
+   "description": "Accumulated Depreciation of RE Property"
+  },
+  {
+   "col": "dpact",
+   "description": "Depreciation, Depletion and Amortization (Accumulated)"
+  },
+  {
+   "col": "dpc",
+   "description": "Depreciation and Amortization (Cash Flow)"
+  },
+  {
+   "col": "dpret",
+   "description": "Depr/Amort of Property"
+  },
+  {
+   "col": "dpvieb",
+   "description": "Depreciation (Accumulated) - Ending Balance (Schedule VI)"
+  },
+  {
+   "col": "dpvio",
+   "description": "Depreciation (Accumulated) - Other Changes (Schedule VI)"
+  },
+  {
+   "col": "dpvir",
+   "description": "Depreciation (Accumulated) - Retirements (Schedule VI)"
+  },
+  {
+   "col": "drc",
+   "description": "Deferred Revenue - Current"
+  },
+  {
+   "col": "drlt",
+   "description": "Deferred Revenue - Long-term"
+  },
+  {
+   "col": "ds",
+   "description": "Debt-Subordinated"
+  },
+  {
+   "col": "dtea",
+   "description": "Extinguishment of Debt After-tax"
+  },
+  {
+   "col": "dted",
+   "description": "Extinguishment of Debt Diluted EPS Effect"
+  },
+  {
+   "col": "dteeps",
+   "description": "Extinguishment of Debt Basic EPS Effect"
+  },
+  {
+   "col": "dtep",
+   "description": "Extinguishment of Debt Pretax"
+  },
+  {
+   "col": "dudd",
+   "description": "Debt - Unamortized Debt Discount and Other"
+  },
+  {
+   "col": "dv",
+   "description": "Cash Dividends (Cash Flow)"
+  },
+  {
+   "col": "dvc",
+   "description": "Dividends Common/Ordinary"
+  },
+  {
+   "col": "dvp",
+   "description": "Dividends - Preferred/Preference"
+  },
+  {
+   "col": "dvpa",
+   "description": "Preferred Dividends in Arrears"
+  },
+  {
+   "col": "dvpibb",
+   "description": "Depreciation (Accumulated) - Beginning Balance (Schedule VI)"
+  },
+  {
+   "col": "dvt",
+   "description": "Dividends - Total"
+  },
+  {
+   "col": "dxd2",
+   "description": "Debt (excl Capitalized Leases) - Due in 2nd Year"
+  },
+  {
+   "col": "dxd3",
+   "description": "Debt (excl Capitalized Leases) - Due in 3rd Year"
+  },
+  {
+   "col": "dxd4",
+   "description": "Debt (excl Capitalized Leases) - Due in 4th Year"
+  },
+  {
+   "col": "dxd5",
+   "description": "Debt (excl Capitalized Leases) - Due in 5th Year"
+  },
+  {
+   "col": "ebit",
+   "description": "Earnings Before Interest and Taxes"
+  },
+  {
+   "col": "ebitda",
+   "description": "Earnings Before Interest"
+  },
+  {
+   "col": "emp",
+   "description": "Employees"
+  },
+  {
+   "col": "epsfi",
+   "description": "Earnings Per Share (Diluted) - Including Extraordinary Items"
+  },
+  {
+   "col": "epsfx",
+   "description": "Earnings Per Share (Diluted) - Excluding Extraordinary Items"
+  },
+  {
+   "col": "epspi",
+   "description": "Earnings Per Share (Basic) - Including Extraordinary Items"
+  },
+  {
+   "col": "epspx",
+   "description": "Earnings Per Share (Basic) - Excluding Extraordinary Items"
+  },
+  {
+   "col": "esopct",
+   "description": "Common ESOP Obligation - Total"
+  },
+  {
+   "col": "esopdlt",
+   "description": "ESOP Debt - Long Term"
+  },
+  {
+   "col": "esopnr",
+   "description": "Preferred ESOP Obligation - Non-Redeemable"
+  },
+  {
+   "col": "esopr",
+   "description": "Preferred ESOP Obligation - Redeemable"
+  },
+  {
+   "col": "esopt",
+   "description": "Preferred ESOP Obligation - Total"
+  },
+  {
+   "col": "esub",
+   "description": "Equity in Earnings - Unconsolidated Subsidiaries"
+  },
+  {
+   "col": "esubc",
+   "description": "Equity in Net Loss - Earnings"
+  },
+  {
+   "col": "exre",
+   "description": "Exchange Rate Effect"
+  },
+  {
+   "col": "fatb",
+   "description": "Property, Plant, and Equipment - Buildings at Cost"
+  },
+  {
+   "col": "fatc",
+   "description": "Property, Plant, and Equipment - Construction in Progress at Cost"
+  },
+  {
+   "col": "fate",
+   "description": "Property, Plant, and Equipment - Machinery and Equipment at Cost"
+  },
+  {
+   "col": "fatl",
+   "description": "Property, Plant, and Equipment - Leases at Cost"
+  },
+  {
+   "col": "fatn",
+   "description": "Property, Plant, and Equipment - Natural Resources at Cost"
+  },
+  {
+   "col": "fato",
+   "description": "Property, Plant, and Equipment - Other at Cost"
+  },
+  {
+   "col": "fatp",
+   "description": "Property, Plant, and Equipment - Land and Improvements at Cost"
+  },
+  {
+   "col": "fca",
+   "description": "Foreign Exchange Income (Loss)"
+  },
+  {
+   "col": "ffo",
+   "description": "Funds From Operations (REIT)"
+  },
+  {
+   "col": "fiao",
+   "description": "Financing Activities - Other"
+  },
+  {
+   "col": "fincf",
+   "description": "Financing Activities - Net Cash Flow"
+  },
+  {
+   "col": "fopo",
+   "description": "Funds from Operations - Other"
+  },
+  {
+   "col": "fopox",
+   "description": "Funds from Operations - Other excluding Option Tax Benefit"
+  },
+  {
+   "col": "fopt",
+   "description": "Funds From Operations - Total"
+  },
+  {
+   "col": "fsrco",
+   "description": "Sources of Funds - Other"
+  },
+  {
+   "col": "fsrct",
+   "description": "Sources of Funds - Total"
+  },
+  {
+   "col": "fuseo",
+   "description": "Uses of Funds - Other"
+  },
+  {
+   "col": "fuset",
+   "description": "Uses of Funds - Total"
+  },
+  {
+   "col": "gdwl",
+   "description": "Goodwill"
+  },
+  {
+   "col": "gdwlam",
+   "description": "Goodwill Amortization"
+  },
+  {
+   "col": "gdwlia",
+   "description": "Impairments of Goodwill After-tax"
+  },
+  {
+   "col": "gdwlid",
+   "description": "Impairments of Goodwill Diluted EPS Effect"
+  },
+  {
+   "col": "gdwlieps",
+   "description": "Impairments of Goodwill Basic EPS Effect"
+  },
+  {
+   "col": "gdwlip",
+   "description": "Impairments of Goodwill Pretax"
+  },
+  {
+   "col": "gla",
+   "description": "Gain/Loss After-tax"
+  },
+  {
+   "col": "glcea",
+   "description": "Gain/Loss on Sale (Core Earnings Adjusted) After-tax"
+  },
+  {
+   "col": "glced",
+   "description": "Gain/Loss on Sale (Core Earnings Adjusted) Diluted EPS"
+  },
+  {
+   "col": "glceeps",
+   "description": "Gain/Loss on Sale (Core Earnings Adjusted) Basic EPS Effect"
+  },
+  {
+   "col": "glcep",
+   "description": "Gain/Loss on Sale (Core Earnings Adjusted) Pretax"
+  },
+  {
+   "col": "gld",
+   "description": "Gain/Loss Diluted EPS Effect"
+  },
+  {
+   "col": "gleps",
+   "description": "Gain/Loss Basic EPS Effect"
+  },
+  {
+   "col": "glp",
+   "description": "Gain/Loss Pretax"
+  },
+  {
+   "col": "gp",
+   "description": "Gross Profit (Loss)"
+  },
+  {
+   "col": "hedgegl",
+   "description": "Gain/Loss on Ineffective Hedges"
+  },
+  {
+   "col": "ib",
+   "description": "Income Before Extraordinary Items"
+  },
+  {
+   "col": "ibadj",
+   "description": "Income Before Extraordinary Items - Adjusted for Common Stock Equivalents"
+  },
+  {
+   "col": "ibc",
+   "description": "Income Before Extraordinary Items (Cash Flow)"
+  },
+  {
+   "col": "ibcom",
+   "description": "Income Before Extraordinary Items - Available for Common"
+  },
+  {
+   "col": "ibmii",
+   "description": "Income before Extraordinary Items and Noncontrolling Interests"
+  },
+  {
+   "col": "icapt",
+   "description": "Invested Capital - Total"
+  },
+  {
+   "col": "idit",
+   "description": "Interest and Related Income - Total"
+  },
+  {
+   "col": "intan",
+   "description": "Intangible Assets - Total"
+  },
+  {
+   "col": "intano",
+   "description": "Other Intangibles"
+  },
+  {
+   "col": "intc",
+   "description": "Interest Capitalized"
+  },
+  {
+   "col": "intpn",
+   "description": "Interest Paid - Net"
+  },
+  {
+   "col": "invch",
+   "description": "Inventory - Decrease (Increase)"
+  },
+  {
+   "col": "invfg",
+   "description": "Inventories - Finished Goods"
+  },
+  {
+   "col": "invo",
+   "description": "Inventories - Other"
+  },
+  {
+   "col": "invrm",
+   "description": "Inventories - Raw Materials"
+  },
+  {
+   "col": "invt",
+   "description": "Inventories - Total"
+  },
+  {
+   "col": "invwip",
+   "description": "Inventories - Work In Process"
+  },
+  {
+   "col": "ipti",
+   "description": "Insurance Premiums - Total (Insurance)"
+  },
+  {
+   "col": "irent",
+   "description": "Rental Income"
+  },
+  {
+   "col": "itcb",
+   "description": "Investment Tax Credit (Balance Sheet)"
+  },
+  {
+   "col": "itcc",
+   "description": "Investment Tax Credit - Net (Cash Flow) - Utility"
+  },
+  {
+   "col": "itci",
+   "description": "Investment Tax Credit (Income Account)"
+  },
+  {
+   "col": "ivaco",
+   "description": "Investing Activities - Other"
+  },
+  {
+   "col": "ivaeq",
+   "description": "Investment and Advances - Equity"
+  },
+  {
+   "col": "ivao",
+   "description": "Investment and Advances - Other"
+  },
+  {
+   "col": "ivch",
+   "description": "Increase in Investments"
+  },
+  {
+   "col": "ivi",
+   "description": "Investment Income - Total (Insurance)"
+  },
+  {
+   "col": "ivncf",
+   "description": "Investing Activities - Net Cash Flow"
+  },
+  {
+   "col": "ivst",
+   "description": "Short-Term Investments - Total"
+  },
+  {
+   "col": "ivstch",
+   "description": "Short-Term Investments - Change"
+  },
+  {
+   "col": "lco",
+   "description": "Current Liabilities - Other - Total"
+  },
+  {
+   "col": "lcox",
+   "description": "Current Liabilities - Other - Sundry"
+  },
+  {
+   "col": "lcoxdr",
+   "description": "Current Liabilities - Other - Excluding Deferred Revenue"
+  },
+  {
+   "col": "lct",
+   "description": "Current Liabilities - Total"
+  },
+  {
+   "col": "lifr",
+   "description": "LIFO Reserve"
+  },
+  {
+   "col": "lno",
+   "description": "Liabilities Netting & Other Adjustments"
+  },
+  {
+   "col": "lo",
+   "description": "Liabilities - Other - Total"
+  },
+  {
+   "col": "lol2",
+   "description": "Liabilities Level2 (Observable)"
+  },
+  {
+   "col": "loxdr",
+   "description": "Liabilities - Other - Excluding Deferred Revenue"
+  },
+  {
+   "col": "lqpl1",
+   "description": "Liabilities Level1 (Quoted Prices)"
+  },
+  {
+   "col": "lse",
+   "description": "Liabilities and Stockholders Equity - Total"
+  },
+  {
+   "col": "lt",
+   "description": "Liabilities - Total"
+  },
+  {
+   "col": "lul3",
+   "description": "Liabilities Level3 (Unobservable)"
+  },
+  {
+   "col": "mib",
+   "description": "Noncontrolling Interest (Balance Sheet)"
+  },
+  {
+   "col": "mibn",
+   "description": "Noncontrolling Interests - Nonredeemable - Balance Sheet"
+  },
+  {
+   "col": "mibt",
+   "description": "Noncontrolling Interests - Total - Balance Sheet"
+  },
+  {
+   "col": "mii",
+   "description": "Noncontrolling Interest (Income Account)"
+  },
+  {
+   "col": "mrc1",
+   "description": "Rental Commitments - Minimum - 1st Year"
+  },
+  {
+   "col": "mrc2",
+   "description": "Rental Commitments - Minimum - 2nd Year"
+  },
+  {
+   "col": "mrc3",
+   "description": "Rental Commitments - Minimum - 3rd Year"
+  },
+  {
+   "col": "mrc4",
+   "description": "Rental Commitments - Minimum - 4th Year"
+  },
+  {
+   "col": "mrc5",
+   "description": "Rental Commitments - Minimum - 5th Year"
+  },
+  {
+   "col": "mrct",
+   "description": "Rental Commitments - Minimum - 5 Year Total"
+  },
+  {
+   "col": "mrcta",
+   "description": "Thereafter Portion of Leases"
+  },
+  {
+   "col": "msa",
+   "description": "Marketable Securities Adjustment"
+  },
+  {
+   "col": "nco",
+   "description": "Net Charge-Offs"
+  },
+  {
+   "col": "ni",
+   "description": "Net Income (Loss)"
+  },
+  {
+   "col": "niadj",
+   "description": "Net Income Adjusted for Common/Ordinary Stock (Capital) Equivalents"
+  },
+  {
+   "col": "nieci",
+   "description": "Net Income Effect Capitalized Interest"
+  },
+  {
+   "col": "niintpfc",
+   "description": "Pro Forma Net Interest Income - Current"
+  },
+  {
+   "col": "niintpfp",
+   "description": "Pro Forma Net Interest Income - Prior"
+  },
+  {
+   "col": "niit",
+   "description": "Net Interest Income (Tax Equivalent)"
+  },
+  {
+   "col": "nim",
+   "description": "Net Interest Margin"
+  },
+  {
+   "col": "nipfc",
+   "description": "Pro Forma Net Income - Current"
+  },
+  {
+   "col": "nipfp",
+   "description": "Pro Forma Net Income - Prior"
+  },
+  {
+   "col": "nopi",
+   "description": "Nonoperating Income (Expense)"
+  },
+  {
+   "col": "nopio",
+   "description": "Nonoperating Income (Expense) - Other"
+  },
+  {
+   "col": "np",
+   "description": "Notes Payable - Short-Term Borrowings"
+  },
+  {
+   "col": "npat",
+   "description": "Nonperforming Assets - Total"
+  },
+  {
+   "col": "nrtxt",
+   "description": "Nonrecurring Income Taxes After-tax"
+  },
+  {
+   "col": "nrtxtd",
+   "description": "Nonrecurring Income Tax Diluted EPS Effect"
+  },
+  {
+   "col": "nrtxteps",
+   "description": "Nonrecurring Income Tax Basic EPS Effect"
+  },
+  {
+   "col": "oancf",
+   "description": "Operating Activities - Net Cash Flow"
+  },
+  {
+   "col": "ob",
+   "description": "Order Backlog"
+  },
+  {
+   "col": "oiadp",
+   "description": "Operating Income After Depreciation"
+  },
+  {
+   "col": "oibdp",
+   "description": "Operating Income Before Depreciation"
+  },
+  {
+   "col": "opeps",
+   "description": "Earnings Per Share from Operations"
+  },
+  {
+   "col": "oprepsx",
+   "description": "Earnings Per Share - Diluted - from Operations"
+  },
+  {
+   "col": "optca",
+   "description": "Options - Cancelled (-)"
+  },
+  {
+   "col": "optdr",
+   "description": "Dividend Rate - Assumption (%)"
+  },
+  {
+   "col": "optex",
+   "description": "Options Exercisable (000)"
+  },
+  {
+   "col": "optexd",
+   "description": "Options - Exercised (-)"
+  },
+  {
+   "col": "optfvgr",
+   "description": "Options - Fair Value of Options Granted"
+  },
+  {
+   "col": "optgr",
+   "description": "Options - Granted"
+  },
+  {
+   "col": "optlife",
+   "description": "Life of Options - Assumption (# yrs)"
+  },
+  {
+   "col": "optosby",
+   "description": "Options Outstanding - Beg of Year"
+  },
+  {
+   "col": "optosey",
+   "description": "Options Outstanding - End of Year"
+  },
+  {
+   "col": "optprcby",
+   "description": "Options Outstanding Beg of Year - Price"
+  },
+  {
+   "col": "optprcca",
+   "description": "Options Cancelled - Price"
+  },
+  {
+   "col": "optprcex",
+   "description": "Options Exercised - Price"
+  },
+  {
+   "col": "optprcey",
+   "description": "Options Outstanding End of Year - Price"
+  },
+  {
+   "col": "optprcgr",
+   "description": "Options Granted - Price"
+  },
+  {
+   "col": "optprcwa",
+   "description": "Options Exercisable - Weighted Avg Price"
+  },
+  {
+   "col": "optrfr",
+   "description": "Risk Free Rate - Assumption (%)"
+  },
+  {
+   "col": "optvol",
+   "description": "Volatility - Assumption (%)"
+  },
+  {
+   "col": "pdvc",
+   "description": "Cash Dividends on Preferred/Preference Stock (Cash Flow)"
+  },
+  {
+   "col": "pi",
+   "description": "Pretax Income"
+  },
+  {
+   "col": "pidom",
+   "description": "Pretax Income - Domestic"
+  },
+  {
+   "col": "pifo",
+   "description": "Pretax Income - Foreign"
+  },
+  {
+   "col": "pll",
+   "description": "Provision for Loan/Asset Losses"
+  },
+  {
+   "col": "pnca",
+   "description": "Core Pension Adjustment"
+  },
+  {
+   "col": "pncad",
+   "description": "Core Pension Adjustment Diluted EPS Effect"
+  },
+  {
+   "col": "pncaeps",
+   "description": "Core Pension Adjustment Basic EPS Effect"
+  },
+  {
+   "col": "pncia",
+   "description": "Core Pension Interest Adjustment After-tax"
+  },
+  {
+   "col": "pncid",
+   "description": "Core Pension Interest Adjustment Diluted EPS Effect"
+  },
+  {
+   "col": "pncieps",
+   "description": "Core Pension Interest Adjustment Basic EPS Effect"
+  },
+  {
+   "col": "pncip",
+   "description": "Core Pension Interest Adjustment Pretax"
+  },
+  {
+   "col": "pncwia",
+   "description": "Core Pension w/o Interest Adjustment After-tax"
+  },
+  {
+   "col": "pncwid",
+   "description": "Core Pension w/o Interest Adjustment Diluted EPS Effect"
+  },
+  {
+   "col": "pncwieps",
+   "description": "Core Pension w/o Interest Adjustment Basic EPS Effect"
+  },
+  {
+   "col": "pncwip",
+   "description": "Core Pension w/o Interest Adjustment Pretax"
+  },
+  {
+   "col": "pnrsho",
+   "description": "Nonred Pfd Shares Outs (000)"
+  },
+  {
+   "col": "ppegt",
+   "description": "Property, Plant and Equipment - Total (Gross)"
+  },
+  {
+   "col": "ppenb",
+   "description": "Property, Plant, and Equipment - Buildings (Net)"
+  },
+  {
+   "col": "ppenc",
+   "description": "Property, Plant, and Equipment - Construction in Progress (Net)"
+  },
+  {
+   "col": "ppenli",
+   "description": "Property, Plant, and Equipment - Land and Improvements (Net)"
+  },
+  {
+   "col": "ppenls",
+   "description": "Property, Plant, and Equipment - Leases (Net)"
+  },
+  {
+   "col": "ppenme",
+   "description": "Property, Plant, and Equipment - Machinery and Equipment (Net)"
+  },
+  {
+   "col": "ppennr",
+   "description": "Property, Plant, and Equipment - Natural Resources (Net)"
+  },
+  {
+   "col": "ppeno",
+   "description": "Property, Plant, and Equipment - Other (Net)"
+  },
+  {
+   "col": "ppent",
+   "description": "Property, Plant and Equipment - Total (Net)"
+  },
+  {
+   "col": "ppevbb",
+   "description": "Property, Plant and Equipment - Beginning Balance (Schedule V)"
+  },
+  {
+   "col": "ppeveb",
+   "description": "Property, Plant, and Equipment - Ending Balance (Schedule V)"
+  },
+  {
+   "col": "ppevo",
+   "description": "Property, Plant, and Equipment - Other Changes (Schedule V)"
+  },
+  {
+   "col": "ppevr",
+   "description": "Property, Plant and Equipment - Retirements (Schedule V)"
+  },
+  {
+   "col": "prca",
+   "description": "Core Post Retirement Adjustment"
+  },
+  {
+   "col": "prcad",
+   "description": "Core Post Retirement Adjustment Diluted EPS Effect"
+  },
+  {
+   "col": "prcaeps",
+   "description": "Core Post Retirement Adjustment Basic EPS Effect"
+  },
+  {
+   "col": "prsho",
+   "description": "Redeem Pfd Shares Outs (000)"
+  },
+  {
+   "col": "prstkc",
+   "description": "Purchase of Common and Preferred Stock"
+  },
+  {
+   "col": "prstkcc",
+   "description": "Purchase of Common Stock (Cash Flow)"
+  },
+  {
+   "col": "prstkpc",
+   "description": "Purchase of Preferred/Preference Stock (Cash Flow)"
+  },
+  {
+   "col": "pstk",
+   "description": "Preferred/Preference Stock (Capital) - Total"
+  },
+  {
+   "col": "pstkc",
+   "description": "Preferred Stock - Convertible"
+  },
+  {
+   "col": "pstkl",
+   "description": "Preferred Stock - Liquidating Value"
+  },
+  {
+   "col": "pstkn",
+   "description": "Preferred/Preference Stock - Nonredeemable"
+  },
+  {
+   "col": "pstkr",
+   "description": "Preferred/Preference Stock - Redeemable"
+  },
+  {
+   "col": "pstkrv",
+   "description": "Preferred Stock - Redemption Value"
+  },
+  {
+   "col": "rca",
+   "description": "Restructuring Costs After-tax"
+  },
+  {
+   "col": "rcd",
+   "description": "Restructuring Costs Diluted EPS Effect"
+  },
+  {
+   "col": "rceps",
+   "description": "Restructuring Costs Basic EPS Effect"
+  },
+  {
+   "col": "rcp",
+   "description": "Restructuring Costs Pretax"
+  },
+  {
+   "col": "rdip",
+   "description": "In Process R&D Expense"
+  },
+  {
+   "col": "rdipa",
+   "description": "In Process R&D Expense After-tax"
+  },
+  {
+   "col": "rdipd",
+   "description": "In Process R&D Expense Diluted EPS Effect"
+  },
+  {
+   "col": "rdipeps",
+   "description": "In Process R&D Expense Basic EPS Effect"
+  },
+  {
+   "col": "re",
+   "description": "Retained Earnings"
+  },
+  {
+   "col": "rea",
+   "description": "Retained Earnings - Restatement"
+  },
+  {
+   "col": "reajo",
+   "description": "Retained Earnings - Other Adjustments"
+  },
+  {
+   "col": "recch",
+   "description": "Accounts Receivable - Decrease (Increase)"
+  },
+  {
+   "col": "recco",
+   "description": "Receivables - Current - Other"
+  },
+  {
+   "col": "recd",
+   "description": "Receivables - Estimated Doubtful"
+  },
+  {
+   "col": "rect",
+   "description": "Receivables - Total"
+  },
+  {
+   "col": "recta",
+   "description": "Retained Earnings - Cumulative Translation Adjustment"
+  },
+  {
+   "col": "rectr",
+   "description": "Receivables - Trade"
+  },
+  {
+   "col": "recub",
+   "description": "Unbilled Receivables"
+  },
+  {
+   "col": "ret",
+   "description": "Total RE Property"
+  },
+  {
+   "col": "reuna",
+   "description": "Retained Earnings - Unadjusted"
+  },
+  {
+   "col": "reunr",
+   "description": "Retained Earnings - Unrestricted"
+  },
+  {
+   "col": "revt",
+   "description": "Revenue - Total"
+  },
+  {
+   "col": "rll",
+   "description": "Reserve for Loan/Asset Losses"
+  },
+  {
+   "col": "rra",
+   "description": "Reversal - Restructruring/Acquisition Aftertax"
+  },
+  {
+   "col": "rrd",
+   "description": "Reversal - Restructuring/Acq Diluted EPS Effect"
+  },
+  {
+   "col": "rreps",
+   "description": "Reversal - Restructuring/Acq Basic EPS Effect"
+  },
+  {
+   "col": "rrp",
+   "description": "Reversal - Restructruring/Acquisition Pretax"
+  },
+  {
+   "col": "sale",
+   "description": "Sales/Turnover (Net)"
+  },
+  {
+   "col": "salepfc",
+   "description": "Pro Forma Net Sales - Current Year"
+  },
+  {
+   "col": "salepfp",
+   "description": "Pro Forma Net Sales - Prior Year"
+  },
+  {
+   "col": "scf",
+   "description": "Cash Flow Format"
+  },
+  {
+   "col": "scstkc",
+   "description": "Sale of Common Stock (Cash Flow)"
+  },
+  {
+   "col": "seq",
+   "description": "Stockholders Equity - Parent"
+  },
+  {
+   "col": "seqo",
+   "description": "Other Stockholders- Equity Adjustments"
+  },
+  {
+   "col": "seta",
+   "description": "Settlement (Litigation/Insurance) After-tax"
+  },
+  {
+   "col": "setd",
+   "description": "Settlement (Litigation/Insurance) Diluted EPS Effect"
+  },
+  {
+   "col": "seteps",
+   "description": "Settlement (Litigation/Insurance) Basic EPS Effect"
+  },
+  {
+   "col": "setp",
+   "description": "Settlement (Litigation/Insurance) Pretax"
+  },
+  {
+   "col": "siv",
+   "description": "Sale of Investments"
+  },
+  {
+   "col": "spce",
+   "description": "S&P Core Earnings"
+  },
+  {
+   "col": "spced",
+   "description": "S&P Core Earnings EPS Diluted"
+  },
+  {
+   "col": "spceeps",
+   "description": "S&P Core Earnings EPS Basic"
+  },
+  {
+   "col": "spi",
+   "description": "Special Items"
+  },
+  {
+   "col": "spid",
+   "description": "Other Special Items Diluted EPS Effect"
+  },
+  {
+   "col": "spieps",
+   "description": "Other Special Items Basic EPS Effect"
+  },
+  {
+   "col": "spioa",
+   "description": "Other Special Items After-tax"
+  },
+  {
+   "col": "spiop",
+   "description": "Other Special Items Pretax"
+  },
+  {
+   "col": "sppe",
+   "description": "Sale of Property"
+  },
+  {
+   "col": "sppiv",
+   "description": "Sale of Property, Plant and Equipment and Investments - Gain (Loss)"
+  },
+  {
+   "col": "spstkc",
+   "description": "Sale of Preferred/Preference Stock (Cash Flow)"
+  },
+  {
+   "col": "src",
+   "description": "Source Document"
+  },
+  {
+   "col": "sret",
+   "description": "Gain/Loss on Sale of Property"
+  },
+  {
+   "col": "sstk",
+   "description": "Sale of Common and Preferred Stock"
+  },
+  {
+   "col": "stkco",
+   "description": "Stock Compensation Expense"
+  },
+  {
+   "col": "stkcpa",
+   "description": "After-tax stock compensation"
+  },
+  {
+   "col": "tdc",
+   "description": "Deferred Income Taxes - Net (Cash Flow)"
+  },
+  {
+   "col": "teq",
+   "description": "Stockholders Equity - Total"
+  },
+  {
+   "col": "tfva",
+   "description": "Total Fair Value Assets"
+  },
+  {
+   "col": "tfvce",
+   "description": "Total Fair Value Changes including Earnings"
+  },
+  {
+   "col": "tfvl",
+   "description": "Total Fair Value Liabilities"
+  },
+  {
+   "col": "tie",
+   "description": "Interest Expense - Total (Financial Services)"
+  },
+  {
+   "col": "tii",
+   "description": "Interest Income - Total (Financial Services)"
+  },
+  {
+   "col": "tlcf",
+   "description": "Tax Loss Carry Forward"
+  },
+  {
+   "col": "tsafc",
+   "description": "Total Sources/Applications of Funds (Cash Flow)"
+  },
+  {
+   "col": "tstk",
+   "description": "Treasury Stock - Total (All Capital)"
+  },
+  {
+   "col": "tstkc",
+   "description": "Treasury Stock - Common"
+  },
+  {
+   "col": "tstkme",
+   "description": "Treasury Stock Book Value - Memo Entry"
+  },
+  {
+   "col": "tstkn",
+   "description": "Treasury Stock - Number of Common Shares"
+  },
+  {
+   "col": "tstkp",
+   "description": "Treasury Stock - Preferrred"
+  },
+  {
+   "col": "txach",
+   "description": "Income Taxes - Accrued - Increase/(Decrease)"
+  },
+  {
+   "col": "txbco",
+   "description": "Excess Tax Benefit Stock Options - Cash Flow Operating"
+  },
+  {
+   "col": "txbcof",
+   "description": "Excess Tax Benefit of Stock Options - Cash Flow Financing"
+  },
+  {
+   "col": "txc",
+   "description": "Income Taxes - Current"
+  },
+  {
+   "col": "txdb",
+   "description": "Deferred Taxes (Balance Sheet)"
+  },
+  {
+   "col": "txdba",
+   "description": "Deferred Tax Asset - Long Term"
+  },
+  {
+   "col": "txdbca",
+   "description": "Deferred Tax Asset - Current"
+  },
+  {
+   "col": "txdbcl",
+   "description": "Deferred Tax Liability - Current"
+  },
+  {
+   "col": "txdc",
+   "description": "Deferred Taxes (Cash Flow)"
+  },
+  {
+   "col": "txdfed",
+   "description": "Deferred Taxes-Federal"
+  },
+  {
+   "col": "txdfo",
+   "description": "Deferred Taxes-Foreign"
+  },
+  {
+   "col": "txdi",
+   "description": "Income Taxes - Deferred"
+  },
+  {
+   "col": "txditc",
+   "description": "Deferred Taxes and Investment Tax Credit"
+  },
+  {
+   "col": "txds",
+   "description": "Deferred Taxes-State"
+  },
+  {
+   "col": "txfed",
+   "description": "Income Taxes - Federal"
+  },
+  {
+   "col": "txfo",
+   "description": "Income Taxes - Foreign"
+  },
+  {
+   "col": "txndb",
+   "description": "Net Deferred Tax Asset (Liab) - Total"
+  },
+  {
+   "col": "txndba",
+   "description": "Net Deferred Tax Asset"
+  },
+  {
+   "col": "txndbl",
+   "description": "Net Deferred Tax Liability"
+  },
+  {
+   "col": "txndbr",
+   "description": "Deferred Tax Residual"
+  },
+  {
+   "col": "txo",
+   "description": "Income Taxes - Other"
+  },
+  {
+   "col": "txp",
+   "description": "Income Taxes Payable"
+  },
+  {
+   "col": "txpd",
+   "description": "Income Taxes Paid"
+  },
+  {
+   "col": "txr",
+   "description": "Income Tax Refund"
+  },
+  {
+   "col": "txs",
+   "description": "Income Taxes - State"
+  },
+  {
+   "col": "txt",
+   "description": "Income Taxes - Total"
+  },
+  {
+   "col": "txtubadjust",
+   "description": "Other Unrecog Tax Benefit Adj."
+  },
+  {
+   "col": "txtubbegin",
+   "description": "Unrecog. Tax Benefits - Beg of Year"
+  },
+  {
+   "col": "txtubend",
+   "description": "Unrecog. Tax Benefits - End of Year"
+  },
+  {
+   "col": "txtubmax",
+   "description": "Chg. In Unrecog. Tax Benefits - Max"
+  },
+  {
+   "col": "txtubmin",
+   "description": "Chg. In Unrecog. Tax Benefits - Min"
+  },
+  {
+   "col": "txtubposdec",
+   "description": "Decrease- Current Tax Positions"
+  },
+  {
+   "col": "txtubposinc",
+   "description": "Increase- Current Tax Positions"
+  },
+  {
+   "col": "txtubpospdec",
+   "description": "Decrease- Prior Tax Positions"
+  },
+  {
+   "col": "txtubpospinc",
+   "description": "Increase- Prior Tax Positions"
+  },
+  {
+   "col": "txtubsettle",
+   "description": "Settlements with Tax Authorities"
+  },
+  {
+   "col": "txtubsoflimit",
+   "description": "Lapse of Statute of Limitations"
+  },
+  {
+   "col": "txtubxintbs",
+   "description": "Interest & Penalties Accrued - B/S"
+  },
+  {
+   "col": "txtubxintis",
+   "description": "Interest & Penalties Reconized - I/S"
+  },
+  {
+   "col": "txw",
+   "description": "Excise Taxes"
+  },
+  {
+   "col": "uaoloch",
+   "description": "Other Assets and Liabilities - Net Change (Statement of Cash Flows)"
+  },
+  {
+   "col": "uaox",
+   "description": "Other Assets - Utility"
+  },
+  {
+   "col": "uapt",
+   "description": "Accounts Payable - Utility"
+  },
+  {
+   "col": "ucaps",
+   "description": "Paid in Capital - Other"
+  },
+  {
+   "col": "uccons",
+   "description": "Contributions in Aid of Construction"
+  },
+  {
+   "col": "uceq",
+   "description": "Common Equity Total - Utility"
+  },
+  {
+   "col": "ucustad",
+   "description": "Customer Advances for Construction"
+  },
+  {
+   "col": "udcopres",
+   "description": "Deferred Credits and Operating Reserves - Other"
+  },
+  {
+   "col": "udd",
+   "description": "Debt (Debentures)"
+  },
+  {
+   "col": "udfcc",
+   "description": "Deferred Fuel - Increase (Decrease) (Statement of Cash Flows)"
+  },
+  {
+   "col": "udmb",
+   "description": "Debt (Mortgage Bonds) - Utility"
+  },
+  {
+   "col": "udolt",
+   "description": "Debt (Other Long-Term) - Utility"
+  },
+  {
+   "col": "udpco",
+   "description": "Debt (Pollution Control Obligations) - Utility"
+  },
+  {
+   "col": "udpfa",
+   "description": "Depreciation of Fixed Assets"
+  },
+  {
+   "col": "udvp",
+   "description": "Preferred Dividend Requirements"
+  },
+  {
+   "col": "ufretsd",
+   "description": "Funds for Retirement of Securities and Short-Term Debt (Cash Flow)"
+  },
+  {
+   "col": "ugi",
+   "description": "Gross Income (Income Before Interest Charges)"
+  },
+  {
+   "col": "uinvt",
+   "description": "Inventories - Utility"
+  },
+  {
+   "col": "ulcm",
+   "description": "Current Liabilities - Miscellaneous"
+  },
+  {
+   "col": "ulco",
+   "description": "Current Liabilities - Other - Utility"
+  },
+  {
+   "col": "uniami",
+   "description": "Net Income before Extraordinary Items and after Noncontrolling Interest"
+  },
+  {
+   "col": "unopinc",
+   "description": "Nonoperating Income (Net) - Other"
+  },
+  {
+   "col": "unwcc",
+   "description": "Working Capital (Use) - Increase (Decrease) (Cash Flow)"
+  },
+  {
+   "col": "uois",
+   "description": "Other Internal Sources - Net (Cash Flow)"
+  },
+  {
+   "col": "uopi",
+   "description": "Operating Income - Total - Utility"
+  },
+  {
+   "col": "uopres",
+   "description": "Operating Reserves"
+  },
+  {
+   "col": "upd",
+   "description": "Update Code"
+  },
+  {
+   "col": "updvp",
+   "description": "Preference Dividend Requirements*"
+  },
+  {
+   "col": "upmcstk",
+   "description": "Premium on Common Stock*"
+  },
+  {
+   "col": "upmpf",
+   "description": "Premium on Preferred Stock*"
+  },
+  {
+   "col": "upmpfs",
+   "description": "Premium on Preference Stock*"
+  },
+  {
+   "col": "upmsubp",
+   "description": "Premium on Subsidiary Preferred Stock*"
+  },
+  {
+   "col": "upstk",
+   "description": "Preferred Stock at Carrying Value"
+  },
+  {
+   "col": "upstkc",
+   "description": "Preference Stock at Carrying Value*"
+  },
+  {
+   "col": "upstksf",
+   "description": "Preferred/Preference Stock Sinking Fund Requirement"
+  },
+  {
+   "col": "urect",
+   "description": "Receivables (Net)"
+  },
+  {
+   "col": "urectr",
+   "description": "Accounts Receivable - Trade - Utility"
+  },
+  {
+   "col": "urevub",
+   "description": "Accrued Unbilled Revenues (Balance Sheet)"
+  },
+  {
+   "col": "uspi",
+   "description": "Special Items"
+  },
+  {
+   "col": "ustdnc",
+   "description": "Short-Term Debt - Decrease (Increase) (Cash Flow)"
+  },
+  {
+   "col": "usubdvp",
+   "description": "Subsidiary Preferred Dividends"
+  },
+  {
+   "col": "usubpstk",
+   "description": "Subsidiary Preferred Stock at Carrying Value"
+  },
+  {
+   "col": "utfdoc",
+   "description": "Total Funds From Operations (Cash Flow)"
+  },
+  {
+   "col": "utfosc",
+   "description": "Total Funds from Outside Sources (Cash Flow)"
+  },
+  {
+   "col": "utme",
+   "description": "Maintenance Expense - Total"
+  },
+  {
+   "col": "utxfed",
+   "description": "Current Taxes - Federal (Operating)"
+  },
+  {
+   "col": "uwkcapc",
+   "description": "Working Capital (Source) - Decrease (Increase) (Cash Flow)"
+  },
+  {
+   "col": "uxinst",
+   "description": "Interest On Short-Term Debt - Utility"
+  },
+  {
+   "col": "uxintd",
+   "description": "Interest on Long-Term Debt*"
+  },
+  {
+   "col": "wcap",
+   "description": "Working Capital (Balance Sheet)"
+  },
+  {
+   "col": "wcapc",
+   "description": "Working Capital Change - Other - Increase/(Decrease)"
+  },
+  {
+   "col": "wcapch",
+   "description": "Working Capital Change - Total"
+  },
+  {
+   "col": "wda",
+   "description": "Writedowns After-tax"
+  },
+  {
+   "col": "wdd",
+   "description": "Writedowns Diluted EPS Effect"
+  },
+  {
+   "col": "wdeps",
+   "description": "Writedowns Basic EPS Effect"
+  },
+  {
+   "col": "wdp",
+   "description": "Writedowns Pretax"
+  },
+  {
+   "col": "xacc",
+   "description": "Accrued Expenses"
+  },
+  {
+   "col": "xad",
+   "description": "Advertising Expense"
+  },
+  {
+   "col": "xdepl",
+   "description": "Depletion Expense (Schedule VI)"
+  },
+  {
+   "col": "xdp",
+   "description": "Depreciation Expense (Schedule VI)"
+  },
+  {
+   "col": "xi",
+   "description": "Extraordinary Items"
+  },
+  {
+   "col": "xido",
+   "description": "Extraordinary Items and Discontinued Operations"
+  },
+  {
+   "col": "xidoc",
+   "description": "Extraordinary Items and Discontinued Operations (Cash Flow)"
+  },
+  {
+   "col": "xinst",
+   "description": "Interest Expense - Short-Term Borrowings"
+  },
+  {
+   "col": "xint",
+   "description": "Interest and Related Expense - Total"
+  },
+  {
+   "col": "xintd",
+   "description": "Interest Expense - Long-Term Debt"
+  },
+  {
+   "col": "xintopt",
+   "description": "Implied Option Expense"
+  },
+  {
+   "col": "xlr",
+   "description": "Staff Expense - Total"
+  },
+  {
+   "col": "xnbi",
+   "description": "Other Insurance Expense"
+  },
+  {
+   "col": "xnins",
+   "description": "Other Expense - Noninsurance"
+  },
+  {
+   "col": "xopr",
+   "description": "Operating Expenses - Total"
+  },
+  {
+   "col": "xoptd",
+   "description": "Implied Option EPS Diluted"
+  },
+  {
+   "col": "xopteps",
+   "description": "Implied Option EPS Basic"
+  },
+  {
+   "col": "xpp",
+   "description": "Prepaid Expenses"
+  },
+  {
+   "col": "xpr",
+   "description": "Pension and Retirement Expense"
+  },
+  {
+   "col": "xrd",
+   "description": "Research and Development Expense"
+  },
+  {
+   "col": "xrent",
+   "description": "Rental Expense"
+  },
+  {
+   "col": "xsga",
+   "description": "Selling, General and Administrative Expense"
+  },
+  {
+   "col": "xstfo",
+   "description": "Staff Expense - Other"
+  },
+  {
+   "col": "xuw",
+   "description": "Other Underwriting Expenses - Insurance"
+  },
+  {
+   "col": "first_date",
+   "description": "First Report Date"
+  },
+  {
+   "col": "last_date",
+   "description": "Last Change Date"
+  }
+ ],
+ "wrds_csa_restated": [
+  {
+   "col": "gvkey",
+   "description": "Global Company Key"
+  },
+  {
+   "col": "indfmt",
+   "description": "Industry Format"
+  },
+  {
+   "col": "datafmt",
+   "description": "Data Format"
+  },
+  {
+   "col": "consol",
+   "description": "Level of Consolidation - Company Annual Fundamental"
+  },
+  {
+   "col": "popsrc",
+   "description": "Population Source - Company Annual Fundamental"
+  },
+  {
+   "col": "coafnd_id",
+   "description": "Unique Key Annual Fundamentals"
+  },
+  {
+   "col": "curcd",
+   "description": "ISO Currency Code"
+  },
+  {
+   "col": "cyear",
+   "description": "Calendar Year"
+  },
+  {
+   "col": "fyear",
+   "description": "Fiscal Year"
+  },
+  {
+   "col": "datadate",
+   "description": "Data Date"
+  },
+  {
+   "col": "fdate",
+   "description": "Final Update Date"
+  },
+  {
+   "col": "pdate",
+   "description": "Preliminary Update Date"
+  },
+  {
+   "col": "rd",
+   "description": "Earnings Report Date"
+  },
+  {
+   "col": "acchg",
+   "description": "Accounting Changes - Cumulative Effect"
+  },
+  {
+   "col": "acdo",
+   "description": "Current Assets of Discontinued Operations"
+  },
+  {
+   "col": "aco",
+   "description": "Current Assets - Other - Total"
+  },
+  {
+   "col": "acodo",
+   "description": "Other Current Assets Excl Discontinued Operations"
+  },
+  {
+   "col": "acominc",
+   "description": "Accumulated Other Comprehensive Income (Loss)"
+  },
+  {
+   "col": "acox",
+   "description": "Current Assets - Other - Sundry"
+  },
+  {
+   "col": "acqao",
+   "description": "Acquired Assets \\x1A Other Long-Term Assets"
+  },
+  {
+   "col": "acqcshi",
+   "description": "Shares Issued for Acquisition"
+  },
+  {
+   "col": "acqgdwl",
+   "description": "Acquired Assets - Goodwill"
+  },
+  {
+   "col": "acqic",
+   "description": "Acquisitions - Current Income Contribution"
+  },
+  {
+   "col": "acqintan",
+   "description": "Acquired Assets - Intangibles"
+  },
+  {
+   "col": "acqinvt",
+   "description": "Acquired Assets - Inventory"
+  },
+  {
+   "col": "acqlntal",
+   "description": "Acquired Loans"
+  },
+  {
+   "col": "acqniintc",
+   "description": "Net Interest Income Contribution"
+  },
+  {
+   "col": "acqppe",
+   "description": "Acquired Assets \\x1A Property, Plant & Equipment"
+  },
+  {
+   "col": "acqsc",
+   "description": "Acquisitions - Current Sales Contribution"
+  },
+  {
+   "col": "act",
+   "description": "Current Assets - Total"
+  },
+  {
+   "col": "afudcc",
+   "description": "Allowance for Funds Used During Construction (Cash Flow)"
+  },
+  {
+   "col": "afudci",
+   "description": "Allowance for Funds Used During Construction (Investing) (Cash Flow)"
+  },
+  {
+   "col": "aldo",
+   "description": "Long-term Assets of Discontinued Operations"
+  },
+  {
+   "col": "am",
+   "description": "Amortization of Intangibles"
+  },
+  {
+   "col": "amc",
+   "description": "Amortization (Cash Flow) - Utility"
+  },
+  {
+   "col": "ano",
+   "description": "Assets Netting & Other Adjustments"
+  },
+  {
+   "col": "ao",
+   "description": "Assets - Other"
+  },
+  {
+   "col": "aocidergl",
+   "description": "Accum Other Comp Inc - Derivatives Unrealized Gain/Loss"
+  },
+  {
+   "col": "aociother",
+   "description": "Accum Other Comp Inc - Other Adjustments"
+  },
+  {
+   "col": "aocipen",
+   "description": "Accum Other Comp Inc - Min Pension Liab Adj"
+  },
+  {
+   "col": "aocisecgl",
+   "description": "Accum Other Comp Inc - Unreal G/L Ret Int in Sec Assets"
+  },
+  {
+   "col": "aodo",
+   "description": "Other Assets excluding Discontinued Operations"
+  },
+  {
+   "col": "aol2",
+   "description": "Assets Level2 (Observable)"
+  },
+  {
+   "col": "aoloch",
+   "description": "Assets and Liabilities - Other - Net Change"
+  },
+  {
+   "col": "aox",
+   "description": "Assets - Other - Sundry"
+  },
+  {
+   "col": "ap",
+   "description": "Accounts Payable - Trade"
+  },
+  {
+   "col": "apalch",
+   "description": "Accounts Payable and Accrued Liabilities - Increase/(Decrease)"
+  },
+  {
+   "col": "aqa",
+   "description": "Acquisition/Merger After-tax"
+  },
+  {
+   "col": "aqc",
+   "description": "Acquisitions"
+  },
+  {
+   "col": "aqd",
+   "description": "Acquisition/Merger Diluted EPS Effect"
+  },
+  {
+   "col": "aqeps",
+   "description": "Acquisition/Merger Basic EPS Effect"
+  },
+  {
+   "col": "aqi",
+   "description": "Acquisitions - Income Contribution"
+  },
+  {
+   "col": "aqp",
+   "description": "Acquisition/Merger Pretax"
+  },
+  {
+   "col": "aqpl1",
+   "description": "Assets Level1 (Quoted Prices)"
+  },
+  {
+   "col": "aqs",
+   "description": "Acquisitions - Sales Contribution"
+  },
+  {
+   "col": "arce",
+   "description": "As Reported Core - After-tax"
+  },
+  {
+   "col": "arced",
+   "description": "As Reported Core - Diluted EPS Effect"
+  },
+  {
+   "col": "arceeps",
+   "description": "As Reported Core - Basic EPS Effect"
+  },
+  {
+   "col": "at",
+   "description": "Assets - Total"
+  },
+  {
+   "col": "aul3",
+   "description": "Assets Level3 (Unobservable)"
+  },
+  {
+   "col": "bast",
+   "description": "Average Short-Term Borrowings"
+  },
+  {
+   "col": "bastr",
+   "description": "Average Short-Term Borrowings Rate"
+  },
+  {
+   "col": "billexce",
+   "description": "Billings in Excess of Cost & Earnings"
+  },
+  {
+   "col": "bkvlps",
+   "description": "Book Value Per Share"
+  },
+  {
+   "col": "capr1",
+   "description": "Risk-Adjusted Capital Ratio - Tier 1"
+  },
+  {
+   "col": "capr3",
+   "description": "Risk-Adjusted Capital Ratio - Combined"
+  },
+  {
+   "col": "caps",
+   "description": "Capital Surplus/Share Premium Reserve"
+  },
+  {
+   "col": "capx",
+   "description": "Capital Expenditures"
+  },
+  {
+   "col": "capxv",
+   "description": "Capital Expend Property, Plant and Equipment Schd V"
+  },
+  {
+   "col": "cb",
+   "description": "Compensating Balance"
+  },
+  {
+   "col": "cbi",
+   "description": "Claims Incurred - Insurance"
+  },
+  {
+   "col": "cdvc",
+   "description": "Cash Dividends on Common Stock (Cash Flow)"
+  },
+  {
+   "col": "ceq",
+   "description": "Common/Ordinary Equity - Total"
+  },
+  {
+   "col": "ceql",
+   "description": "Common Equity - Liquidation Value"
+  },
+  {
+   "col": "ceqt",
+   "description": "Common Equity - Tangible"
+  },
+  {
+   "col": "ch",
+   "description": "Cash"
+  },
+  {
+   "col": "che",
+   "description": "Cash and Short-Term Investments"
+  },
+  {
+   "col": "chech",
+   "description": "Cash and Cash Equivalents - Increase/(Decrease)"
+  },
+  {
+   "col": "ci",
+   "description": "Comprehensive Income - Total"
+  },
+  {
+   "col": "cibegni",
+   "description": "Comp Inc - Beginning Net Income"
+  },
+  {
+   "col": "cicurr",
+   "description": "Comp Inc - Currency Trans Adj"
+  },
+  {
+   "col": "cidergl",
+   "description": "Comp Inc - Derivative Gains/Losses"
+  },
+  {
+   "col": "cimii",
+   "description": "Comprehensive Income - Noncontrolling Interest"
+  },
+  {
+   "col": "ciother",
+   "description": "Comp Inc - Other Adj"
+  },
+  {
+   "col": "cipen",
+   "description": "Comp Inc - Minimum Pension Adj"
+  },
+  {
+   "col": "cisecgl",
+   "description": "Comp Inc - Securities Gains/Losses"
+  },
+  {
+   "col": "citotal",
+   "description": "Comprehensive Income - Parent"
+  },
+  {
+   "col": "cld2",
+   "description": "Capitalized Leases - Due in 2nd Year"
+  },
+  {
+   "col": "cld3",
+   "description": "Capitalized Leases - Due in 3rd Year"
+  },
+  {
+   "col": "cld4",
+   "description": "Capitalized Leases - Due in 4th Year"
+  },
+  {
+   "col": "cld5",
+   "description": "Capitalized Leases - Due in 5th Year"
+  },
+  {
+   "col": "clg",
+   "description": "Contingent Liabilities - Guarantees"
+  },
+  {
+   "col": "cmp",
+   "description": "Commercial Paper"
+  },
+  {
+   "col": "cogs",
+   "description": "Cost of Goods Sold"
+  },
+  {
+   "col": "cshfd",
+   "description": "Common Shares Used to Calc Earnings Per Share - Fully Diluted"
+  },
+  {
+   "col": "cshi",
+   "description": "Common Shares Issued"
+  },
+  {
+   "col": "csho",
+   "description": "Common Shares Outstanding"
+  },
+  {
+   "col": "cshpri",
+   "description": "Common Shares Used to Calculate Earnings Per Share - Basic"
+  },
+  {
+   "col": "cshr",
+   "description": "Common/Ordinary Shareholders"
+  },
+  {
+   "col": "cshrc",
+   "description": "Common Shares Reserved for Conversion - Convertible Debt"
+  },
+  {
+   "col": "cshrp",
+   "description": "Common Shares Reserved for Conversion - Preferred Stock"
+  },
+  {
+   "col": "cshrso",
+   "description": "Common Shares Reserved for Conversion - Stock Options"
+  },
+  {
+   "col": "cshrt",
+   "description": "Common Shares Reserved for Conversion - Total"
+  },
+  {
+   "col": "cshrw",
+   "description": "Common Shares Reserved for Conversion - Warrants and Other"
+  },
+  {
+   "col": "cstk",
+   "description": "Common/Ordinary Stock (Capital)"
+  },
+  {
+   "col": "cstkcv",
+   "description": "Common Stock-Carrying Value"
+  },
+  {
+   "col": "cstke",
+   "description": "Common Stock Equivalents - Dollar Savings"
+  },
+  {
+   "col": "dbi",
+   "description": "Death Benefits - Insurance"
+  },
+  {
+   "col": "dc",
+   "description": "Deferred Charges"
+  },
+  {
+   "col": "dclo",
+   "description": "Debt - Capitalized Lease Obligations"
+  },
+  {
+   "col": "dcom",
+   "description": "Deferred Compensation"
+  },
+  {
+   "col": "dcpstk",
+   "description": "Convertible Debt and Preferred Stock"
+  },
+  {
+   "col": "dcs",
+   "description": "Debt - Consolidated Subsidiary"
+  },
+  {
+   "col": "dcvsr",
+   "description": "Debt - Senior Convertible"
+  },
+  {
+   "col": "dcvsub",
+   "description": "Debt - Subordinated Convertible"
+  },
+  {
+   "col": "dcvt",
+   "description": "Debt - Convertible"
+  },
+  {
+   "col": "dd",
+   "description": "Debt - Debentures"
+  },
+  {
+   "col": "dd1",
+   "description": "Long-Term Debt Due in One Year"
+  },
+  {
+   "col": "dd2",
+   "description": "Debt - Due in 2nd Year"
+  },
+  {
+   "col": "dd3",
+   "description": "Debt - Due in 3rd Year"
+  },
+  {
+   "col": "dd4",
+   "description": "Debt - Due in 4th Year"
+  },
+  {
+   "col": "dd5",
+   "description": "Debt - Due in 5th Year"
+  },
+  {
+   "col": "depc",
+   "description": "Depreciation and Depletion (Cash Flow)"
+  },
+  {
+   "col": "dfs",
+   "description": "Debt - Finance Subsidiary"
+  },
+  {
+   "col": "dfxa",
+   "description": "Depreciation of Tangible Fixed Assets"
+  },
+  {
+   "col": "diladj",
+   "description": "Dilution Adjustment"
+  },
+  {
+   "col": "dilavx",
+   "description": "Dilution Available - Excluding Extraordinary Items"
+  },
+  {
+   "col": "dlc",
+   "description": "Debt in Current Liabilities - Total"
+  },
+  {
+   "col": "dlcch",
+   "description": "Current Debt - Changes"
+  },
+  {
+   "col": "dltis",
+   "description": "Long-Term Debt - Issuance"
+  },
+  {
+   "col": "dlto",
+   "description": "Other Long-term Debt"
+  },
+  {
+   "col": "dltp",
+   "description": "Long-Term Debt - Tied to Prime"
+  },
+  {
+   "col": "dltr",
+   "description": "Long-Term Debt - Reduction"
+  },
+  {
+   "col": "dltt",
+   "description": "Long-Term Debt - Total"
+  },
+  {
+   "col": "dm",
+   "description": "Debt - Mortgages & Other Secured"
+  },
+  {
+   "col": "dn",
+   "description": "Debt - Notes"
+  },
+  {
+   "col": "do",
+   "description": "Discontinued Operations"
+  },
+  {
+   "col": "donr",
+   "description": "Nonrecurring Disc Operations"
+  },
+  {
+   "col": "dp",
+   "description": "Depreciation and Amortization"
+  },
+  {
+   "col": "dpacb",
+   "description": "Depreciation (Accumulated) - Buildings"
+  },
+  {
+   "col": "dpacc",
+   "description": "Depreciation (Accumulated) - Construction in Progress"
+  },
+  {
+   "col": "dpacli",
+   "description": "Depreciation (Accumulated) - Land and Improvements"
+  },
+  {
+   "col": "dpacls",
+   "description": "Depreciation (Accumulated) - Leases"
+  },
+  {
+   "col": "dpacme",
+   "description": "Depreciation (Accumulated) - Machinery and Equipment"
+  },
+  {
+   "col": "dpacnr",
+   "description": "Depreciation (Accumulated) - Natural Resources"
+  },
+  {
+   "col": "dpaco",
+   "description": "Depreciation (Accumulated) - Other"
+  },
+  {
+   "col": "dpacre",
+   "description": "Accumulated Depreciation of RE Property"
+  },
+  {
+   "col": "dpact",
+   "description": "Depreciation, Depletion and Amortization (Accumulated)"
+  },
+  {
+   "col": "dpc",
+   "description": "Depreciation and Amortization (Cash Flow)"
+  },
+  {
+   "col": "dpret",
+   "description": "Depr/Amort of Property"
+  },
+  {
+   "col": "dpvieb",
+   "description": "Depreciation (Accumulated) - Ending Balance (Schedule VI)"
+  },
+  {
+   "col": "dpvio",
+   "description": "Depreciation (Accumulated) - Other Changes (Schedule VI)"
+  },
+  {
+   "col": "dpvir",
+   "description": "Depreciation (Accumulated) - Retirements (Schedule VI)"
+  },
+  {
+   "col": "drc",
+   "description": "Deferred Revenue - Current"
+  },
+  {
+   "col": "drlt",
+   "description": "Deferred Revenue - Long-term"
+  },
+  {
+   "col": "ds",
+   "description": "Debt-Subordinated"
+  },
+  {
+   "col": "dtea",
+   "description": "Extinguishment of Debt After-tax"
+  },
+  {
+   "col": "dted",
+   "description": "Extinguishment of Debt Diluted EPS Effect"
+  },
+  {
+   "col": "dteeps",
+   "description": "Extinguishment of Debt Basic EPS Effect"
+  },
+  {
+   "col": "dtep",
+   "description": "Extinguishment of Debt Pretax"
+  },
+  {
+   "col": "dudd",
+   "description": "Debt - Unamortized Debt Discount and Other"
+  },
+  {
+   "col": "dv",
+   "description": "Cash Dividends (Cash Flow)"
+  },
+  {
+   "col": "dvc",
+   "description": "Dividends Common/Ordinary"
+  },
+  {
+   "col": "dvp",
+   "description": "Dividends - Preferred/Preference"
+  },
+  {
+   "col": "dvpa",
+   "description": "Preferred Dividends in Arrears"
+  },
+  {
+   "col": "dvpibb",
+   "description": "Depreciation (Accumulated) - Beginning Balance (Schedule VI)"
+  },
+  {
+   "col": "dvt",
+   "description": "Dividends - Total"
+  },
+  {
+   "col": "dxd2",
+   "description": "Debt (excl Capitalized Leases) - Due in 2nd Year"
+  },
+  {
+   "col": "dxd3",
+   "description": "Debt (excl Capitalized Leases) - Due in 3rd Year"
+  },
+  {
+   "col": "dxd4",
+   "description": "Debt (excl Capitalized Leases) - Due in 4th Year"
+  },
+  {
+   "col": "dxd5",
+   "description": "Debt (excl Capitalized Leases) - Due in 5th Year"
+  },
+  {
+   "col": "ebit",
+   "description": "Earnings Before Interest and Taxes"
+  },
+  {
+   "col": "ebitda",
+   "description": "Earnings Before Interest"
+  },
+  {
+   "col": "emp",
+   "description": "Employees"
+  },
+  {
+   "col": "epsfi",
+   "description": "Earnings Per Share (Diluted) - Including Extraordinary Items"
+  },
+  {
+   "col": "epsfx",
+   "description": "Earnings Per Share (Diluted) - Excluding Extraordinary Items"
+  },
+  {
+   "col": "epspi",
+   "description": "Earnings Per Share (Basic) - Including Extraordinary Items"
+  },
+  {
+   "col": "epspx",
+   "description": "Earnings Per Share (Basic) - Excluding Extraordinary Items"
+  },
+  {
+   "col": "esopct",
+   "description": "Common ESOP Obligation - Total"
+  },
+  {
+   "col": "esopdlt",
+   "description": "ESOP Debt - Long Term"
+  },
+  {
+   "col": "esopnr",
+   "description": "Preferred ESOP Obligation - Non-Redeemable"
+  },
+  {
+   "col": "esopr",
+   "description": "Preferred ESOP Obligation - Redeemable"
+  },
+  {
+   "col": "esopt",
+   "description": "Preferred ESOP Obligation - Total"
+  },
+  {
+   "col": "esub",
+   "description": "Equity in Earnings - Unconsolidated Subsidiaries"
+  },
+  {
+   "col": "esubc",
+   "description": "Equity in Net Loss - Earnings"
+  },
+  {
+   "col": "exre",
+   "description": "Exchange Rate Effect"
+  },
+  {
+   "col": "fatb",
+   "description": "Property, Plant, and Equipment - Buildings at Cost"
+  },
+  {
+   "col": "fatc",
+   "description": "Property, Plant, and Equipment - Construction in Progress at Cost"
+  },
+  {
+   "col": "fate",
+   "description": "Property, Plant, and Equipment - Machinery and Equipment at Cost"
+  },
+  {
+   "col": "fatl",
+   "description": "Property, Plant, and Equipment - Leases at Cost"
+  },
+  {
+   "col": "fatn",
+   "description": "Property, Plant, and Equipment - Natural Resources at Cost"
+  },
+  {
+   "col": "fato",
+   "description": "Property, Plant, and Equipment - Other at Cost"
+  },
+  {
+   "col": "fatp",
+   "description": "Property, Plant, and Equipment - Land and Improvements at Cost"
+  },
+  {
+   "col": "fca",
+   "description": "Foreign Exchange Income (Loss)"
+  },
+  {
+   "col": "ffo",
+   "description": "Funds From Operations (REIT)"
+  },
+  {
+   "col": "fiao",
+   "description": "Financing Activities - Other"
+  },
+  {
+   "col": "fincf",
+   "description": "Financing Activities - Net Cash Flow"
+  },
+  {
+   "col": "fopo",
+   "description": "Funds from Operations - Other"
+  },
+  {
+   "col": "fopox",
+   "description": "Funds from Operations - Other excluding Option Tax Benefit"
+  },
+  {
+   "col": "fopt",
+   "description": "Funds From Operations - Total"
+  },
+  {
+   "col": "fsrco",
+   "description": "Sources of Funds - Other"
+  },
+  {
+   "col": "fsrct",
+   "description": "Sources of Funds - Total"
+  },
+  {
+   "col": "fuseo",
+   "description": "Uses of Funds - Other"
+  },
+  {
+   "col": "fuset",
+   "description": "Uses of Funds - Total"
+  },
+  {
+   "col": "gdwl",
+   "description": "Goodwill"
+  },
+  {
+   "col": "gdwlam",
+   "description": "Goodwill Amortization"
+  },
+  {
+   "col": "gdwlia",
+   "description": "Impairments of Goodwill After-tax"
+  },
+  {
+   "col": "gdwlid",
+   "description": "Impairments of Goodwill Diluted EPS Effect"
+  },
+  {
+   "col": "gdwlieps",
+   "description": "Impairments of Goodwill Basic EPS Effect"
+  },
+  {
+   "col": "gdwlip",
+   "description": "Impairments of Goodwill Pretax"
+  },
+  {
+   "col": "gla",
+   "description": "Gain/Loss After-tax"
+  },
+  {
+   "col": "glcea",
+   "description": "Gain/Loss on Sale (Core Earnings Adjusted) After-tax"
+  },
+  {
+   "col": "glced",
+   "description": "Gain/Loss on Sale (Core Earnings Adjusted) Diluted EPS"
+  },
+  {
+   "col": "glceeps",
+   "description": "Gain/Loss on Sale (Core Earnings Adjusted) Basic EPS Effect"
+  },
+  {
+   "col": "glcep",
+   "description": "Gain/Loss on Sale (Core Earnings Adjusted) Pretax"
+  },
+  {
+   "col": "gld",
+   "description": "Gain/Loss Diluted EPS Effect"
+  },
+  {
+   "col": "gleps",
+   "description": "Gain/Loss Basic EPS Effect"
+  },
+  {
+   "col": "glp",
+   "description": "Gain/Loss Pretax"
+  },
+  {
+   "col": "gp",
+   "description": "Gross Profit (Loss)"
+  },
+  {
+   "col": "hedgegl",
+   "description": "Gain/Loss on Ineffective Hedges"
+  },
+  {
+   "col": "ib",
+   "description": "Income Before Extraordinary Items"
+  },
+  {
+   "col": "ibadj",
+   "description": "Income Before Extraordinary Items - Adjusted for Common Stock Equivalents"
+  },
+  {
+   "col": "ibc",
+   "description": "Income Before Extraordinary Items (Cash Flow)"
+  },
+  {
+   "col": "ibcom",
+   "description": "Income Before Extraordinary Items - Available for Common"
+  },
+  {
+   "col": "ibmii",
+   "description": "Income before Extraordinary Items and Noncontrolling Interests"
+  },
+  {
+   "col": "icapt",
+   "description": "Invested Capital - Total"
+  },
+  {
+   "col": "idit",
+   "description": "Interest and Related Income - Total"
+  },
+  {
+   "col": "intan",
+   "description": "Intangible Assets - Total"
+  },
+  {
+   "col": "intano",
+   "description": "Other Intangibles"
+  },
+  {
+   "col": "intc",
+   "description": "Interest Capitalized"
+  },
+  {
+   "col": "intpn",
+   "description": "Interest Paid - Net"
+  },
+  {
+   "col": "invch",
+   "description": "Inventory - Decrease (Increase)"
+  },
+  {
+   "col": "invfg",
+   "description": "Inventories - Finished Goods"
+  },
+  {
+   "col": "invo",
+   "description": "Inventories - Other"
+  },
+  {
+   "col": "invrm",
+   "description": "Inventories - Raw Materials"
+  },
+  {
+   "col": "invt",
+   "description": "Inventories - Total"
+  },
+  {
+   "col": "invwip",
+   "description": "Inventories - Work In Process"
+  },
+  {
+   "col": "ipti",
+   "description": "Insurance Premiums - Total (Insurance)"
+  },
+  {
+   "col": "irent",
+   "description": "Rental Income"
+  },
+  {
+   "col": "itcb",
+   "description": "Investment Tax Credit (Balance Sheet)"
+  },
+  {
+   "col": "itcc",
+   "description": "Investment Tax Credit - Net (Cash Flow) - Utility"
+  },
+  {
+   "col": "itci",
+   "description": "Investment Tax Credit (Income Account)"
+  },
+  {
+   "col": "ivaco",
+   "description": "Investing Activities - Other"
+  },
+  {
+   "col": "ivaeq",
+   "description": "Investment and Advances - Equity"
+  },
+  {
+   "col": "ivao",
+   "description": "Investment and Advances - Other"
+  },
+  {
+   "col": "ivch",
+   "description": "Increase in Investments"
+  },
+  {
+   "col": "ivi",
+   "description": "Investment Income - Total (Insurance)"
+  },
+  {
+   "col": "ivncf",
+   "description": "Investing Activities - Net Cash Flow"
+  },
+  {
+   "col": "ivst",
+   "description": "Short-Term Investments - Total"
+  },
+  {
+   "col": "ivstch",
+   "description": "Short-Term Investments - Change"
+  },
+  {
+   "col": "lco",
+   "description": "Current Liabilities - Other - Total"
+  },
+  {
+   "col": "lcox",
+   "description": "Current Liabilities - Other - Sundry"
+  },
+  {
+   "col": "lcoxdr",
+   "description": "Current Liabilities - Other - Excluding Deferred Revenue"
+  },
+  {
+   "col": "lct",
+   "description": "Current Liabilities - Total"
+  },
+  {
+   "col": "lifr",
+   "description": "LIFO Reserve"
+  },
+  {
+   "col": "lno",
+   "description": "Liabilities Netting & Other Adjustments"
+  },
+  {
+   "col": "lo",
+   "description": "Liabilities - Other - Total"
+  },
+  {
+   "col": "lol2",
+   "description": "Liabilities Level2 (Observable)"
+  },
+  {
+   "col": "loxdr",
+   "description": "Liabilities - Other - Excluding Deferred Revenue"
+  },
+  {
+   "col": "lqpl1",
+   "description": "Liabilities Level1 (Quoted Prices)"
+  },
+  {
+   "col": "lse",
+   "description": "Liabilities and Stockholders Equity - Total"
+  },
+  {
+   "col": "lt",
+   "description": "Liabilities - Total"
+  },
+  {
+   "col": "lul3",
+   "description": "Liabilities Level3 (Unobservable)"
+  },
+  {
+   "col": "mib",
+   "description": "Noncontrolling Interest (Balance Sheet)"
+  },
+  {
+   "col": "mibn",
+   "description": "Noncontrolling Interests - Nonredeemable - Balance Sheet"
+  },
+  {
+   "col": "mibt",
+   "description": "Noncontrolling Interests - Total - Balance Sheet"
+  },
+  {
+   "col": "mii",
+   "description": "Noncontrolling Interest (Income Account)"
+  },
+  {
+   "col": "mrc1",
+   "description": "Rental Commitments - Minimum - 1st Year"
+  },
+  {
+   "col": "mrc2",
+   "description": "Rental Commitments - Minimum - 2nd Year"
+  },
+  {
+   "col": "mrc3",
+   "description": "Rental Commitments - Minimum - 3rd Year"
+  },
+  {
+   "col": "mrc4",
+   "description": "Rental Commitments - Minimum - 4th Year"
+  },
+  {
+   "col": "mrc5",
+   "description": "Rental Commitments - Minimum - 5th Year"
+  },
+  {
+   "col": "mrct",
+   "description": "Rental Commitments - Minimum - 5 Year Total"
+  },
+  {
+   "col": "mrcta",
+   "description": "Thereafter Portion of Leases"
+  },
+  {
+   "col": "msa",
+   "description": "Marketable Securities Adjustment"
+  },
+  {
+   "col": "nco",
+   "description": "Net Charge-Offs"
+  },
+  {
+   "col": "ni",
+   "description": "Net Income (Loss)"
+  },
+  {
+   "col": "niadj",
+   "description": "Net Income Adjusted for Common/Ordinary Stock (Capital) Equivalents"
+  },
+  {
+   "col": "nieci",
+   "description": "Net Income Effect Capitalized Interest"
+  },
+  {
+   "col": "niintpfc",
+   "description": "Pro Forma Net Interest Income - Current"
+  },
+  {
+   "col": "niintpfp",
+   "description": "Pro Forma Net Interest Income - Prior"
+  },
+  {
+   "col": "niit",
+   "description": "Net Interest Income (Tax Equivalent)"
+  },
+  {
+   "col": "nim",
+   "description": "Net Interest Margin"
+  },
+  {
+   "col": "nipfc",
+   "description": "Pro Forma Net Income - Current"
+  },
+  {
+   "col": "nipfp",
+   "description": "Pro Forma Net Income - Prior"
+  },
+  {
+   "col": "nopi",
+   "description": "Nonoperating Income (Expense)"
+  },
+  {
+   "col": "nopio",
+   "description": "Nonoperating Income (Expense) - Other"
+  },
+  {
+   "col": "np",
+   "description": "Notes Payable - Short-Term Borrowings"
+  },
+  {
+   "col": "npat",
+   "description": "Nonperforming Assets - Total"
+  },
+  {
+   "col": "nrtxt",
+   "description": "Nonrecurring Income Taxes After-tax"
+  },
+  {
+   "col": "nrtxtd",
+   "description": "Nonrecurring Income Tax Diluted EPS Effect"
+  },
+  {
+   "col": "nrtxteps",
+   "description": "Nonrecurring Income Tax Basic EPS Effect"
+  },
+  {
+   "col": "oancf",
+   "description": "Operating Activities - Net Cash Flow"
+  },
+  {
+   "col": "ob",
+   "description": "Order Backlog"
+  },
+  {
+   "col": "oiadp",
+   "description": "Operating Income After Depreciation"
+  },
+  {
+   "col": "oibdp",
+   "description": "Operating Income Before Depreciation"
+  },
+  {
+   "col": "opeps",
+   "description": "Earnings Per Share from Operations"
+  },
+  {
+   "col": "oprepsx",
+   "description": "Earnings Per Share - Diluted - from Operations"
+  },
+  {
+   "col": "optca",
+   "description": "Options - Cancelled (-)"
+  },
+  {
+   "col": "optdr",
+   "description": "Dividend Rate - Assumption (%)"
+  },
+  {
+   "col": "optex",
+   "description": "Options Exercisable (000)"
+  },
+  {
+   "col": "optexd",
+   "description": "Options - Exercised (-)"
+  },
+  {
+   "col": "optfvgr",
+   "description": "Options - Fair Value of Options Granted"
+  },
+  {
+   "col": "optgr",
+   "description": "Options - Granted"
+  },
+  {
+   "col": "optlife",
+   "description": "Life of Options - Assumption (# yrs)"
+  },
+  {
+   "col": "optosby",
+   "description": "Options Outstanding - Beg of Year"
+  },
+  {
+   "col": "optosey",
+   "description": "Options Outstanding - End of Year"
+  },
+  {
+   "col": "optprcby",
+   "description": "Options Outstanding Beg of Year - Price"
+  },
+  {
+   "col": "optprcca",
+   "description": "Options Cancelled - Price"
+  },
+  {
+   "col": "optprcex",
+   "description": "Options Exercised - Price"
+  },
+  {
+   "col": "optprcey",
+   "description": "Options Outstanding End of Year - Price"
+  },
+  {
+   "col": "optprcgr",
+   "description": "Options Granted - Price"
+  },
+  {
+   "col": "optprcwa",
+   "description": "Options Exercisable - Weighted Avg Price"
+  },
+  {
+   "col": "optrfr",
+   "description": "Risk Free Rate - Assumption (%)"
+  },
+  {
+   "col": "optvol",
+   "description": "Volatility - Assumption (%)"
+  },
+  {
+   "col": "pdvc",
+   "description": "Cash Dividends on Preferred/Preference Stock (Cash Flow)"
+  },
+  {
+   "col": "pi",
+   "description": "Pretax Income"
+  },
+  {
+   "col": "pidom",
+   "description": "Pretax Income - Domestic"
+  },
+  {
+   "col": "pifo",
+   "description": "Pretax Income - Foreign"
+  },
+  {
+   "col": "pll",
+   "description": "Provision for Loan/Asset Losses"
+  },
+  {
+   "col": "pnca",
+   "description": "Core Pension Adjustment"
+  },
+  {
+   "col": "pncad",
+   "description": "Core Pension Adjustment Diluted EPS Effect"
+  },
+  {
+   "col": "pncaeps",
+   "description": "Core Pension Adjustment Basic EPS Effect"
+  },
+  {
+   "col": "pncia",
+   "description": "Core Pension Interest Adjustment After-tax"
+  },
+  {
+   "col": "pncid",
+   "description": "Core Pension Interest Adjustment Diluted EPS Effect"
+  },
+  {
+   "col": "pncieps",
+   "description": "Core Pension Interest Adjustment Basic EPS Effect"
+  },
+  {
+   "col": "pncip",
+   "description": "Core Pension Interest Adjustment Pretax"
+  },
+  {
+   "col": "pncwia",
+   "description": "Core Pension w/o Interest Adjustment After-tax"
+  },
+  {
+   "col": "pncwid",
+   "description": "Core Pension w/o Interest Adjustment Diluted EPS Effect"
+  },
+  {
+   "col": "pncwieps",
+   "description": "Core Pension w/o Interest Adjustment Basic EPS Effect"
+  },
+  {
+   "col": "pncwip",
+   "description": "Core Pension w/o Interest Adjustment Pretax"
+  },
+  {
+   "col": "pnrsho",
+   "description": "Nonred Pfd Shares Outs (000)"
+  },
+  {
+   "col": "ppegt",
+   "description": "Property, Plant and Equipment - Total (Gross)"
+  },
+  {
+   "col": "ppenb",
+   "description": "Property, Plant, and Equipment - Buildings (Net)"
+  },
+  {
+   "col": "ppenc",
+   "description": "Property, Plant, and Equipment - Construction in Progress (Net)"
+  },
+  {
+   "col": "ppenli",
+   "description": "Property, Plant, and Equipment - Land and Improvements (Net)"
+  },
+  {
+   "col": "ppenls",
+   "description": "Property, Plant, and Equipment - Leases (Net)"
+  },
+  {
+   "col": "ppenme",
+   "description": "Property, Plant, and Equipment - Machinery and Equipment (Net)"
+  },
+  {
+   "col": "ppennr",
+   "description": "Property, Plant, and Equipment - Natural Resources (Net)"
+  },
+  {
+   "col": "ppeno",
+   "description": "Property, Plant, and Equipment - Other (Net)"
+  },
+  {
+   "col": "ppent",
+   "description": "Property, Plant and Equipment - Total (Net)"
+  },
+  {
+   "col": "ppevbb",
+   "description": "Property, Plant and Equipment - Beginning Balance (Schedule V)"
+  },
+  {
+   "col": "ppeveb",
+   "description": "Property, Plant, and Equipment - Ending Balance (Schedule V)"
+  },
+  {
+   "col": "ppevo",
+   "description": "Property, Plant, and Equipment - Other Changes (Schedule V)"
+  },
+  {
+   "col": "ppevr",
+   "description": "Property, Plant and Equipment - Retirements (Schedule V)"
+  },
+  {
+   "col": "prca",
+   "description": "Core Post Retirement Adjustment"
+  },
+  {
+   "col": "prcad",
+   "description": "Core Post Retirement Adjustment Diluted EPS Effect"
+  },
+  {
+   "col": "prcaeps",
+   "description": "Core Post Retirement Adjustment Basic EPS Effect"
+  },
+  {
+   "col": "prsho",
+   "description": "Redeem Pfd Shares Outs (000)"
+  },
+  {
+   "col": "prstkc",
+   "description": "Purchase of Common and Preferred Stock"
+  },
+  {
+   "col": "prstkcc",
+   "description": "Purchase of Common Stock (Cash Flow)"
+  },
+  {
+   "col": "prstkpc",
+   "description": "Purchase of Preferred/Preference Stock (Cash Flow)"
+  },
+  {
+   "col": "pstk",
+   "description": "Preferred/Preference Stock (Capital) - Total"
+  },
+  {
+   "col": "pstkc",
+   "description": "Preferred Stock - Convertible"
+  },
+  {
+   "col": "pstkl",
+   "description": "Preferred Stock - Liquidating Value"
+  },
+  {
+   "col": "pstkn",
+   "description": "Preferred/Preference Stock - Nonredeemable"
+  },
+  {
+   "col": "pstkr",
+   "description": "Preferred/Preference Stock - Redeemable"
+  },
+  {
+   "col": "pstkrv",
+   "description": "Preferred Stock - Redemption Value"
+  },
+  {
+   "col": "rca",
+   "description": "Restructuring Costs After-tax"
+  },
+  {
+   "col": "rcd",
+   "description": "Restructuring Costs Diluted EPS Effect"
+  },
+  {
+   "col": "rceps",
+   "description": "Restructuring Costs Basic EPS Effect"
+  },
+  {
+   "col": "rcp",
+   "description": "Restructuring Costs Pretax"
+  },
+  {
+   "col": "rdip",
+   "description": "In Process R&D Expense"
+  },
+  {
+   "col": "rdipa",
+   "description": "In Process R&D Expense After-tax"
+  },
+  {
+   "col": "rdipd",
+   "description": "In Process R&D Expense Diluted EPS Effect"
+  },
+  {
+   "col": "rdipeps",
+   "description": "In Process R&D Expense Basic EPS Effect"
+  },
+  {
+   "col": "re",
+   "description": "Retained Earnings"
+  },
+  {
+   "col": "rea",
+   "description": "Retained Earnings - Restatement"
+  },
+  {
+   "col": "reajo",
+   "description": "Retained Earnings - Other Adjustments"
+  },
+  {
+   "col": "recch",
+   "description": "Accounts Receivable - Decrease (Increase)"
+  },
+  {
+   "col": "recco",
+   "description": "Receivables - Current - Other"
+  },
+  {
+   "col": "recd",
+   "description": "Receivables - Estimated Doubtful"
+  },
+  {
+   "col": "rect",
+   "description": "Receivables - Total"
+  },
+  {
+   "col": "recta",
+   "description": "Retained Earnings - Cumulative Translation Adjustment"
+  },
+  {
+   "col": "rectr",
+   "description": "Receivables - Trade"
+  },
+  {
+   "col": "recub",
+   "description": "Unbilled Receivables"
+  },
+  {
+   "col": "ret",
+   "description": "Total RE Property"
+  },
+  {
+   "col": "reuna",
+   "description": "Retained Earnings - Unadjusted"
+  },
+  {
+   "col": "reunr",
+   "description": "Retained Earnings - Unrestricted"
+  },
+  {
+   "col": "revt",
+   "description": "Revenue - Total"
+  },
+  {
+   "col": "rll",
+   "description": "Reserve for Loan/Asset Losses"
+  },
+  {
+   "col": "rra",
+   "description": "Reversal - Restructruring/Acquisition Aftertax"
+  },
+  {
+   "col": "rrd",
+   "description": "Reversal - Restructuring/Acq Diluted EPS Effect"
+  },
+  {
+   "col": "rreps",
+   "description": "Reversal - Restructuring/Acq Basic EPS Effect"
+  },
+  {
+   "col": "rrp",
+   "description": "Reversal - Restructruring/Acquisition Pretax"
+  },
+  {
+   "col": "sale",
+   "description": "Sales/Turnover (Net)"
+  },
+  {
+   "col": "salepfc",
+   "description": "Pro Forma Net Sales - Current Year"
+  },
+  {
+   "col": "salepfp",
+   "description": "Pro Forma Net Sales - Prior Year"
+  },
+  {
+   "col": "scf",
+   "description": "Cash Flow Format"
+  },
+  {
+   "col": "scstkc",
+   "description": "Sale of Common Stock (Cash Flow)"
+  },
+  {
+   "col": "seq",
+   "description": "Stockholders Equity - Parent"
+  },
+  {
+   "col": "seqo",
+   "description": "Other Stockholders- Equity Adjustments"
+  },
+  {
+   "col": "seta",
+   "description": "Settlement (Litigation/Insurance) After-tax"
+  },
+  {
+   "col": "setd",
+   "description": "Settlement (Litigation/Insurance) Diluted EPS Effect"
+  },
+  {
+   "col": "seteps",
+   "description": "Settlement (Litigation/Insurance) Basic EPS Effect"
+  },
+  {
+   "col": "setp",
+   "description": "Settlement (Litigation/Insurance) Pretax"
+  },
+  {
+   "col": "siv",
+   "description": "Sale of Investments"
+  },
+  {
+   "col": "spce",
+   "description": "S&P Core Earnings"
+  },
+  {
+   "col": "spced",
+   "description": "S&P Core Earnings EPS Diluted"
+  },
+  {
+   "col": "spceeps",
+   "description": "S&P Core Earnings EPS Basic"
+  },
+  {
+   "col": "spi",
+   "description": "Special Items"
+  },
+  {
+   "col": "spid",
+   "description": "Other Special Items Diluted EPS Effect"
+  },
+  {
+   "col": "spieps",
+   "description": "Other Special Items Basic EPS Effect"
+  },
+  {
+   "col": "spioa",
+   "description": "Other Special Items After-tax"
+  },
+  {
+   "col": "spiop",
+   "description": "Other Special Items Pretax"
+  },
+  {
+   "col": "sppe",
+   "description": "Sale of Property"
+  },
+  {
+   "col": "sppiv",
+   "description": "Sale of Property, Plant and Equipment and Investments - Gain (Loss)"
+  },
+  {
+   "col": "spstkc",
+   "description": "Sale of Preferred/Preference Stock (Cash Flow)"
+  },
+  {
+   "col": "src",
+   "description": "Source Document"
+  },
+  {
+   "col": "sret",
+   "description": "Gain/Loss on Sale of Property"
+  },
+  {
+   "col": "sstk",
+   "description": "Sale of Common and Preferred Stock"
+  },
+  {
+   "col": "stkco",
+   "description": "Stock Compensation Expense"
+  },
+  {
+   "col": "stkcpa",
+   "description": "After-tax stock compensation"
+  },
+  {
+   "col": "tdc",
+   "description": "Deferred Income Taxes - Net (Cash Flow)"
+  },
+  {
+   "col": "teq",
+   "description": "Stockholders Equity - Total"
+  },
+  {
+   "col": "tfva",
+   "description": "Total Fair Value Assets"
+  },
+  {
+   "col": "tfvce",
+   "description": "Total Fair Value Changes including Earnings"
+  },
+  {
+   "col": "tfvl",
+   "description": "Total Fair Value Liabilities"
+  },
+  {
+   "col": "tie",
+   "description": "Interest Expense - Total (Financial Services)"
+  },
+  {
+   "col": "tii",
+   "description": "Interest Income - Total (Financial Services)"
+  },
+  {
+   "col": "tlcf",
+   "description": "Tax Loss Carry Forward"
+  },
+  {
+   "col": "tsafc",
+   "description": "Total Sources/Applications of Funds (Cash Flow)"
+  },
+  {
+   "col": "tstk",
+   "description": "Treasury Stock - Total (All Capital)"
+  },
+  {
+   "col": "tstkc",
+   "description": "Treasury Stock - Common"
+  },
+  {
+   "col": "tstkme",
+   "description": "Treasury Stock Book Value - Memo Entry"
+  },
+  {
+   "col": "tstkn",
+   "description": "Treasury Stock - Number of Common Shares"
+  },
+  {
+   "col": "tstkp",
+   "description": "Treasury Stock - Preferrred"
+  },
+  {
+   "col": "txach",
+   "description": "Income Taxes - Accrued - Increase/(Decrease)"
+  },
+  {
+   "col": "txbco",
+   "description": "Excess Tax Benefit Stock Options - Cash Flow Operating"
+  },
+  {
+   "col": "txbcof",
+   "description": "Excess Tax Benefit of Stock Options - Cash Flow Financing"
+  },
+  {
+   "col": "txc",
+   "description": "Income Taxes - Current"
+  },
+  {
+   "col": "txdb",
+   "description": "Deferred Taxes (Balance Sheet)"
+  },
+  {
+   "col": "txdba",
+   "description": "Deferred Tax Asset - Long Term"
+  },
+  {
+   "col": "txdbca",
+   "description": "Deferred Tax Asset - Current"
+  },
+  {
+   "col": "txdbcl",
+   "description": "Deferred Tax Liability - Current"
+  },
+  {
+   "col": "txdc",
+   "description": "Deferred Taxes (Cash Flow)"
+  },
+  {
+   "col": "txdfed",
+   "description": "Deferred Taxes-Federal"
+  },
+  {
+   "col": "txdfo",
+   "description": "Deferred Taxes-Foreign"
+  },
+  {
+   "col": "txdi",
+   "description": "Income Taxes - Deferred"
+  },
+  {
+   "col": "txditc",
+   "description": "Deferred Taxes and Investment Tax Credit"
+  },
+  {
+   "col": "txds",
+   "description": "Deferred Taxes-State"
+  },
+  {
+   "col": "txfed",
+   "description": "Income Taxes - Federal"
+  },
+  {
+   "col": "txfo",
+   "description": "Income Taxes - Foreign"
+  },
+  {
+   "col": "txndb",
+   "description": "Net Deferred Tax Asset (Liab) - Total"
+  },
+  {
+   "col": "txndba",
+   "description": "Net Deferred Tax Asset"
+  },
+  {
+   "col": "txndbl",
+   "description": "Net Deferred Tax Liability"
+  },
+  {
+   "col": "txndbr",
+   "description": "Deferred Tax Residual"
+  },
+  {
+   "col": "txo",
+   "description": "Income Taxes - Other"
+  },
+  {
+   "col": "txp",
+   "description": "Income Taxes Payable"
+  },
+  {
+   "col": "txpd",
+   "description": "Income Taxes Paid"
+  },
+  {
+   "col": "txr",
+   "description": "Income Tax Refund"
+  },
+  {
+   "col": "txs",
+   "description": "Income Taxes - State"
+  },
+  {
+   "col": "txt",
+   "description": "Income Taxes - Total"
+  },
+  {
+   "col": "txtubadjust",
+   "description": "Other Unrecog Tax Benefit Adj."
+  },
+  {
+   "col": "txtubbegin",
+   "description": "Unrecog. Tax Benefits - Beg of Year"
+  },
+  {
+   "col": "txtubend",
+   "description": "Unrecog. Tax Benefits - End of Year"
+  },
+  {
+   "col": "txtubmax",
+   "description": "Chg. In Unrecog. Tax Benefits - Max"
+  },
+  {
+   "col": "txtubmin",
+   "description": "Chg. In Unrecog. Tax Benefits - Min"
+  },
+  {
+   "col": "txtubposdec",
+   "description": "Decrease- Current Tax Positions"
+  },
+  {
+   "col": "txtubposinc",
+   "description": "Increase- Current Tax Positions"
+  },
+  {
+   "col": "txtubpospdec",
+   "description": "Decrease- Prior Tax Positions"
+  },
+  {
+   "col": "txtubpospinc",
+   "description": "Increase- Prior Tax Positions"
+  },
+  {
+   "col": "txtubsettle",
+   "description": "Settlements with Tax Authorities"
+  },
+  {
+   "col": "txtubsoflimit",
+   "description": "Lapse of Statute of Limitations"
+  },
+  {
+   "col": "txtubxintbs",
+   "description": "Interest & Penalties Accrued - B/S"
+  },
+  {
+   "col": "txtubxintis",
+   "description": "Interest & Penalties Reconized - I/S"
+  },
+  {
+   "col": "txw",
+   "description": "Excise Taxes"
+  },
+  {
+   "col": "uaoloch",
+   "description": "Other Assets and Liabilities - Net Change (Statement of Cash Flows)"
+  },
+  {
+   "col": "uaox",
+   "description": "Other Assets - Utility"
+  },
+  {
+   "col": "uapt",
+   "description": "Accounts Payable - Utility"
+  },
+  {
+   "col": "ucaps",
+   "description": "Paid in Capital - Other"
+  },
+  {
+   "col": "uccons",
+   "description": "Contributions in Aid of Construction"
+  },
+  {
+   "col": "uceq",
+   "description": "Common Equity Total - Utility"
+  },
+  {
+   "col": "ucustad",
+   "description": "Customer Advances for Construction"
+  },
+  {
+   "col": "udcopres",
+   "description": "Deferred Credits and Operating Reserves - Other"
+  },
+  {
+   "col": "udd",
+   "description": "Debt (Debentures)"
+  },
+  {
+   "col": "udfcc",
+   "description": "Deferred Fuel - Increase (Decrease) (Statement of Cash Flows)"
+  },
+  {
+   "col": "udmb",
+   "description": "Debt (Mortgage Bonds) - Utility"
+  },
+  {
+   "col": "udolt",
+   "description": "Debt (Other Long-Term) - Utility"
+  },
+  {
+   "col": "udpco",
+   "description": "Debt (Pollution Control Obligations) - Utility"
+  },
+  {
+   "col": "udpfa",
+   "description": "Depreciation of Fixed Assets"
+  },
+  {
+   "col": "udvp",
+   "description": "Preferred Dividend Requirements"
+  },
+  {
+   "col": "ufretsd",
+   "description": "Funds for Retirement of Securities and Short-Term Debt (Cash Flow)"
+  },
+  {
+   "col": "ugi",
+   "description": "Gross Income (Income Before Interest Charges)"
+  },
+  {
+   "col": "uinvt",
+   "description": "Inventories - Utility"
+  },
+  {
+   "col": "ulcm",
+   "description": "Current Liabilities - Miscellaneous"
+  },
+  {
+   "col": "ulco",
+   "description": "Current Liabilities - Other - Utility"
+  },
+  {
+   "col": "uniami",
+   "description": "Net Income before Extraordinary Items and after Noncontrolling Interest"
+  },
+  {
+   "col": "unopinc",
+   "description": "Nonoperating Income (Net) - Other"
+  },
+  {
+   "col": "unwcc",
+   "description": "Working Capital (Use) - Increase (Decrease) (Cash Flow)"
+  },
+  {
+   "col": "uois",
+   "description": "Other Internal Sources - Net (Cash Flow)"
+  },
+  {
+   "col": "uopi",
+   "description": "Operating Income - Total - Utility"
+  },
+  {
+   "col": "uopres",
+   "description": "Operating Reserves"
+  },
+  {
+   "col": "upd",
+   "description": "Update Code"
+  },
+  {
+   "col": "updvp",
+   "description": "Preference Dividend Requirements*"
+  },
+  {
+   "col": "upmcstk",
+   "description": "Premium on Common Stock*"
+  },
+  {
+   "col": "upmpf",
+   "description": "Premium on Preferred Stock*"
+  },
+  {
+   "col": "upmpfs",
+   "description": "Premium on Preference Stock*"
+  },
+  {
+   "col": "upmsubp",
+   "description": "Premium on Subsidiary Preferred Stock*"
+  },
+  {
+   "col": "upstk",
+   "description": "Preferred Stock at Carrying Value"
+  },
+  {
+   "col": "upstkc",
+   "description": "Preference Stock at Carrying Value*"
+  },
+  {
+   "col": "upstksf",
+   "description": "Preferred/Preference Stock Sinking Fund Requirement"
+  },
+  {
+   "col": "urect",
+   "description": "Receivables (Net)"
+  },
+  {
+   "col": "urectr",
+   "description": "Accounts Receivable - Trade - Utility"
+  },
+  {
+   "col": "urevub",
+   "description": "Accrued Unbilled Revenues (Balance Sheet)"
+  },
+  {
+   "col": "uspi",
+   "description": "Special Items"
+  },
+  {
+   "col": "ustdnc",
+   "description": "Short-Term Debt - Decrease (Increase) (Cash Flow)"
+  },
+  {
+   "col": "usubdvp",
+   "description": "Subsidiary Preferred Dividends"
+  },
+  {
+   "col": "usubpstk",
+   "description": "Subsidiary Preferred Stock at Carrying Value"
+  },
+  {
+   "col": "utfdoc",
+   "description": "Total Funds From Operations (Cash Flow)"
+  },
+  {
+   "col": "utfosc",
+   "description": "Total Funds from Outside Sources (Cash Flow)"
+  },
+  {
+   "col": "utme",
+   "description": "Maintenance Expense - Total"
+  },
+  {
+   "col": "utxfed",
+   "description": "Current Taxes - Federal (Operating)"
+  },
+  {
+   "col": "uwkcapc",
+   "description": "Working Capital (Source) - Decrease (Increase) (Cash Flow)"
+  },
+  {
+   "col": "uxinst",
+   "description": "Interest On Short-Term Debt - Utility"
+  },
+  {
+   "col": "uxintd",
+   "description": "Interest on Long-Term Debt*"
+  },
+  {
+   "col": "wcap",
+   "description": "Working Capital (Balance Sheet)"
+  },
+  {
+   "col": "wcapc",
+   "description": "Working Capital Change - Other - Increase/(Decrease)"
+  },
+  {
+   "col": "wcapch",
+   "description": "Working Capital Change - Total"
+  },
+  {
+   "col": "wda",
+   "description": "Writedowns After-tax"
+  },
+  {
+   "col": "wdd",
+   "description": "Writedowns Diluted EPS Effect"
+  },
+  {
+   "col": "wdeps",
+   "description": "Writedowns Basic EPS Effect"
+  },
+  {
+   "col": "wdp",
+   "description": "Writedowns Pretax"
+  },
+  {
+   "col": "xacc",
+   "description": "Accrued Expenses"
+  },
+  {
+   "col": "xad",
+   "description": "Advertising Expense"
+  },
+  {
+   "col": "xdepl",
+   "description": "Depletion Expense (Schedule VI)"
+  },
+  {
+   "col": "xdp",
+   "description": "Depreciation Expense (Schedule VI)"
+  },
+  {
+   "col": "xi",
+   "description": "Extraordinary Items"
+  },
+  {
+   "col": "xido",
+   "description": "Extraordinary Items and Discontinued Operations"
+  },
+  {
+   "col": "xidoc",
+   "description": "Extraordinary Items and Discontinued Operations (Cash Flow)"
+  },
+  {
+   "col": "xinst",
+   "description": "Interest Expense - Short-Term Borrowings"
+  },
+  {
+   "col": "xint",
+   "description": "Interest and Related Expense - Total"
+  },
+  {
+   "col": "xintd",
+   "description": "Interest Expense - Long-Term Debt"
+  },
+  {
+   "col": "xintopt",
+   "description": "Implied Option Expense"
+  },
+  {
+   "col": "xlr",
+   "description": "Staff Expense - Total"
+  },
+  {
+   "col": "xnbi",
+   "description": "Other Insurance Expense"
+  },
+  {
+   "col": "xnins",
+   "description": "Other Expense - Noninsurance"
+  },
+  {
+   "col": "xopr",
+   "description": "Operating Expenses - Total"
+  },
+  {
+   "col": "xoptd",
+   "description": "Implied Option EPS Diluted"
+  },
+  {
+   "col": "xopteps",
+   "description": "Implied Option EPS Basic"
+  },
+  {
+   "col": "xpp",
+   "description": "Prepaid Expenses"
+  },
+  {
+   "col": "xpr",
+   "description": "Pension and Retirement Expense"
+  },
+  {
+   "col": "xrd",
+   "description": "Research and Development Expense"
+  },
+  {
+   "col": "xrent",
+   "description": "Rental Expense"
+  },
+  {
+   "col": "xsga",
+   "description": "Selling, General and Administrative Expense"
+  },
+  {
+   "col": "xstfo",
+   "description": "Staff Expense - Other"
+  },
+  {
+   "col": "xuw",
+   "description": "Other Underwriting Expenses - Insurance"
+  },
+  {
+   "col": "first_date",
+   "description": "First Restatement Date"
+  },
+  {
+   "col": "last_date",
+   "description": "Last Change Date"
+  }
+ ],
+ "wrds_csa_pit": [
+  {
+   "col": "pitdate1",
+   "description": "Point-in-Time Effective Date"
+  },
+  {
+   "col": "pitdate2",
+   "description": "Point-in-Time Observation End Date"
+  },
+  {
+   "col": "gvkey",
+   "description": "Global Company Key"
+  },
+  {
+   "col": "indfmt",
+   "description": "Industry Format"
+  },
+  {
+   "col": "datafmt",
+   "description": "Data Format"
+  },
+  {
+   "col": "consol",
+   "description": "Level of Consolidation - Company Annual Fundamental"
+  },
+  {
+   "col": "popsrc",
+   "description": "Population Source - Company Annual Fundamental"
+  },
+  {
+   "col": "coafnd_id",
+   "description": "Unique Key Annual Fundamentals"
+  },
+  {
+   "col": "curcd",
+   "description": "ISO Currency Code"
+  },
+  {
+   "col": "cyear",
+   "description": "Calendar Year"
+  },
+  {
+   "col": "fyear",
+   "description": "Fiscal Year"
+  },
+  {
+   "col": "datadate",
+   "description": "Data Date"
+  },
+  {
+   "col": "fdate",
+   "description": "Final Update Date"
+  },
+  {
+   "col": "pdate",
+   "description": "Preliminary Update Date"
+  },
+  {
+   "col": "rd",
+   "description": "Earnings Report Date"
+  },
+  {
+   "col": "acchg",
+   "description": "Accounting Changes - Cumulative Effect"
+  },
+  {
+   "col": "acdo",
+   "description": "Current Assets of Discontinued Operations"
+  },
+  {
+   "col": "aco",
+   "description": "Current Assets - Other - Total"
+  },
+  {
+   "col": "acodo",
+   "description": "Other Current Assets Excl Discontinued Operations"
+  },
+  {
+   "col": "acominc",
+   "description": "Accumulated Other Comprehensive Income (Loss)"
+  },
+  {
+   "col": "acox",
+   "description": "Current Assets - Other - Sundry"
+  },
+  {
+   "col": "acqao",
+   "description": "Acquired Assets \\x1A Other Long-Term Assets"
+  },
+  {
+   "col": "acqcshi",
+   "description": "Shares Issued for Acquisition"
+  },
+  {
+   "col": "acqgdwl",
+   "description": "Acquired Assets - Goodwill"
+  },
+  {
+   "col": "acqic",
+   "description": "Acquisitions - Current Income Contribution"
+  },
+  {
+   "col": "acqintan",
+   "description": "Acquired Assets - Intangibles"
+  },
+  {
+   "col": "acqinvt",
+   "description": "Acquired Assets - Inventory"
+  },
+  {
+   "col": "acqlntal",
+   "description": "Acquired Loans"
+  },
+  {
+   "col": "acqniintc",
+   "description": "Net Interest Income Contribution"
+  },
+  {
+   "col": "acqppe",
+   "description": "Acquired Assets \\x1A Property, Plant & Equipment"
+  },
+  {
+   "col": "acqsc",
+   "description": "Acquisitions - Current Sales Contribution"
+  },
+  {
+   "col": "act",
+   "description": "Current Assets - Total"
+  },
+  {
+   "col": "afudcc",
+   "description": "Allowance for Funds Used During Construction (Cash Flow)"
+  },
+  {
+   "col": "afudci",
+   "description": "Allowance for Funds Used During Construction (Investing) (Cash Flow)"
+  },
+  {
+   "col": "aldo",
+   "description": "Long-term Assets of Discontinued Operations"
+  },
+  {
+   "col": "am",
+   "description": "Amortization of Intangibles"
+  },
+  {
+   "col": "amc",
+   "description": "Amortization (Cash Flow) - Utility"
+  },
+  {
+   "col": "ano",
+   "description": "Assets Netting & Other Adjustments"
+  },
+  {
+   "col": "ao",
+   "description": "Assets - Other"
+  },
+  {
+   "col": "aocidergl",
+   "description": "Accum Other Comp Inc - Derivatives Unrealized Gain/Loss"
+  },
+  {
+   "col": "aociother",
+   "description": "Accum Other Comp Inc - Other Adjustments"
+  },
+  {
+   "col": "aocipen",
+   "description": "Accum Other Comp Inc - Min Pension Liab Adj"
+  },
+  {
+   "col": "aocisecgl",
+   "description": "Accum Other Comp Inc - Unreal G/L Ret Int in Sec Assets"
+  },
+  {
+   "col": "aodo",
+   "description": "Other Assets excluding Discontinued Operations"
+  },
+  {
+   "col": "aol2",
+   "description": "Assets Level2 (Observable)"
+  },
+  {
+   "col": "aoloch",
+   "description": "Assets and Liabilities - Other - Net Change"
+  },
+  {
+   "col": "aox",
+   "description": "Assets - Other - Sundry"
+  },
+  {
+   "col": "ap",
+   "description": "Accounts Payable - Trade"
+  },
+  {
+   "col": "apalch",
+   "description": "Accounts Payable and Accrued Liabilities - Increase/(Decrease)"
+  },
+  {
+   "col": "aqa",
+   "description": "Acquisition/Merger After-tax"
+  },
+  {
+   "col": "aqc",
+   "description": "Acquisitions"
+  },
+  {
+   "col": "aqd",
+   "description": "Acquisition/Merger Diluted EPS Effect"
+  },
+  {
+   "col": "aqeps",
+   "description": "Acquisition/Merger Basic EPS Effect"
+  },
+  {
+   "col": "aqi",
+   "description": "Acquisitions - Income Contribution"
+  },
+  {
+   "col": "aqp",
+   "description": "Acquisition/Merger Pretax"
+  },
+  {
+   "col": "aqpl1",
+   "description": "Assets Level1 (Quoted Prices)"
+  },
+  {
+   "col": "aqs",
+   "description": "Acquisitions - Sales Contribution"
+  },
+  {
+   "col": "arce",
+   "description": "As Reported Core - After-tax"
+  },
+  {
+   "col": "arced",
+   "description": "As Reported Core - Diluted EPS Effect"
+  },
+  {
+   "col": "arceeps",
+   "description": "As Reported Core - Basic EPS Effect"
+  },
+  {
+   "col": "at",
+   "description": "Assets - Total"
+  },
+  {
+   "col": "aul3",
+   "description": "Assets Level3 (Unobservable)"
+  },
+  {
+   "col": "bast",
+   "description": "Average Short-Term Borrowings"
+  },
+  {
+   "col": "bastr",
+   "description": "Average Short-Term Borrowings Rate"
+  },
+  {
+   "col": "billexce",
+   "description": "Billings in Excess of Cost & Earnings"
+  },
+  {
+   "col": "bkvlps",
+   "description": "Book Value Per Share"
+  },
+  {
+   "col": "capr1",
+   "description": "Risk-Adjusted Capital Ratio - Tier 1"
+  },
+  {
+   "col": "capr3",
+   "description": "Risk-Adjusted Capital Ratio - Combined"
+  },
+  {
+   "col": "caps",
+   "description": "Capital Surplus/Share Premium Reserve"
+  },
+  {
+   "col": "capx",
+   "description": "Capital Expenditures"
+  },
+  {
+   "col": "capxv",
+   "description": "Capital Expend Property, Plant and Equipment Schd V"
+  },
+  {
+   "col": "cb",
+   "description": "Compensating Balance"
+  },
+  {
+   "col": "cbi",
+   "description": "Claims Incurred - Insurance"
+  },
+  {
+   "col": "cdvc",
+   "description": "Cash Dividends on Common Stock (Cash Flow)"
+  },
+  {
+   "col": "ceq",
+   "description": "Common/Ordinary Equity - Total"
+  },
+  {
+   "col": "ceql",
+   "description": "Common Equity - Liquidation Value"
+  },
+  {
+   "col": "ceqt",
+   "description": "Common Equity - Tangible"
+  },
+  {
+   "col": "ch",
+   "description": "Cash"
+  },
+  {
+   "col": "che",
+   "description": "Cash and Short-Term Investments"
+  },
+  {
+   "col": "chech",
+   "description": "Cash and Cash Equivalents - Increase/(Decrease)"
+  },
+  {
+   "col": "ci",
+   "description": "Comprehensive Income - Total"
+  },
+  {
+   "col": "cibegni",
+   "description": "Comp Inc - Beginning Net Income"
+  },
+  {
+   "col": "cicurr",
+   "description": "Comp Inc - Currency Trans Adj"
+  },
+  {
+   "col": "cidergl",
+   "description": "Comp Inc - Derivative Gains/Losses"
+  },
+  {
+   "col": "cimii",
+   "description": "Comprehensive Income - Noncontrolling Interest"
+  },
+  {
+   "col": "ciother",
+   "description": "Comp Inc - Other Adj"
+  },
+  {
+   "col": "cipen",
+   "description": "Comp Inc - Minimum Pension Adj"
+  },
+  {
+   "col": "cisecgl",
+   "description": "Comp Inc - Securities Gains/Losses"
+  },
+  {
+   "col": "citotal",
+   "description": "Comprehensive Income - Parent"
+  },
+  {
+   "col": "cld2",
+   "description": "Capitalized Leases - Due in 2nd Year"
+  },
+  {
+   "col": "cld3",
+   "description": "Capitalized Leases - Due in 3rd Year"
+  },
+  {
+   "col": "cld4",
+   "description": "Capitalized Leases - Due in 4th Year"
+  },
+  {
+   "col": "cld5",
+   "description": "Capitalized Leases - Due in 5th Year"
+  },
+  {
+   "col": "clg",
+   "description": "Contingent Liabilities - Guarantees"
+  },
+  {
+   "col": "cmp",
+   "description": "Commercial Paper"
+  },
+  {
+   "col": "cogs",
+   "description": "Cost of Goods Sold"
+  },
+  {
+   "col": "cshfd",
+   "description": "Common Shares Used to Calc Earnings Per Share - Fully Diluted"
+  },
+  {
+   "col": "cshi",
+   "description": "Common Shares Issued"
+  },
+  {
+   "col": "csho",
+   "description": "Common Shares Outstanding"
+  },
+  {
+   "col": "cshpri",
+   "description": "Common Shares Used to Calculate Earnings Per Share - Basic"
+  },
+  {
+   "col": "cshr",
+   "description": "Common/Ordinary Shareholders"
+  },
+  {
+   "col": "cshrc",
+   "description": "Common Shares Reserved for Conversion - Convertible Debt"
+  },
+  {
+   "col": "cshrp",
+   "description": "Common Shares Reserved for Conversion - Preferred Stock"
+  },
+  {
+   "col": "cshrso",
+   "description": "Common Shares Reserved for Conversion - Stock Options"
+  },
+  {
+   "col": "cshrt",
+   "description": "Common Shares Reserved for Conversion - Total"
+  },
+  {
+   "col": "cshrw",
+   "description": "Common Shares Reserved for Conversion - Warrants and Other"
+  },
+  {
+   "col": "cstk",
+   "description": "Common/Ordinary Stock (Capital)"
+  },
+  {
+   "col": "cstkcv",
+   "description": "Common Stock-Carrying Value"
+  },
+  {
+   "col": "cstke",
+   "description": "Common Stock Equivalents - Dollar Savings"
+  },
+  {
+   "col": "dbi",
+   "description": "Death Benefits - Insurance"
+  },
+  {
+   "col": "dc",
+   "description": "Deferred Charges"
+  },
+  {
+   "col": "dclo",
+   "description": "Debt - Capitalized Lease Obligations"
+  },
+  {
+   "col": "dcom",
+   "description": "Deferred Compensation"
+  },
+  {
+   "col": "dcpstk",
+   "description": "Convertible Debt and Preferred Stock"
+  },
+  {
+   "col": "dcs",
+   "description": "Debt - Consolidated Subsidiary"
+  },
+  {
+   "col": "dcvsr",
+   "description": "Debt - Senior Convertible"
+  },
+  {
+   "col": "dcvsub",
+   "description": "Debt - Subordinated Convertible"
+  },
+  {
+   "col": "dcvt",
+   "description": "Debt - Convertible"
+  },
+  {
+   "col": "dd",
+   "description": "Debt - Debentures"
+  },
+  {
+   "col": "dd1",
+   "description": "Long-Term Debt Due in One Year"
+  },
+  {
+   "col": "dd2",
+   "description": "Debt - Due in 2nd Year"
+  },
+  {
+   "col": "dd3",
+   "description": "Debt - Due in 3rd Year"
+  },
+  {
+   "col": "dd4",
+   "description": "Debt - Due in 4th Year"
+  },
+  {
+   "col": "dd5",
+   "description": "Debt - Due in 5th Year"
+  },
+  {
+   "col": "depc",
+   "description": "Depreciation and Depletion (Cash Flow)"
+  },
+  {
+   "col": "dfs",
+   "description": "Debt - Finance Subsidiary"
+  },
+  {
+   "col": "dfxa",
+   "description": "Depreciation of Tangible Fixed Assets"
+  },
+  {
+   "col": "diladj",
+   "description": "Dilution Adjustment"
+  },
+  {
+   "col": "dilavx",
+   "description": "Dilution Available - Excluding Extraordinary Items"
+  },
+  {
+   "col": "dlc",
+   "description": "Debt in Current Liabilities - Total"
+  },
+  {
+   "col": "dlcch",
+   "description": "Current Debt - Changes"
+  },
+  {
+   "col": "dltis",
+   "description": "Long-Term Debt - Issuance"
+  },
+  {
+   "col": "dlto",
+   "description": "Other Long-term Debt"
+  },
+  {
+   "col": "dltp",
+   "description": "Long-Term Debt - Tied to Prime"
+  },
+  {
+   "col": "dltr",
+   "description": "Long-Term Debt - Reduction"
+  },
+  {
+   "col": "dltt",
+   "description": "Long-Term Debt - Total"
+  },
+  {
+   "col": "dm",
+   "description": "Debt - Mortgages & Other Secured"
+  },
+  {
+   "col": "dn",
+   "description": "Debt - Notes"
+  },
+  {
+   "col": "do",
+   "description": "Discontinued Operations"
+  },
+  {
+   "col": "donr",
+   "description": "Nonrecurring Disc Operations"
+  },
+  {
+   "col": "dp",
+   "description": "Depreciation and Amortization"
+  },
+  {
+   "col": "dpacb",
+   "description": "Depreciation (Accumulated) - Buildings"
+  },
+  {
+   "col": "dpacc",
+   "description": "Depreciation (Accumulated) - Construction in Progress"
+  },
+  {
+   "col": "dpacli",
+   "description": "Depreciation (Accumulated) - Land and Improvements"
+  },
+  {
+   "col": "dpacls",
+   "description": "Depreciation (Accumulated) - Leases"
+  },
+  {
+   "col": "dpacme",
+   "description": "Depreciation (Accumulated) - Machinery and Equipment"
+  },
+  {
+   "col": "dpacnr",
+   "description": "Depreciation (Accumulated) - Natural Resources"
+  },
+  {
+   "col": "dpaco",
+   "description": "Depreciation (Accumulated) - Other"
+  },
+  {
+   "col": "dpacre",
+   "description": "Accumulated Depreciation of RE Property"
+  },
+  {
+   "col": "dpact",
+   "description": "Depreciation, Depletion and Amortization (Accumulated)"
+  },
+  {
+   "col": "dpc",
+   "description": "Depreciation and Amortization (Cash Flow)"
+  },
+  {
+   "col": "dpret",
+   "description": "Depr/Amort of Property"
+  },
+  {
+   "col": "dpvieb",
+   "description": "Depreciation (Accumulated) - Ending Balance (Schedule VI)"
+  },
+  {
+   "col": "dpvio",
+   "description": "Depreciation (Accumulated) - Other Changes (Schedule VI)"
+  },
+  {
+   "col": "dpvir",
+   "description": "Depreciation (Accumulated) - Retirements (Schedule VI)"
+  },
+  {
+   "col": "drc",
+   "description": "Deferred Revenue - Current"
+  },
+  {
+   "col": "drlt",
+   "description": "Deferred Revenue - Long-term"
+  },
+  {
+   "col": "ds",
+   "description": "Debt-Subordinated"
+  },
+  {
+   "col": "dtea",
+   "description": "Extinguishment of Debt After-tax"
+  },
+  {
+   "col": "dted",
+   "description": "Extinguishment of Debt Diluted EPS Effect"
+  },
+  {
+   "col": "dteeps",
+   "description": "Extinguishment of Debt Basic EPS Effect"
+  },
+  {
+   "col": "dtep",
+   "description": "Extinguishment of Debt Pretax"
+  },
+  {
+   "col": "dudd",
+   "description": "Debt - Unamortized Debt Discount and Other"
+  },
+  {
+   "col": "dv",
+   "description": "Cash Dividends (Cash Flow)"
+  },
+  {
+   "col": "dvc",
+   "description": "Dividends Common/Ordinary"
+  },
+  {
+   "col": "dvp",
+   "description": "Dividends - Preferred/Preference"
+  },
+  {
+   "col": "dvpa",
+   "description": "Preferred Dividends in Arrears"
+  },
+  {
+   "col": "dvpibb",
+   "description": "Depreciation (Accumulated) - Beginning Balance (Schedule VI)"
+  },
+  {
+   "col": "dvt",
+   "description": "Dividends - Total"
+  },
+  {
+   "col": "dxd2",
+   "description": "Debt (excl Capitalized Leases) - Due in 2nd Year"
+  },
+  {
+   "col": "dxd3",
+   "description": "Debt (excl Capitalized Leases) - Due in 3rd Year"
+  },
+  {
+   "col": "dxd4",
+   "description": "Debt (excl Capitalized Leases) - Due in 4th Year"
+  },
+  {
+   "col": "dxd5",
+   "description": "Debt (excl Capitalized Leases) - Due in 5th Year"
+  },
+  {
+   "col": "ebit",
+   "description": "Earnings Before Interest and Taxes"
+  },
+  {
+   "col": "ebitda",
+   "description": "Earnings Before Interest"
+  },
+  {
+   "col": "emp",
+   "description": "Employees"
+  },
+  {
+   "col": "epsfi",
+   "description": "Earnings Per Share (Diluted) - Including Extraordinary Items"
+  },
+  {
+   "col": "epsfx",
+   "description": "Earnings Per Share (Diluted) - Excluding Extraordinary Items"
+  },
+  {
+   "col": "epspi",
+   "description": "Earnings Per Share (Basic) - Including Extraordinary Items"
+  },
+  {
+   "col": "epspx",
+   "description": "Earnings Per Share (Basic) - Excluding Extraordinary Items"
+  },
+  {
+   "col": "esopct",
+   "description": "Common ESOP Obligation - Total"
+  },
+  {
+   "col": "esopdlt",
+   "description": "ESOP Debt - Long Term"
+  },
+  {
+   "col": "esopnr",
+   "description": "Preferred ESOP Obligation - Non-Redeemable"
+  },
+  {
+   "col": "esopr",
+   "description": "Preferred ESOP Obligation - Redeemable"
+  },
+  {
+   "col": "esopt",
+   "description": "Preferred ESOP Obligation - Total"
+  },
+  {
+   "col": "esub",
+   "description": "Equity in Earnings - Unconsolidated Subsidiaries"
+  },
+  {
+   "col": "esubc",
+   "description": "Equity in Net Loss - Earnings"
+  },
+  {
+   "col": "exre",
+   "description": "Exchange Rate Effect"
+  },
+  {
+   "col": "fatb",
+   "description": "Property, Plant, and Equipment - Buildings at Cost"
+  },
+  {
+   "col": "fatc",
+   "description": "Property, Plant, and Equipment - Construction in Progress at Cost"
+  },
+  {
+   "col": "fate",
+   "description": "Property, Plant, and Equipment - Machinery and Equipment at Cost"
+  },
+  {
+   "col": "fatl",
+   "description": "Property, Plant, and Equipment - Leases at Cost"
+  },
+  {
+   "col": "fatn",
+   "description": "Property, Plant, and Equipment - Natural Resources at Cost"
+  },
+  {
+   "col": "fato",
+   "description": "Property, Plant, and Equipment - Other at Cost"
+  },
+  {
+   "col": "fatp",
+   "description": "Property, Plant, and Equipment - Land and Improvements at Cost"
+  },
+  {
+   "col": "fca",
+   "description": "Foreign Exchange Income (Loss)"
+  },
+  {
+   "col": "ffo",
+   "description": "Funds From Operations (REIT)"
+  },
+  {
+   "col": "fiao",
+   "description": "Financing Activities - Other"
+  },
+  {
+   "col": "fincf",
+   "description": "Financing Activities - Net Cash Flow"
+  },
+  {
+   "col": "fopo",
+   "description": "Funds from Operations - Other"
+  },
+  {
+   "col": "fopox",
+   "description": "Funds from Operations - Other excluding Option Tax Benefit"
+  },
+  {
+   "col": "fopt",
+   "description": "Funds From Operations - Total"
+  },
+  {
+   "col": "fsrco",
+   "description": "Sources of Funds - Other"
+  },
+  {
+   "col": "fsrct",
+   "description": "Sources of Funds - Total"
+  },
+  {
+   "col": "fuseo",
+   "description": "Uses of Funds - Other"
+  },
+  {
+   "col": "fuset",
+   "description": "Uses of Funds - Total"
+  },
+  {
+   "col": "gdwl",
+   "description": "Goodwill"
+  },
+  {
+   "col": "gdwlam",
+   "description": "Goodwill Amortization"
+  },
+  {
+   "col": "gdwlia",
+   "description": "Impairments of Goodwill After-tax"
+  },
+  {
+   "col": "gdwlid",
+   "description": "Impairments of Goodwill Diluted EPS Effect"
+  },
+  {
+   "col": "gdwlieps",
+   "description": "Impairments of Goodwill Basic EPS Effect"
+  },
+  {
+   "col": "gdwlip",
+   "description": "Impairments of Goodwill Pretax"
+  },
+  {
+   "col": "gla",
+   "description": "Gain/Loss After-tax"
+  },
+  {
+   "col": "glcea",
+   "description": "Gain/Loss on Sale (Core Earnings Adjusted) After-tax"
+  },
+  {
+   "col": "glced",
+   "description": "Gain/Loss on Sale (Core Earnings Adjusted) Diluted EPS"
+  },
+  {
+   "col": "glceeps",
+   "description": "Gain/Loss on Sale (Core Earnings Adjusted) Basic EPS Effect"
+  },
+  {
+   "col": "glcep",
+   "description": "Gain/Loss on Sale (Core Earnings Adjusted) Pretax"
+  },
+  {
+   "col": "gld",
+   "description": "Gain/Loss Diluted EPS Effect"
+  },
+  {
+   "col": "gleps",
+   "description": "Gain/Loss Basic EPS Effect"
+  },
+  {
+   "col": "glp",
+   "description": "Gain/Loss Pretax"
+  },
+  {
+   "col": "gp",
+   "description": "Gross Profit (Loss)"
+  },
+  {
+   "col": "hedgegl",
+   "description": "Gain/Loss on Ineffective Hedges"
+  },
+  {
+   "col": "ib",
+   "description": "Income Before Extraordinary Items"
+  },
+  {
+   "col": "ibadj",
+   "description": "Income Before Extraordinary Items - Adjusted for Common Stock Equivalents"
+  },
+  {
+   "col": "ibc",
+   "description": "Income Before Extraordinary Items (Cash Flow)"
+  },
+  {
+   "col": "ibcom",
+   "description": "Income Before Extraordinary Items - Available for Common"
+  },
+  {
+   "col": "ibmii",
+   "description": "Income before Extraordinary Items and Noncontrolling Interests"
+  },
+  {
+   "col": "icapt",
+   "description": "Invested Capital - Total"
+  },
+  {
+   "col": "idit",
+   "description": "Interest and Related Income - Total"
+  },
+  {
+   "col": "intan",
+   "description": "Intangible Assets - Total"
+  },
+  {
+   "col": "intano",
+   "description": "Other Intangibles"
+  },
+  {
+   "col": "intc",
+   "description": "Interest Capitalized"
+  },
+  {
+   "col": "intpn",
+   "description": "Interest Paid - Net"
+  },
+  {
+   "col": "invch",
+   "description": "Inventory - Decrease (Increase)"
+  },
+  {
+   "col": "invfg",
+   "description": "Inventories - Finished Goods"
+  },
+  {
+   "col": "invo",
+   "description": "Inventories - Other"
+  },
+  {
+   "col": "invrm",
+   "description": "Inventories - Raw Materials"
+  },
+  {
+   "col": "invt",
+   "description": "Inventories - Total"
+  },
+  {
+   "col": "invwip",
+   "description": "Inventories - Work In Process"
+  },
+  {
+   "col": "ipti",
+   "description": "Insurance Premiums - Total (Insurance)"
+  },
+  {
+   "col": "irent",
+   "description": "Rental Income"
+  },
+  {
+   "col": "itcb",
+   "description": "Investment Tax Credit (Balance Sheet)"
+  },
+  {
+   "col": "itcc",
+   "description": "Investment Tax Credit - Net (Cash Flow) - Utility"
+  },
+  {
+   "col": "itci",
+   "description": "Investment Tax Credit (Income Account)"
+  },
+  {
+   "col": "ivaco",
+   "description": "Investing Activities - Other"
+  },
+  {
+   "col": "ivaeq",
+   "description": "Investment and Advances - Equity"
+  },
+  {
+   "col": "ivao",
+   "description": "Investment and Advances - Other"
+  },
+  {
+   "col": "ivch",
+   "description": "Increase in Investments"
+  },
+  {
+   "col": "ivi",
+   "description": "Investment Income - Total (Insurance)"
+  },
+  {
+   "col": "ivncf",
+   "description": "Investing Activities - Net Cash Flow"
+  },
+  {
+   "col": "ivst",
+   "description": "Short-Term Investments - Total"
+  },
+  {
+   "col": "ivstch",
+   "description": "Short-Term Investments - Change"
+  },
+  {
+   "col": "lco",
+   "description": "Current Liabilities - Other - Total"
+  },
+  {
+   "col": "lcox",
+   "description": "Current Liabilities - Other - Sundry"
+  },
+  {
+   "col": "lcoxdr",
+   "description": "Current Liabilities - Other - Excluding Deferred Revenue"
+  },
+  {
+   "col": "lct",
+   "description": "Current Liabilities - Total"
+  },
+  {
+   "col": "lifr",
+   "description": "LIFO Reserve"
+  },
+  {
+   "col": "lno",
+   "description": "Liabilities Netting & Other Adjustments"
+  },
+  {
+   "col": "lo",
+   "description": "Liabilities - Other - Total"
+  },
+  {
+   "col": "lol2",
+   "description": "Liabilities Level2 (Observable)"
+  },
+  {
+   "col": "loxdr",
+   "description": "Liabilities - Other - Excluding Deferred Revenue"
+  },
+  {
+   "col": "lqpl1",
+   "description": "Liabilities Level1 (Quoted Prices)"
+  },
+  {
+   "col": "lse",
+   "description": "Liabilities and Stockholders Equity - Total"
+  },
+  {
+   "col": "lt",
+   "description": "Liabilities - Total"
+  },
+  {
+   "col": "lul3",
+   "description": "Liabilities Level3 (Unobservable)"
+  },
+  {
+   "col": "mib",
+   "description": "Noncontrolling Interest (Balance Sheet)"
+  },
+  {
+   "col": "mibn",
+   "description": "Noncontrolling Interests - Nonredeemable - Balance Sheet"
+  },
+  {
+   "col": "mibt",
+   "description": "Noncontrolling Interests - Total - Balance Sheet"
+  },
+  {
+   "col": "mii",
+   "description": "Noncontrolling Interest (Income Account)"
+  },
+  {
+   "col": "mrc1",
+   "description": "Rental Commitments - Minimum - 1st Year"
+  },
+  {
+   "col": "mrc2",
+   "description": "Rental Commitments - Minimum - 2nd Year"
+  },
+  {
+   "col": "mrc3",
+   "description": "Rental Commitments - Minimum - 3rd Year"
+  },
+  {
+   "col": "mrc4",
+   "description": "Rental Commitments - Minimum - 4th Year"
+  },
+  {
+   "col": "mrc5",
+   "description": "Rental Commitments - Minimum - 5th Year"
+  },
+  {
+   "col": "mrct",
+   "description": "Rental Commitments - Minimum - 5 Year Total"
+  },
+  {
+   "col": "mrcta",
+   "description": "Thereafter Portion of Leases"
+  },
+  {
+   "col": "msa",
+   "description": "Marketable Securities Adjustment"
+  },
+  {
+   "col": "nco",
+   "description": "Net Charge-Offs"
+  },
+  {
+   "col": "ni",
+   "description": "Net Income (Loss)"
+  },
+  {
+   "col": "niadj",
+   "description": "Net Income Adjusted for Common/Ordinary Stock (Capital) Equivalents"
+  },
+  {
+   "col": "nieci",
+   "description": "Net Income Effect Capitalized Interest"
+  },
+  {
+   "col": "niintpfc",
+   "description": "Pro Forma Net Interest Income - Current"
+  },
+  {
+   "col": "niintpfp",
+   "description": "Pro Forma Net Interest Income - Prior"
+  },
+  {
+   "col": "niit",
+   "description": "Net Interest Income (Tax Equivalent)"
+  },
+  {
+   "col": "nim",
+   "description": "Net Interest Margin"
+  },
+  {
+   "col": "nipfc",
+   "description": "Pro Forma Net Income - Current"
+  },
+  {
+   "col": "nipfp",
+   "description": "Pro Forma Net Income - Prior"
+  },
+  {
+   "col": "nopi",
+   "description": "Nonoperating Income (Expense)"
+  },
+  {
+   "col": "nopio",
+   "description": "Nonoperating Income (Expense) - Other"
+  },
+  {
+   "col": "np",
+   "description": "Notes Payable - Short-Term Borrowings"
+  },
+  {
+   "col": "npat",
+   "description": "Nonperforming Assets - Total"
+  },
+  {
+   "col": "nrtxt",
+   "description": "Nonrecurring Income Taxes After-tax"
+  },
+  {
+   "col": "nrtxtd",
+   "description": "Nonrecurring Income Tax Diluted EPS Effect"
+  },
+  {
+   "col": "nrtxteps",
+   "description": "Nonrecurring Income Tax Basic EPS Effect"
+  },
+  {
+   "col": "oancf",
+   "description": "Operating Activities - Net Cash Flow"
+  },
+  {
+   "col": "ob",
+   "description": "Order Backlog"
+  },
+  {
+   "col": "oiadp",
+   "description": "Operating Income After Depreciation"
+  },
+  {
+   "col": "oibdp",
+   "description": "Operating Income Before Depreciation"
+  },
+  {
+   "col": "opeps",
+   "description": "Earnings Per Share from Operations"
+  },
+  {
+   "col": "oprepsx",
+   "description": "Earnings Per Share - Diluted - from Operations"
+  },
+  {
+   "col": "optca",
+   "description": "Options - Cancelled (-)"
+  },
+  {
+   "col": "optdr",
+   "description": "Dividend Rate - Assumption (%)"
+  },
+  {
+   "col": "optex",
+   "description": "Options Exercisable (000)"
+  },
+  {
+   "col": "optexd",
+   "description": "Options - Exercised (-)"
+  },
+  {
+   "col": "optfvgr",
+   "description": "Options - Fair Value of Options Granted"
+  },
+  {
+   "col": "optgr",
+   "description": "Options - Granted"
+  },
+  {
+   "col": "optlife",
+   "description": "Life of Options - Assumption (# yrs)"
+  },
+  {
+   "col": "optosby",
+   "description": "Options Outstanding - Beg of Year"
+  },
+  {
+   "col": "optosey",
+   "description": "Options Outstanding - End of Year"
+  },
+  {
+   "col": "optprcby",
+   "description": "Options Outstanding Beg of Year - Price"
+  },
+  {
+   "col": "optprcca",
+   "description": "Options Cancelled - Price"
+  },
+  {
+   "col": "optprcex",
+   "description": "Options Exercised - Price"
+  },
+  {
+   "col": "optprcey",
+   "description": "Options Outstanding End of Year - Price"
+  },
+  {
+   "col": "optprcgr",
+   "description": "Options Granted - Price"
+  },
+  {
+   "col": "optprcwa",
+   "description": "Options Exercisable - Weighted Avg Price"
+  },
+  {
+   "col": "optrfr",
+   "description": "Risk Free Rate - Assumption (%)"
+  },
+  {
+   "col": "optvol",
+   "description": "Volatility - Assumption (%)"
+  },
+  {
+   "col": "pdvc",
+   "description": "Cash Dividends on Preferred/Preference Stock (Cash Flow)"
+  },
+  {
+   "col": "pi",
+   "description": "Pretax Income"
+  },
+  {
+   "col": "pidom",
+   "description": "Pretax Income - Domestic"
+  },
+  {
+   "col": "pifo",
+   "description": "Pretax Income - Foreign"
+  },
+  {
+   "col": "pll",
+   "description": "Provision for Loan/Asset Losses"
+  },
+  {
+   "col": "pnca",
+   "description": "Core Pension Adjustment"
+  },
+  {
+   "col": "pncad",
+   "description": "Core Pension Adjustment Diluted EPS Effect"
+  },
+  {
+   "col": "pncaeps",
+   "description": "Core Pension Adjustment Basic EPS Effect"
+  },
+  {
+   "col": "pncia",
+   "description": "Core Pension Interest Adjustment After-tax"
+  },
+  {
+   "col": "pncid",
+   "description": "Core Pension Interest Adjustment Diluted EPS Effect"
+  },
+  {
+   "col": "pncieps",
+   "description": "Core Pension Interest Adjustment Basic EPS Effect"
+  },
+  {
+   "col": "pncip",
+   "description": "Core Pension Interest Adjustment Pretax"
+  },
+  {
+   "col": "pncwia",
+   "description": "Core Pension w/o Interest Adjustment After-tax"
+  },
+  {
+   "col": "pncwid",
+   "description": "Core Pension w/o Interest Adjustment Diluted EPS Effect"
+  },
+  {
+   "col": "pncwieps",
+   "description": "Core Pension w/o Interest Adjustment Basic EPS Effect"
+  },
+  {
+   "col": "pncwip",
+   "description": "Core Pension w/o Interest Adjustment Pretax"
+  },
+  {
+   "col": "pnrsho",
+   "description": "Nonred Pfd Shares Outs (000)"
+  },
+  {
+   "col": "ppegt",
+   "description": "Property, Plant and Equipment - Total (Gross)"
+  },
+  {
+   "col": "ppenb",
+   "description": "Property, Plant, and Equipment - Buildings (Net)"
+  },
+  {
+   "col": "ppenc",
+   "description": "Property, Plant, and Equipment - Construction in Progress (Net)"
+  },
+  {
+   "col": "ppenli",
+   "description": "Property, Plant, and Equipment - Land and Improvements (Net)"
+  },
+  {
+   "col": "ppenls",
+   "description": "Property, Plant, and Equipment - Leases (Net)"
+  },
+  {
+   "col": "ppenme",
+   "description": "Property, Plant, and Equipment - Machinery and Equipment (Net)"
+  },
+  {
+   "col": "ppennr",
+   "description": "Property, Plant, and Equipment - Natural Resources (Net)"
+  },
+  {
+   "col": "ppeno",
+   "description": "Property, Plant, and Equipment - Other (Net)"
+  },
+  {
+   "col": "ppent",
+   "description": "Property, Plant and Equipment - Total (Net)"
+  },
+  {
+   "col": "ppevbb",
+   "description": "Property, Plant and Equipment - Beginning Balance (Schedule V)"
+  },
+  {
+   "col": "ppeveb",
+   "description": "Property, Plant, and Equipment - Ending Balance (Schedule V)"
+  },
+  {
+   "col": "ppevo",
+   "description": "Property, Plant, and Equipment - Other Changes (Schedule V)"
+  },
+  {
+   "col": "ppevr",
+   "description": "Property, Plant and Equipment - Retirements (Schedule V)"
+  },
+  {
+   "col": "prca",
+   "description": "Core Post Retirement Adjustment"
+  },
+  {
+   "col": "prcad",
+   "description": "Core Post Retirement Adjustment Diluted EPS Effect"
+  },
+  {
+   "col": "prcaeps",
+   "description": "Core Post Retirement Adjustment Basic EPS Effect"
+  },
+  {
+   "col": "prsho",
+   "description": "Redeem Pfd Shares Outs (000)"
+  },
+  {
+   "col": "prstkc",
+   "description": "Purchase of Common and Preferred Stock"
+  },
+  {
+   "col": "prstkcc",
+   "description": "Purchase of Common Stock (Cash Flow)"
+  },
+  {
+   "col": "prstkpc",
+   "description": "Purchase of Preferred/Preference Stock (Cash Flow)"
+  },
+  {
+   "col": "pstk",
+   "description": "Preferred/Preference Stock (Capital) - Total"
+  },
+  {
+   "col": "pstkc",
+   "description": "Preferred Stock - Convertible"
+  },
+  {
+   "col": "pstkl",
+   "description": "Preferred Stock - Liquidating Value"
+  },
+  {
+   "col": "pstkn",
+   "description": "Preferred/Preference Stock - Nonredeemable"
+  },
+  {
+   "col": "pstkr",
+   "description": "Preferred/Preference Stock - Redeemable"
+  },
+  {
+   "col": "pstkrv",
+   "description": "Preferred Stock - Redemption Value"
+  },
+  {
+   "col": "rca",
+   "description": "Restructuring Costs After-tax"
+  },
+  {
+   "col": "rcd",
+   "description": "Restructuring Costs Diluted EPS Effect"
+  },
+  {
+   "col": "rceps",
+   "description": "Restructuring Costs Basic EPS Effect"
+  },
+  {
+   "col": "rcp",
+   "description": "Restructuring Costs Pretax"
+  },
+  {
+   "col": "rdip",
+   "description": "In Process R&D Expense"
+  },
+  {
+   "col": "rdipa",
+   "description": "In Process R&D Expense After-tax"
+  },
+  {
+   "col": "rdipd",
+   "description": "In Process R&D Expense Diluted EPS Effect"
+  },
+  {
+   "col": "rdipeps",
+   "description": "In Process R&D Expense Basic EPS Effect"
+  },
+  {
+   "col": "re",
+   "description": "Retained Earnings"
+  },
+  {
+   "col": "rea",
+   "description": "Retained Earnings - Restatement"
+  },
+  {
+   "col": "reajo",
+   "description": "Retained Earnings - Other Adjustments"
+  },
+  {
+   "col": "recch",
+   "description": "Accounts Receivable - Decrease (Increase)"
+  },
+  {
+   "col": "recco",
+   "description": "Receivables - Current - Other"
+  },
+  {
+   "col": "recd",
+   "description": "Receivables - Estimated Doubtful"
+  },
+  {
+   "col": "rect",
+   "description": "Receivables - Total"
+  },
+  {
+   "col": "recta",
+   "description": "Retained Earnings - Cumulative Translation Adjustment"
+  },
+  {
+   "col": "rectr",
+   "description": "Receivables - Trade"
+  },
+  {
+   "col": "recub",
+   "description": "Unbilled Receivables"
+  },
+  {
+   "col": "ret",
+   "description": "Total RE Property"
+  },
+  {
+   "col": "reuna",
+   "description": "Retained Earnings - Unadjusted"
+  },
+  {
+   "col": "reunr",
+   "description": "Retained Earnings - Unrestricted"
+  },
+  {
+   "col": "revt",
+   "description": "Revenue - Total"
+  },
+  {
+   "col": "rll",
+   "description": "Reserve for Loan/Asset Losses"
+  },
+  {
+   "col": "rra",
+   "description": "Reversal - Restructruring/Acquisition Aftertax"
+  },
+  {
+   "col": "rrd",
+   "description": "Reversal - Restructuring/Acq Diluted EPS Effect"
+  },
+  {
+   "col": "rreps",
+   "description": "Reversal - Restructuring/Acq Basic EPS Effect"
+  },
+  {
+   "col": "rrp",
+   "description": "Reversal - Restructruring/Acquisition Pretax"
+  },
+  {
+   "col": "sale",
+   "description": "Sales/Turnover (Net)"
+  },
+  {
+   "col": "salepfc",
+   "description": "Pro Forma Net Sales - Current Year"
+  },
+  {
+   "col": "salepfp",
+   "description": "Pro Forma Net Sales - Prior Year"
+  },
+  {
+   "col": "scf",
+   "description": "Cash Flow Format"
+  },
+  {
+   "col": "scstkc",
+   "description": "Sale of Common Stock (Cash Flow)"
+  },
+  {
+   "col": "seq",
+   "description": "Stockholders Equity - Parent"
+  },
+  {
+   "col": "seqo",
+   "description": "Other Stockholders- Equity Adjustments"
+  },
+  {
+   "col": "seta",
+   "description": "Settlement (Litigation/Insurance) After-tax"
+  },
+  {
+   "col": "setd",
+   "description": "Settlement (Litigation/Insurance) Diluted EPS Effect"
+  },
+  {
+   "col": "seteps",
+   "description": "Settlement (Litigation/Insurance) Basic EPS Effect"
+  },
+  {
+   "col": "setp",
+   "description": "Settlement (Litigation/Insurance) Pretax"
+  },
+  {
+   "col": "siv",
+   "description": "Sale of Investments"
+  },
+  {
+   "col": "spce",
+   "description": "S&P Core Earnings"
+  },
+  {
+   "col": "spced",
+   "description": "S&P Core Earnings EPS Diluted"
+  },
+  {
+   "col": "spceeps",
+   "description": "S&P Core Earnings EPS Basic"
+  },
+  {
+   "col": "spi",
+   "description": "Special Items"
+  },
+  {
+   "col": "spid",
+   "description": "Other Special Items Diluted EPS Effect"
+  },
+  {
+   "col": "spieps",
+   "description": "Other Special Items Basic EPS Effect"
+  },
+  {
+   "col": "spioa",
+   "description": "Other Special Items After-tax"
+  },
+  {
+   "col": "spiop",
+   "description": "Other Special Items Pretax"
+  },
+  {
+   "col": "sppe",
+   "description": "Sale of Property"
+  },
+  {
+   "col": "sppiv",
+   "description": "Sale of Property, Plant and Equipment and Investments - Gain (Loss)"
+  },
+  {
+   "col": "spstkc",
+   "description": "Sale of Preferred/Preference Stock (Cash Flow)"
+  },
+  {
+   "col": "src",
+   "description": "Source Document"
+  },
+  {
+   "col": "sret",
+   "description": "Gain/Loss on Sale of Property"
+  },
+  {
+   "col": "sstk",
+   "description": "Sale of Common and Preferred Stock"
+  },
+  {
+   "col": "stkco",
+   "description": "Stock Compensation Expense"
+  },
+  {
+   "col": "stkcpa",
+   "description": "After-tax stock compensation"
+  },
+  {
+   "col": "tdc",
+   "description": "Deferred Income Taxes - Net (Cash Flow)"
+  },
+  {
+   "col": "teq",
+   "description": "Stockholders Equity - Total"
+  },
+  {
+   "col": "tfva",
+   "description": "Total Fair Value Assets"
+  },
+  {
+   "col": "tfvce",
+   "description": "Total Fair Value Changes including Earnings"
+  },
+  {
+   "col": "tfvl",
+   "description": "Total Fair Value Liabilities"
+  },
+  {
+   "col": "tie",
+   "description": "Interest Expense - Total (Financial Services)"
+  },
+  {
+   "col": "tii",
+   "description": "Interest Income - Total (Financial Services)"
+  },
+  {
+   "col": "tlcf",
+   "description": "Tax Loss Carry Forward"
+  },
+  {
+   "col": "tsafc",
+   "description": "Total Sources/Applications of Funds (Cash Flow)"
+  },
+  {
+   "col": "tstk",
+   "description": "Treasury Stock - Total (All Capital)"
+  },
+  {
+   "col": "tstkc",
+   "description": "Treasury Stock - Common"
+  },
+  {
+   "col": "tstkme",
+   "description": "Treasury Stock Book Value - Memo Entry"
+  },
+  {
+   "col": "tstkn",
+   "description": "Treasury Stock - Number of Common Shares"
+  },
+  {
+   "col": "tstkp",
+   "description": "Treasury Stock - Preferrred"
+  },
+  {
+   "col": "txach",
+   "description": "Income Taxes - Accrued - Increase/(Decrease)"
+  },
+  {
+   "col": "txbco",
+   "description": "Excess Tax Benefit Stock Options - Cash Flow Operating"
+  },
+  {
+   "col": "txbcof",
+   "description": "Excess Tax Benefit of Stock Options - Cash Flow Financing"
+  },
+  {
+   "col": "txc",
+   "description": "Income Taxes - Current"
+  },
+  {
+   "col": "txdb",
+   "description": "Deferred Taxes (Balance Sheet)"
+  },
+  {
+   "col": "txdba",
+   "description": "Deferred Tax Asset - Long Term"
+  },
+  {
+   "col": "txdbca",
+   "description": "Deferred Tax Asset - Current"
+  },
+  {
+   "col": "txdbcl",
+   "description": "Deferred Tax Liability - Current"
+  },
+  {
+   "col": "txdc",
+   "description": "Deferred Taxes (Cash Flow)"
+  },
+  {
+   "col": "txdfed",
+   "description": "Deferred Taxes-Federal"
+  },
+  {
+   "col": "txdfo",
+   "description": "Deferred Taxes-Foreign"
+  },
+  {
+   "col": "txdi",
+   "description": "Income Taxes - Deferred"
+  },
+  {
+   "col": "txditc",
+   "description": "Deferred Taxes and Investment Tax Credit"
+  },
+  {
+   "col": "txds",
+   "description": "Deferred Taxes-State"
+  },
+  {
+   "col": "txfed",
+   "description": "Income Taxes - Federal"
+  },
+  {
+   "col": "txfo",
+   "description": "Income Taxes - Foreign"
+  },
+  {
+   "col": "txndb",
+   "description": "Net Deferred Tax Asset (Liab) - Total"
+  },
+  {
+   "col": "txndba",
+   "description": "Net Deferred Tax Asset"
+  },
+  {
+   "col": "txndbl",
+   "description": "Net Deferred Tax Liability"
+  },
+  {
+   "col": "txndbr",
+   "description": "Deferred Tax Residual"
+  },
+  {
+   "col": "txo",
+   "description": "Income Taxes - Other"
+  },
+  {
+   "col": "txp",
+   "description": "Income Taxes Payable"
+  },
+  {
+   "col": "txpd",
+   "description": "Income Taxes Paid"
+  },
+  {
+   "col": "txr",
+   "description": "Income Tax Refund"
+  },
+  {
+   "col": "txs",
+   "description": "Income Taxes - State"
+  },
+  {
+   "col": "txt",
+   "description": "Income Taxes - Total"
+  },
+  {
+   "col": "txtubadjust",
+   "description": "Other Unrecog Tax Benefit Adj."
+  },
+  {
+   "col": "txtubbegin",
+   "description": "Unrecog. Tax Benefits - Beg of Year"
+  },
+  {
+   "col": "txtubend",
+   "description": "Unrecog. Tax Benefits - End of Year"
+  },
+  {
+   "col": "txtubmax",
+   "description": "Chg. In Unrecog. Tax Benefits - Max"
+  },
+  {
+   "col": "txtubmin",
+   "description": "Chg. In Unrecog. Tax Benefits - Min"
+  },
+  {
+   "col": "txtubposdec",
+   "description": "Decrease- Current Tax Positions"
+  },
+  {
+   "col": "txtubposinc",
+   "description": "Increase- Current Tax Positions"
+  },
+  {
+   "col": "txtubpospdec",
+   "description": "Decrease- Prior Tax Positions"
+  },
+  {
+   "col": "txtubpospinc",
+   "description": "Increase- Prior Tax Positions"
+  },
+  {
+   "col": "txtubsettle",
+   "description": "Settlements with Tax Authorities"
+  },
+  {
+   "col": "txtubsoflimit",
+   "description": "Lapse of Statute of Limitations"
+  },
+  {
+   "col": "txtubxintbs",
+   "description": "Interest & Penalties Accrued - B/S"
+  },
+  {
+   "col": "txtubxintis",
+   "description": "Interest & Penalties Reconized - I/S"
+  },
+  {
+   "col": "txw",
+   "description": "Excise Taxes"
+  },
+  {
+   "col": "uaoloch",
+   "description": "Other Assets and Liabilities - Net Change (Statement of Cash Flows)"
+  },
+  {
+   "col": "uaox",
+   "description": "Other Assets - Utility"
+  },
+  {
+   "col": "uapt",
+   "description": "Accounts Payable - Utility"
+  },
+  {
+   "col": "ucaps",
+   "description": "Paid in Capital - Other"
+  },
+  {
+   "col": "uccons",
+   "description": "Contributions in Aid of Construction"
+  },
+  {
+   "col": "uceq",
+   "description": "Common Equity Total - Utility"
+  },
+  {
+   "col": "ucustad",
+   "description": "Customer Advances for Construction"
+  },
+  {
+   "col": "udcopres",
+   "description": "Deferred Credits and Operating Reserves - Other"
+  },
+  {
+   "col": "udd",
+   "description": "Debt (Debentures)"
+  },
+  {
+   "col": "udfcc",
+   "description": "Deferred Fuel - Increase (Decrease) (Statement of Cash Flows)"
+  },
+  {
+   "col": "udmb",
+   "description": "Debt (Mortgage Bonds) - Utility"
+  },
+  {
+   "col": "udolt",
+   "description": "Debt (Other Long-Term) - Utility"
+  },
+  {
+   "col": "udpco",
+   "description": "Debt (Pollution Control Obligations) - Utility"
+  },
+  {
+   "col": "udpfa",
+   "description": "Depreciation of Fixed Assets"
+  },
+  {
+   "col": "udvp",
+   "description": "Preferred Dividend Requirements"
+  },
+  {
+   "col": "ufretsd",
+   "description": "Funds for Retirement of Securities and Short-Term Debt (Cash Flow)"
+  },
+  {
+   "col": "ugi",
+   "description": "Gross Income (Income Before Interest Charges)"
+  },
+  {
+   "col": "uinvt",
+   "description": "Inventories - Utility"
+  },
+  {
+   "col": "ulcm",
+   "description": "Current Liabilities - Miscellaneous"
+  },
+  {
+   "col": "ulco",
+   "description": "Current Liabilities - Other - Utility"
+  },
+  {
+   "col": "uniami",
+   "description": "Net Income before Extraordinary Items and after Noncontrolling Interest"
+  },
+  {
+   "col": "unopinc",
+   "description": "Nonoperating Income (Net) - Other"
+  },
+  {
+   "col": "unwcc",
+   "description": "Working Capital (Use) - Increase (Decrease) (Cash Flow)"
+  },
+  {
+   "col": "uois",
+   "description": "Other Internal Sources - Net (Cash Flow)"
+  },
+  {
+   "col": "uopi",
+   "description": "Operating Income - Total - Utility"
+  },
+  {
+   "col": "uopres",
+   "description": "Operating Reserves"
+  },
+  {
+   "col": "upd",
+   "description": "Update Code"
+  },
+  {
+   "col": "updvp",
+   "description": "Preference Dividend Requirements*"
+  },
+  {
+   "col": "upmcstk",
+   "description": "Premium on Common Stock*"
+  },
+  {
+   "col": "upmpf",
+   "description": "Premium on Preferred Stock*"
+  },
+  {
+   "col": "upmpfs",
+   "description": "Premium on Preference Stock*"
+  },
+  {
+   "col": "upmsubp",
+   "description": "Premium on Subsidiary Preferred Stock*"
+  },
+  {
+   "col": "upstk",
+   "description": "Preferred Stock at Carrying Value"
+  },
+  {
+   "col": "upstkc",
+   "description": "Preference Stock at Carrying Value*"
+  },
+  {
+   "col": "upstksf",
+   "description": "Preferred/Preference Stock Sinking Fund Requirement"
+  },
+  {
+   "col": "urect",
+   "description": "Receivables (Net)"
+  },
+  {
+   "col": "urectr",
+   "description": "Accounts Receivable - Trade - Utility"
+  },
+  {
+   "col": "urevub",
+   "description": "Accrued Unbilled Revenues (Balance Sheet)"
+  },
+  {
+   "col": "uspi",
+   "description": "Special Items"
+  },
+  {
+   "col": "ustdnc",
+   "description": "Short-Term Debt - Decrease (Increase) (Cash Flow)"
+  },
+  {
+   "col": "usubdvp",
+   "description": "Subsidiary Preferred Dividends"
+  },
+  {
+   "col": "usubpstk",
+   "description": "Subsidiary Preferred Stock at Carrying Value"
+  },
+  {
+   "col": "utfdoc",
+   "description": "Total Funds From Operations (Cash Flow)"
+  },
+  {
+   "col": "utfosc",
+   "description": "Total Funds from Outside Sources (Cash Flow)"
+  },
+  {
+   "col": "utme",
+   "description": "Maintenance Expense - Total"
+  },
+  {
+   "col": "utxfed",
+   "description": "Current Taxes - Federal (Operating)"
+  },
+  {
+   "col": "uwkcapc",
+   "description": "Working Capital (Source) - Decrease (Increase) (Cash Flow)"
+  },
+  {
+   "col": "uxinst",
+   "description": "Interest On Short-Term Debt - Utility"
+  },
+  {
+   "col": "uxintd",
+   "description": "Interest on Long-Term Debt*"
+  },
+  {
+   "col": "wcap",
+   "description": "Working Capital (Balance Sheet)"
+  },
+  {
+   "col": "wcapc",
+   "description": "Working Capital Change - Other - Increase/(Decrease)"
+  },
+  {
+   "col": "wcapch",
+   "description": "Working Capital Change - Total"
+  },
+  {
+   "col": "wda",
+   "description": "Writedowns After-tax"
+  },
+  {
+   "col": "wdd",
+   "description": "Writedowns Diluted EPS Effect"
+  },
+  {
+   "col": "wdeps",
+   "description": "Writedowns Basic EPS Effect"
+  },
+  {
+   "col": "wdp",
+   "description": "Writedowns Pretax"
+  },
+  {
+   "col": "xacc",
+   "description": "Accrued Expenses"
+  },
+  {
+   "col": "xad",
+   "description": "Advertising Expense"
+  },
+  {
+   "col": "xdepl",
+   "description": "Depletion Expense (Schedule VI)"
+  },
+  {
+   "col": "xdp",
+   "description": "Depreciation Expense (Schedule VI)"
+  },
+  {
+   "col": "xi",
+   "description": "Extraordinary Items"
+  },
+  {
+   "col": "xido",
+   "description": "Extraordinary Items and Discontinued Operations"
+  },
+  {
+   "col": "xidoc",
+   "description": "Extraordinary Items and Discontinued Operations (Cash Flow)"
+  },
+  {
+   "col": "xinst",
+   "description": "Interest Expense - Short-Term Borrowings"
+  },
+  {
+   "col": "xint",
+   "description": "Interest and Related Expense - Total"
+  },
+  {
+   "col": "xintd",
+   "description": "Interest Expense - Long-Term Debt"
+  },
+  {
+   "col": "xintopt",
+   "description": "Implied Option Expense"
+  },
+  {
+   "col": "xlr",
+   "description": "Staff Expense - Total"
+  },
+  {
+   "col": "xnbi",
+   "description": "Other Insurance Expense"
+  },
+  {
+   "col": "xnins",
+   "description": "Other Expense - Noninsurance"
+  },
+  {
+   "col": "xopr",
+   "description": "Operating Expenses - Total"
+  },
+  {
+   "col": "xoptd",
+   "description": "Implied Option EPS Diluted"
+  },
+  {
+   "col": "xopteps",
+   "description": "Implied Option EPS Basic"
+  },
+  {
+   "col": "xpp",
+   "description": "Prepaid Expenses"
+  },
+  {
+   "col": "xpr",
+   "description": "Pension and Retirement Expense"
+  },
+  {
+   "col": "xrd",
+   "description": "Research and Development Expense"
+  },
+  {
+   "col": "xrent",
+   "description": "Rental Expense"
+  },
+  {
+   "col": "xsga",
+   "description": "Selling, General and Administrative Expense"
+  },
+  {
+   "col": "xstfo",
+   "description": "Staff Expense - Other"
+  },
+  {
+   "col": "xuw",
+   "description": "Other Underwriting Expenses - Insurance"
+  }
+ ],
+ "rows": {
+  "wrds_csa_restated": 9221,
+  "wrds_csa_unrestated": 9221
+ }
+}
